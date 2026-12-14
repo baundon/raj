@@ -250,7 +250,7 @@
           <div class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Direct Contact</div>
           <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">Send a Message or Book an Appointment</h2>
           <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Send an audit inquiry or request a meeting slot. Submissions go to your shared backend inbox (when configured) so you can review them from any device.
+            Send an audit inquiry or request a meeting slot. On static hosts like GitHub Pages, messages and appointments are stored in this browser (or in a configured cloud backend); on PHP hosting, they sync with <code class="text-xs">./api/inbox.php</code>.
           </p>
           <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 text-sm">
             <div class="font-bold text-slate-900 dark:text-white">Location &amp; Time Zone</div>
@@ -400,7 +400,7 @@
       <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div>
           <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Private Admin Inbox</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Messages &amp; appointments from your backend.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Messages &amp; appointments from your inbox.</p>
         </div>
         <button id="closeInboxBtn" type="button" class="w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold">&times;</button>
       </div>
@@ -413,7 +413,7 @@
             class="flex-1 px-4 py-3 rounded-xl border-[1.5px] border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
           <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">Unlock</button>
         </form>
-        <p id="passcodeError" class="hidden text-xs text-red-600 dark:text-red-400 font-semibold">Incorrect passcode.</p>
+        <p id="passcodeError" class="hidden text-xs text-red-600 dark:text-red-400 font-semibold">Incorrect passcode or unreachable backend.</p>
       </div>
 
       <!-- Unlocked Inbox View -->
@@ -444,11 +444,14 @@
 
   <script>
     (function () {
-      // 1) Owner passcode (must match api/inbox.php on your server for cross-device sync)
+      // 1) Owner passcode (used locally on static hosts; on PHP hosts, api/inbox.php also checks it)
       const OWNER_PASSCODE = "raj2026";
 
-      // 2) Shared backend endpoint (e.g., "./api/inbox.php" on XAMPP/cPanel)
-      const SHARED_INBOX_URL = "./api/inbox.php";
+      // 2) Backend endpoint:
+      //    - On GitHub Pages (no PHP), leave as "" to use Browser Local storage, or set a live HTTPS JSON/PHP API URL.
+      //    - On XAMPP / cPanel PHP hosting, set "./api/inbox.php".
+      const isGitHubPages = /\.github\.io$/i.test(window.location.hostname);
+      const SHARED_INBOX_URL = isGitHubPages ? "" : "./api/inbox.php";
 
       const STORAGE_KEY = "raj_portfolio_inbox_v2";
       const THEME_KEY = "raj_portfolio_theme_v1";
@@ -602,6 +605,11 @@
       let isUnlocked = false;
       let activePasscode = "";
 
+      function buildApiUrl(passcode) {
+        const sep = SHARED_INBOX_URL.includes("?") ? "&" : "?";
+        return `${SHARED_INBOX_URL}${sep}passcode=${encodeURIComponent(passcode)}`;
+      }
+
       function authHeaders() {
         return {
           "Content-Type": "application/json",
@@ -620,7 +628,7 @@
       async function fetchRemoteStore(notifyOnNew = false) {
         if (!hasSharedBackend || !isUnlocked || !activePasscode) return storeCache;
         try {
-          const res = await fetch(SHARED_INBOX_URL, {
+          const res = await fetch(buildApiUrl(activePasscode), {
             headers: { "X-Inbox-Passcode": activePasscode },
             cache: "no-store"
           });
@@ -664,7 +672,7 @@
         updateUnreadBadge();
         if (!hasSharedBackend || !isUnlocked || !activePasscode) return;
         try {
-          await fetch(SHARED_INBOX_URL, {
+          await fetch(buildApiUrl(activePasscode), {
             method: "PUT",
             headers: authHeaders(),
             body: JSON.stringify(nextStore)
@@ -797,7 +805,7 @@
         formBanner.className = "p-4 rounded-xl text-sm font-medium border bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200";
         formBanner.textContent = hasSharedBackend && remoteOk
           ? (currentKind === "appointment" ? "Appointment request sent to your shared inbox." : "Message sent to your shared inbox.")
-          : "Saved locally in this browser (configure ./api/inbox.php on your server for other devices).";
+          : "Saved locally in this browser (GitHub Pages does not run PHP; host api/inbox.php on PHP hosting for cross-device sync).";
         formBanner.classList.remove("hidden");
       });
 
@@ -843,9 +851,10 @@
       unlockForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const entered = passcodeInput.value;
+
         if (hasSharedBackend) {
           try {
-            const res = await fetch(SHARED_INBOX_URL, {
+            const res = await fetch(buildApiUrl(entered), {
               headers: { "X-Inbox-Passcode": entered },
               cache: "no-store"
             });
@@ -873,6 +882,8 @@
           }
           activePasscode = entered;
           isUnlocked = true;
+          storeCache = loadLocalStore();
+          updateUnreadBadge();
         }
 
         passcodeInput.value = "";
