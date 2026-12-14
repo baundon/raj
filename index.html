@@ -1455,6 +1455,17 @@
                     }
                 } catch (err) {
                     console.error("Message update/delete error:", err);
+                    let db = null;
+try {
+  if (window.__firebase_config) {
+    const cfg = JSON.parse(window.__firebase_config);
+    const app = initializeApp(cfg);
+    const auth = getAuth(app);
+    db = getFirestore(app);
+  }
+} catch (err) {
+  console.warn("Cloud inbox disabled:", err);
+}
                 }
             });
         });
