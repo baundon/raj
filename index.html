@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -47,21 +48,94 @@
       background-image: radial-gradient(circle at 1px 1px, rgba(16, 185, 129, 0.14) 1px, transparent 0);
       background-size: 28px 28px;
     }
+
+    .ludo-frame {
+      background: linear-gradient(145deg, #1e293b, #0f172a 65%, #064e3b);
+      box-shadow: 0 22px 45px -15px rgba(2, 6, 23, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    }
     .ludo-grid {
       display: grid;
       grid-template-columns: repeat(15, minmax(0, 1fr));
       grid-template-rows: repeat(15, minmax(0, 1fr));
+      gap: 1px;
+      background: #cbd5e1;
+    }
+    .ludo-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      overflow: visible;
+    }
+    .ludo-yard-ring {
+      position: absolute;
+      inset: 14%;
+      border-radius: 9999px;
+      border: 2px dashed rgba(15, 23, 42, 0.22);
+      pointer-events: none;
+    }
+    .ludo-center-home {
+      background: conic-gradient(
+        from 45deg,
+        #16a34a 0deg 90deg,
+        #eab308 90deg 180deg,
+        #2563eb 180deg 270deg,
+        #dc2626 270deg 360deg
+      );
+      position: relative;
+    }
+    .ludo-center-home::after {
+      content: "★";
+      position: absolute;
+      inset: 22%;
+      border-radius: 9999px;
+      background: #0f172a;
+      color: #fef08a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.7rem, 1.8vw, 1.25rem);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
+    }
+    .ludo-token {
+      width: 78%;
+      height: 78%;
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 6px rgba(15, 23, 42, 0.35), inset 0 -2px 3px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      z-index: 10;
+    }
+    .ludo-token:hover {
+      transform: scale(1.18);
+      z-index: 20;
+    }
+    .ludo-token.movable {
+      animation: tokenPulse 1.15s infinite alternate;
+      box-shadow: 0 0 0 3px #10b981, 0 4px 10px rgba(16, 185, 129, 0.55);
+    }
+    @keyframes tokenPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.14); }
     }
     .speaking-ring {
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.75), 0 0 18px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 0 3px #10b981, 0 0 0 6px rgba(16, 185, 129, 0.28);
     }
-    @keyframes dicePop {
-      0% { transform: scale(0.82) rotate(-8deg); }
-      60% { transform: scale(1.08) rotate(5deg); }
-      100% { transform: scale(1) rotate(0deg); }
+    .dice-spin {
+      animation: diceSpin 0.45s ease;
     }
-    .dice-pop {
-      animation: dicePop 0.28s ease-out;
+    @keyframes diceSpin {
+      0% { transform: rotate(0deg) scale(0.92); }
+      50% { transform: rotate(180deg) scale(1.12); }
+      100% { transform: rotate(360deg) scale(1); }
     }
   </style>
 </head>
@@ -83,8 +157,8 @@
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
         <a href="#home" data-nav="home" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Overview</a>
         <a href="#about" data-nav="about" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Profile</a>
-        <a href="#experience" data-nav="experience" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Practice Areas</a>
-        <a href="#skills" data-nav="skills" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Competencies</a>
+        <a href="#experience" data-nav="experience" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Practice</a>
+        <a href="#skills" data-nav="skills" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Skills</a>
         <a href="#ludo-lounge" data-nav="ludo-lounge" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Ludo Lounge</a>
         <a href="#contact" data-nav="contact" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Consultation</a>
       </nav>
@@ -109,7 +183,7 @@
       <a href="#home" class="block py-1.5 text-slate-700 dark:text-slate-200">Overview</a>
       <a href="#about" class="block py-1.5 text-slate-700 dark:text-slate-200">Profile</a>
       <a href="#experience" class="block py-1.5 text-slate-700 dark:text-slate-200">Practice Areas</a>
-      <a href="#skills" class="block py-1.5 text-slate-700 dark:text-slate-200">Competencies</a>
+      <a href="#skills" class="block py-1.5 text-slate-700 dark:text-slate-200">Core Competencies</a>
       <a href="#ludo-lounge" class="block py-1.5 text-slate-700 dark:text-slate-200">Ludo Lounge</a>
       <a href="#contact" class="block py-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">Consultation</a>
     </div>
@@ -151,7 +225,7 @@
                 Request Consultation
               </a>
               <a href="#ludo-lounge" class="px-6 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 hover:border-emerald-500 text-slate-800 dark:text-slate-100 font-semibold text-sm transition">
-                Play Multiplayer Ludo
+                Enter Ludo Lounge
               </a>
             </div>
 
@@ -301,131 +375,105 @@
       </div>
     </section>
 
-    <!-- Integrated Multiplayer Ludo Lounge with Per-Player Voice & Video -->
+    <!-- Pictorial Multiplayer Ludo Lounge with Cross-Device PeerJS + Per-Seat Video/Mic -->
     <section id="ludo-lounge" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/80 dark:border-slate-800/80">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-9 reveal">
         <div>
-          <div class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Interactive Lounge</div>
-          <h2 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Multiplayer Ludo with Per-Player Voice &amp; Video</h2>
+          <div class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Interactive Table Studio</div>
+          <h2 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Ludo Lounge &bull; Cross-Device Voice &amp; Video</h2>
           <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
-            Join via Random Queue or a Private Room Code, sync turns across open tabs via <code class="text-xs">BroadcastChannel</code>, and toggle individual camera/microphone pods for all four seats.
+            Create or join a room code across phones and laptops, use Random Queue, claim a seat, and turn on live camera &amp; microphone feeds.
           </p>
         </div>
-        <span id="ludoSyncBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 w-fit">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          Sync: Local + BroadcastChannel (WebRTC Hook Ready)
-        </span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="ludoSyncBadge" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+            PeerJS Connecting...
+          </span>
+          <span id="ludoRoomBadge" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white">
+            Room: LOBBY-01
+          </span>
+        </div>
       </div>
 
-      <!-- Lobby & Matchmaking Bar -->
-      <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-navy-900 border-[1.5px] border-slate-300 dark:border-slate-700 shadow-sm mb-7 reveal">
+      <!-- Lobby & Media Command Bar -->
+      <div class="p-5 rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-7 reveal">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
           <div class="md:col-span-3">
-            <label for="ludoNameInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Your Display Name</label>
-            <input id="ludoNameInput" type="text" value="Raj" maxlength="20"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-navy-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+            <label for="playerNameInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Player Name</label>
+            <input id="playerNameInput" type="text" value="Raj" maxlength="18"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
           </div>
-
-          <div class="md:col-span-2">
-            <label for="ludoSeatSelect" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Preferred Seat</label>
-            <select id="ludoSeatSelect"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-navy-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
-              <option value="red">Red (Seat 1)</option>
-              <option value="green">Green (Seat 2)</option>
-              <option value="yellow">Yellow (Seat 3)</option>
-              <option value="blue">Blue (Seat 4)</option>
-            </select>
-          </div>
-
           <div class="md:col-span-3">
-            <label for="ludoCodeInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Room Code</label>
+            <label for="roomCodeInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Room Code</label>
             <div class="flex gap-2">
-              <input id="ludoCodeInput" type="text" placeholder="e.g. KTM409" maxlength="10"
-                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-navy-950 text-sm uppercase tracking-wider text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
-              <button id="joinCodeBtn" type="button"
-                class="px-3.5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
-                Join
-              </button>
+              <input id="roomCodeInput" type="text" value="LOBBY-01" maxlength="14"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-950 text-sm uppercase tracking-wider text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+              <button id="copyRoomBtn" type="button" class="px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-emerald-500">Copy</button>
             </div>
           </div>
-
-          <div class="md:col-span-4 flex flex-wrap gap-2">
-            <button id="randomQueueBtn" type="button"
-              class="flex-1 min-w-[130px] py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+          <div class="md:col-span-6 flex flex-wrap gap-2">
+            <button id="randomMatchBtn" type="button" class="flex-1 min-w-[120px] py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
               Random Join
             </button>
-            <button id="createCodeBtn" type="button"
-              class="flex-1 min-w-[130px] py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-600 hover:border-emerald-500 text-slate-800 dark:text-slate-100 text-xs font-bold transition">
-              Create Room Code
+            <button id="createRoomBtn" type="button" class="flex-1 min-w-[120px] py-2.5 px-3.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+              Create Code
             </button>
-          </div>
-        </div>
-
-        <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div id="ludoLobbyStatus" class="text-slate-600 dark:text-slate-300 font-medium">
-            Lobby: Local Table (RED) &bull; Open another browser tab with the same room code to test live multi-tab sync.
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="myMicBtn" type="button"
-              class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-navy-950 font-bold text-slate-800 dark:text-slate-100 hover:border-emerald-500 transition">
-              My Mic: Off
+            <button id="joinRoomBtn" type="button" class="py-2.5 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-emerald-500 transition">
+              Join Code
             </button>
-            <button id="myCamBtn" type="button"
-              class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-navy-950 font-bold text-slate-800 dark:text-slate-100 hover:border-emerald-500 transition">
-              My Video: Off
+            <button id="ludoMicBtn" type="button" class="py-2.5 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-emerald-500 transition">
+              Mic: Off
+            </button>
+            <button id="ludoCamBtn" type="button" class="py-2.5 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-emerald-500 transition">
+              Cam: Off
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Board + 4-Seat Individual Video Pods Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-        <!-- 15x15 Ludo Board -->
-        <div class="lg:col-span-7 reveal">
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-navy-900 border-[1.5px] border-slate-300 dark:border-slate-700 shadow-lg space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span id="ludoTurnDot" class="w-4 h-4 rounded-full bg-red-600 ring-2 ring-offset-2 ring-red-600/40"></span>
+      <!-- Main Table Layout: Board + 4-Seat Video Grid -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
+        <div class="xl:col-span-7 reveal">
+          <div class="ludo-frame rounded-3xl p-3.5 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5 text-white">
+              <div class="flex items-center gap-2.5">
+                <span id="activeTurnSwatch" class="w-4 h-4 rounded-full bg-red-500 ring-2 ring-white/80"></span>
                 <div>
-                  <div id="ludoTurnText" class="text-sm font-extrabold text-slate-900 dark:text-white">RED&rsquo;s Turn &bull; Roll Dice</div>
-                  <div id="ludoRoomMeta" class="text-xs text-slate-500 dark:text-slate-400">Room: LOCAL &bull; Safe squares marked with &#9733;</div>
+                  <div id="activeTurnText" class="text-sm font-extrabold tracking-tight">RED Seat Turn</div>
+                  <div id="ludoStatusLine" class="text-[11px] text-slate-300">Share your room code or click Create Code to host.</div>
                 </div>
               </div>
-
               <div class="flex items-center gap-2.5">
-                <div id="ludoDiceFace" class="w-12 h-12 rounded-2xl bg-slate-900 text-white font-display text-xl font-extrabold flex items-center justify-center border border-emerald-500/50">
-                  -
+                <div id="diceReadout" class="w-11 h-11 rounded-2xl bg-white text-slate-900 font-display text-xl font-extrabold flex items-center justify-center shadow">
+                  &bull;
                 </div>
-                <button id="ludoRollBtn" type="button"
-                  class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+                <button id="rollDiceBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">
                   Roll Dice
+                </button>
+                <button id="resetBoardBtn" type="button" class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition">
+                  Reset
                 </button>
               </div>
             </div>
 
-            <div class="w-full max-w-[540px] mx-auto aspect-square rounded-2xl overflow-hidden border-2 border-slate-800 bg-slate-200 p-1 shadow-inner">
-              <div id="ludoBoardGrid" class="ludo-grid w-full h-full gap-[1px] bg-slate-300"></div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-              <span id="ludoActionLog">Roll the dice, then click a highlighted token to move. Sixes grant a bonus roll; landing on an opponent captures their token.</span>
-              <button id="ludoResetBtn" type="button" class="font-bold text-emerald-600 dark:text-emerald-400 hover:underline">Reset Match</button>
+            <div class="aspect-square w-full rounded-2xl overflow-hidden border-2 border-white/20">
+              <div id="ludoGrid" class="ludo-grid w-full h-full"></div>
             </div>
           </div>
         </div>
 
-        <!-- 4 Individual Player Voice & Video Pods (Red, Green, Yellow, Blue) -->
-        <div class="lg:col-span-5 reveal">
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-navy-900 border-[1.5px] border-slate-300 dark:border-slate-700 shadow-lg space-y-4">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Table Video &amp; Voice Pods</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Individual camera, mic meter, and local mute/hide per seat.</p>
-              </div>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-300">4 Seats</span>
-            </div>
+        <div class="xl:col-span-5 space-y-4 reveal">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Player Seats &amp; Live Video</h3>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Auto-assigned on join; click Claim to switch</span>
+          </div>
 
-            <div id="videoPodsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+          <div id="seatPodsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+            <div class="font-bold text-slate-900 dark:text-white">Quick Rules &amp; Cross-Device Notes</div>
+            <p>Roll a <strong class="text-emerald-600 dark:text-emerald-400">6</strong> to exit a colored yard; <strong class="text-emerald-600 dark:text-emerald-400">&#9733;</strong> cells are safe; landing on an opponent sends their token home.</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Host stays in the room while guests join with the code; if a guest reloads, they can re-join the same code to re-sync.</p>
           </div>
         </div>
       </div>
@@ -511,7 +559,6 @@
               </div>
             </div>
 
-            <!-- Appointment-only fields -->
             <div id="appointmentFields" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/70">
               <div>
                 <label for="dateInput" class="block text-xs font-bold text-slate-900 dark:text-white mb-1">
@@ -637,10 +684,10 @@
   <script>
     (function () {
       // =========================================================================
-      // 1. Portfolio Theme, Scroll Reveal, Notifications & Admin Inbox (raj2026)
+      // 1) PORTFOLIO & ADMIN INBOX
       // =========================================================================
       const OWNER_PASSCODE = "raj2026";
-      const SHARED_INBOX_URL = ""; // Leave "" on GitHub Pages/static hosts to prevent 404s
+      const SHARED_INBOX_URL = "";
 
       const STORAGE_KEY = "raj_portfolio_inbox_v2";
       const THEME_KEY = "raj_portfolio_theme_v1";
@@ -677,7 +724,10 @@
         savedTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       } catch (_) {}
       applyTheme(savedTheme);
-      themeToggle.addEventListener("click", () => applyTheme(htmlEl.classList.contains("dark") ? "light" : "dark"));
+
+      themeToggle.addEventListener("click", () => {
+        applyTheme(htmlEl.classList.contains("dark") ? "light" : "dark");
+      });
 
       const mobileMenuBtn = document.getElementById("mobileMenuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
@@ -695,14 +745,17 @@
       document.documentElement.classList.add("reveal-ready");
       const revealEls = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08 });
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
         revealEls.forEach((el) => observer.observe(el));
         setTimeout(() => revealEls.forEach((el) => el.classList.add("is-visible")), 1200);
       } else {
@@ -715,10 +768,14 @@
       const toastPreview = document.getElementById("toastPreview");
       const dismissToastBtn = document.getElementById("dismissToastBtn");
       const enableNotifyBtn = document.getElementById("enableNotifyBtn");
+
       dismissToastBtn.addEventListener("click", () => notifyToast.classList.add("hidden"));
 
       function syncNotifyButton() {
-        if (!("Notification" in window)) { enableNotifyBtn.textContent = "Alerts: In-App"; return; }
+        if (!("Notification" in window)) {
+          enableNotifyBtn.textContent = "Alerts: In-App";
+          return;
+        }
         if (Notification.permission === "granted") enableNotifyBtn.textContent = "Alerts: On";
         else if (Notification.permission === "denied") enableNotifyBtn.textContent = "Alerts: Blocked";
         else enableNotifyBtn.textContent = "Alerts: Off";
@@ -739,6 +796,7 @@
           : (item.message || "");
         notifyToast.classList.remove("hidden");
         setTimeout(() => notifyToast.classList.add("hidden"), 7000);
+
         if ("Notification" in window && Notification.permission === "granted") {
           try {
             new Notification(isAppointment ? `Consultation: ${item.name}` : `Inquiry: ${item.name}`, {
@@ -760,6 +818,7 @@
           return { messages: [], appointments: [] };
         }
       }
+
       function saveLocalStore(store) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
       }
@@ -770,26 +829,11 @@
 
       const unreadBadge = document.getElementById("unreadBadge");
       function updateUnreadBadge() {
-        unreadBadge.textContent = String(
-          storeCache.messages.filter((m) => !m.read).length +
-          storeCache.appointments.filter((a) => !a.read).length
-        );
+        const uMsg = storeCache.messages.filter((m) => !m.read).length;
+        const uApt = storeCache.appointments.filter((a) => !a.read).length;
+        unreadBadge.textContent = String(uMsg + uApt);
       }
       updateUnreadBadge();
-
-      async function syncStoreToServer(nextStore) {
-        storeCache = nextStore;
-        saveLocalStore(nextStore);
-        updateUnreadBadge();
-        if (!hasSharedBackend || !isUnlocked || !activePasscode) return;
-        try {
-          await fetch(`${SHARED_INBOX_URL}?passcode=${encodeURIComponent(activePasscode)}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json", "X-Inbox-Passcode": activePasscode },
-            body: JSON.stringify(nextStore)
-          });
-        } catch (_) {}
-      }
 
       let currentKind = "message";
       const kindTabs = document.querySelectorAll(".kind-tab");
@@ -797,7 +841,6 @@
       const dateInput = document.getElementById("dateInput");
       const slotInput = document.getElementById("slotInput");
       const modeInput = document.getElementById("modeInput");
-      const submitLabel = document.getElementById("submitLabel");
 
       kindTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
@@ -821,6 +864,7 @@
       const charCount = document.getElementById("charCount");
       const formBanner = document.getElementById("formBanner");
       const submitBtn = document.getElementById("submitBtn");
+      const submitLabel = document.getElementById("submitLabel");
 
       function setFieldError(id, msg) {
         const errEl = document.querySelector(`[data-error-for="${id}"]`);
@@ -828,8 +872,13 @@
         errEl.textContent = msg || "";
         errEl.classList.toggle("hidden", !msg);
       }
-      [nameInput, emailInput, messageInput, dateInput].forEach((el) => el.addEventListener("input", () => setFieldError(el.id, "")));
-      messageInput.addEventListener("input", () => { charCount.textContent = `${messageInput.value.length} / 1000`; });
+
+      [nameInput, emailInput, messageInput, dateInput].forEach((el) => {
+        el.addEventListener("input", () => setFieldError(el.id, ""));
+      });
+      messageInput.addEventListener("input", () => {
+        charCount.textContent = `${messageInput.value.length} / 1000`;
+      });
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -840,6 +889,8 @@
         const subject = subjectInput.value;
         const message = messageInput.value.trim();
         const date = dateInput.value;
+        const timeSlot = slotInput.value;
+        const mode = modeInput.value;
 
         if (name.length < 2) { setFieldError("nameInput", "Please provide your full name."); valid = false; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldError("emailInput", "Please provide a valid email address."); valid = false; }
@@ -853,14 +904,12 @@
           return;
         }
 
-        submitBtn.disabled = true;
         const localItem = {
           id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          kind: currentKind,
-          name, email, phone, subject, message,
+          kind: currentKind, name, email, phone, subject, message,
           date: currentKind === "appointment" ? date : "",
-          timeSlot: currentKind === "appointment" ? slotInput.value : "",
-          mode: currentKind === "appointment" ? modeInput.value : "",
+          timeSlot: currentKind === "appointment" ? timeSlot : "",
+          mode: currentKind === "appointment" ? mode : "",
           status: currentKind === "appointment" ? "pending" : "new",
           read: false,
           createdAt: new Date().toISOString()
@@ -873,13 +922,13 @@
 
         form.reset();
         charCount.textContent = "0 / 1000";
-        submitBtn.disabled = false;
         formBanner.className = "p-4 rounded-xl text-sm font-medium border bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200";
-        formBanner.textContent = currentKind === "appointment" ? "Consultation request recorded in the Admin Inbox." : "Inquiry recorded in the Admin Inbox.";
+        formBanner.textContent = currentKind === "appointment"
+          ? "Consultation request recorded in the Admin Inbox."
+          : "Inquiry recorded in the Admin Inbox.";
         formBanner.classList.remove("hidden");
       });
 
-      // Admin Inbox modal
       const inboxModal = document.getElementById("inboxModal");
       const openInboxBtn = document.getElementById("openInboxBtn");
       const closeInboxBtn = document.getElementById("closeInboxBtn");
@@ -895,11 +944,90 @@
       const messagesList = document.getElementById("messagesList");
       const sectionBtns = document.querySelectorAll(".section-btn");
       const filterBtns = document.querySelectorAll(".filter-btn");
+
       let activeSection = "messages";
       let activeFilter = "all";
 
+      function openInbox() {
+        inboxModal.classList.remove("hidden");
+        passcodeError.classList.add("hidden");
+        if (isUnlocked) {
+          inboxLockView.classList.add("hidden");
+          inboxContentView.classList.remove("hidden");
+          renderItems();
+        } else {
+          inboxLockView.classList.remove("hidden");
+          inboxContentView.classList.add("hidden");
+          setTimeout(() => passcodeInput.focus(), 50);
+        }
+      }
+
+      openInboxBtn.addEventListener("click", openInbox);
+      closeInboxBtn.addEventListener("click", () => inboxModal.classList.add("hidden"));
+      inboxModal.addEventListener("click", (e) => { if (e.target === inboxModal) inboxModal.classList.add("hidden"); });
+
+      unlockForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = passcodeInput.value.trim();
+        if (entered !== OWNER_PASSCODE) { passcodeError.classList.remove("hidden"); return; }
+        activePasscode = entered;
+        isUnlocked = true;
+        storeCache = loadLocalStore();
+        updateUnreadBadge();
+        passcodeInput.value = "";
+        passcodeError.classList.add("hidden");
+        inboxLockView.classList.add("hidden");
+        inboxContentView.classList.remove("hidden");
+        renderItems();
+      });
+
+      lockInboxBtn.addEventListener("click", () => {
+        isUnlocked = false;
+        activePasscode = "";
+        inboxContentView.classList.add("hidden");
+        inboxLockView.classList.remove("hidden");
+      });
+
+      refreshInboxBtn.addEventListener("click", () => { storeCache = loadLocalStore(); renderItems(); });
+
+      sectionBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSection = btn.dataset.section;
+          sectionBtns.forEach((b) => {
+            b.className = b.dataset.section === activeSection
+              ? "section-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 dark:bg-emerald-600 text-white"
+              : "section-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200";
+          });
+          renderItems();
+        });
+      });
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            b.className = b.dataset.filter === activeFilter
+              ? "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white"
+              : "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200";
+          });
+          renderItems();
+        });
+      });
+
+      inboxSearch.addEventListener("input", renderItems);
+
+      clearAllBtn.addEventListener("click", () => {
+        if (!confirm(`Clear all ${activeSection === "appointments" ? "consultations" : "inquiries"}?`)) return;
+        storeCache = { ...storeCache, [activeSection]: [] };
+        saveLocalStore(storeCache);
+        updateUnreadBadge();
+        renderItems();
+      });
+
       function escapeHtml(str) {
-        return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        return String(str || "")
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
 
       function renderItems() {
@@ -907,14 +1035,17 @@
         const items = (storeCache[activeSection] || []).filter((item) => {
           if (activeFilter === "unread" && item.read) return false;
           if (!query) return true;
-          return [item.name, item.email, item.subject, item.date, item.message].some((v) => String(v || "").toLowerCase().includes(query));
+          return [item.name, item.email, item.subject, item.date, item.message]
+            .some((v) => String(v || "").toLowerCase().includes(query));
         });
 
         if (!items.length) {
           messagesList.innerHTML = `<div class="text-center py-12 text-sm text-slate-500 dark:text-slate-400">No ${activeSection === "appointments" ? "consultations" : "inquiries"} match this filter.</div>`;
           return;
         }
+
         messagesList.innerHTML = items.map((item) => {
+          const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleString() : "";
           const isApt = activeSection === "appointments";
           return `
             <article class="p-4 rounded-2xl border ${item.read ? "border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900" : "border-emerald-400/60 bg-emerald-50/40 dark:bg-emerald-950/20"} space-y-2.5">
@@ -927,7 +1058,7 @@
                   </div>
                   <div class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(item.email)}${item.phone ? ` &bull; ${escapeHtml(item.phone)}` : ""}</div>
                 </div>
-                <div class="text-[11px] text-slate-400">${escapeHtml(item.createdAt ? new Date(item.createdAt).toLocaleString() : "")}</div>
+                <div class="text-[11px] text-slate-400">${escapeHtml(dateStr)}</div>
               </div>
               <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">
                 ${escapeHtml(item.subject || "Inquiry")}
@@ -935,8 +1066,11 @@
               </div>
               <p class="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(item.message)}</p>
               <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                <button data-action="toggle" data-id="${escapeHtml(item.id)}" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold">${item.read ? "Mark Unread" : "Mark Read"}</button>
-                ${isApt ? `<button data-action="confirm" data-id="${escapeHtml(item.id)}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-semibold">Confirm</button><button data-action="cancel" data-id="${escapeHtml(item.id)}" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold">Cancel</button>` : ""}
+                <button data-action="toggle" data-id="${escapeHtml(item.id)}" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold hover:border-emerald-500">${item.read ? "Mark Unread" : "Mark Read"}</button>
+                ${isApt ? `
+                  <button data-action="confirm" data-id="${escapeHtml(item.id)}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-semibold">Confirm</button>
+                  <button data-action="cancel" data-id="${escapeHtml(item.id)}" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold">Cancel</button>
+                ` : ""}
                 <a href="mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent("Re: " + (item.subject || "Portfolio Consultation"))}" class="px-3 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-semibold">Reply via Email</a>
                 <button data-action="delete" data-id="${escapeHtml(item.id)}" class="px-3 py-1 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 font-semibold">Delete</button>
               </div>
@@ -945,367 +1079,553 @@
         }).join("");
       }
 
-      openInboxBtn.addEventListener("click", () => {
-        inboxModal.classList.remove("hidden");
-        passcodeError.classList.add("hidden");
-        if (isUnlocked) { inboxLockView.classList.add("hidden"); inboxContentView.classList.remove("hidden"); renderItems(); }
-        else { inboxLockView.classList.remove("hidden"); inboxContentView.classList.add("hidden"); setTimeout(() => passcodeInput.focus(), 50); }
-      });
-      closeInboxBtn.addEventListener("click", () => inboxModal.classList.add("hidden"));
-      inboxModal.addEventListener("click", (e) => { if (e.target === inboxModal) inboxModal.classList.add("hidden"); });
-
-      unlockForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const entered = passcodeInput.value.trim();
-        if (hasSharedBackend) {
-          try {
-            const res = await fetch(`${SHARED_INBOX_URL}?passcode=${encodeURIComponent(entered)}`, {
-              headers: { "X-Inbox-Passcode": entered }, cache: "no-store"
-            });
-            if (!res.ok) { passcodeError.classList.remove("hidden"); return; }
-            const data = await res.json();
-            storeCache = { messages: data.messages || [], appointments: data.appointments || [] };
-            saveLocalStore(storeCache);
-          } catch (_) { passcodeError.classList.remove("hidden"); return; }
-        } else if (entered !== OWNER_PASSCODE) {
-          passcodeError.classList.remove("hidden");
+      messagesList.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        const list = [...(storeCache[activeSection] || [])];
+        if (action === "toggle") {
+          const found = list.find((x) => x.id === id);
+          if (found) found.read = !found.read;
+        } else if (action === "confirm") {
+          const found = list.find((x) => x.id === id);
+          if (found) { found.status = "confirmed"; found.read = true; }
+        } else if (action === "cancel") {
+          const found = list.find((x) => x.id === id);
+          if (found) { found.status = "cancelled"; found.read = true; }
+        } else if (action === "delete") {
+          storeCache = { ...storeCache, [activeSection]: list.filter((x) => x.id !== id) };
+          saveLocalStore(storeCache);
+          updateUnreadBadge();
+          renderItems();
           return;
         }
-        activePasscode = entered;
-        isUnlocked = true;
-        passcodeInput.value = "";
-        passcodeError.classList.add("hidden");
-        inboxLockView.classList.add("hidden");
-        inboxContentView.classList.remove("hidden");
+        storeCache = { ...storeCache, [activeSection]: list };
+        saveLocalStore(storeCache);
         updateUnreadBadge();
         renderItems();
       });
 
-      lockInboxBtn.addEventListener("click", () => { isUnlocked = false; activePasscode = ""; inboxContentView.classList.add("hidden"); inboxLockView.classList.remove("hidden"); });
-      refreshInboxBtn.addEventListener("click", () => { storeCache = loadLocalStore(); updateUnreadBadge(); renderItems(); });
-      inboxSearch.addEventListener("input", renderItems);
-      sectionBtns.forEach((btn) => btn.addEventListener("click", () => {
-        activeSection = btn.dataset.section;
-        sectionBtns.forEach((b) => { b.className = b.dataset.section === activeSection ? "section-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 dark:bg-emerald-600 text-white" : "section-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200"; });
-        renderItems();
-      }));
-      filterBtns.forEach((btn) => btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.filter;
-        filterBtns.forEach((b) => { b.className = b.dataset.filter === activeFilter ? "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white" : "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200"; });
-        renderItems();
-      }));
-      clearAllBtn.addEventListener("click", async () => {
-        await syncStoreToServer({ ...storeCache, [activeSection]: [] });
-        renderItems();
-      });
-      messagesList.addEventListener("click", async (e) => {
-        const btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-        const list = [...(storeCache[activeSection] || [])];
-        const item = list.find((x) => x.id === btn.dataset.id);
-        if (!item) return;
-        if (btn.dataset.action === "toggle") item.read = !item.read;
-        if (btn.dataset.action === "confirm") { item.status = "confirmed"; item.read = true; }
-        if (btn.dataset.action === "cancel") { item.status = "cancelled"; item.read = true; }
-        if (btn.dataset.action === "delete") {
-          await syncStoreToServer({ ...storeCache, [activeSection]: list.filter((x) => x.id !== item.id) });
-          renderItems();
-          return;
-        }
-        await syncStoreToServer({ ...storeCache, [activeSection]: list });
-        renderItems();
-      });
-
       // =========================================================================
-      // 2. Multiplayer Ludo Engine + BroadcastChannel Sync + WebRTC Hook
+      // 2) CROSS-DEVICE PEERJS LUDO MULTIPLAYER + PER-SEAT AUDIO/VIDEO
       // =========================================================================
-      const LUDO_SIGNALING_WS_URL = ""; // Optional: wss://your-signaling-server.example
-      const SEATS = ["red", "green", "yellow", "blue"];
-      const SEAT_HEX = { red: "#dc2626", green: "#16a34a", yellow: "#eab308", blue: "#2563eb" };
-      const SEAT_LABEL = { red: "RED", green: "GREEN", yellow: "YELLOW", blue: "BLUE" };
-
+      const SEATS = [
+        { id: "red", label: "RED", hex: "#dc2626", start: 0 },
+        { id: "green", label: "GREEN", hex: "#16a34a", start: 13 },
+        { id: "yellow", label: "YELLOW", hex: "#eab308", start: 26 },
+        { id: "blue", label: "BLUE", hex: "#2563eb", start: 39 }
+      ];
+      const SAFE_INDICES = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
       const TRACK = [
         [6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],
         [1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],
         [8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],
         [13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]
       ];
-      const SAFE_INDICES = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
-      const START_OFFSET = { red: 0, green: 13, yellow: 26, blue: 39 };
-      const HOME_YARDS = {
+      const YARD_COORDS = {
         red: [[1,1],[1,4],[4,1],[4,4]],
         green: [[1,10],[1,13],[4,10],[4,13]],
         yellow: [[10,10],[10,13],[13,10],[13,13]],
         blue: [[10,1],[10,4],[13,1],[13,4]]
       };
-      const HOME_STRETCH = {
-        red: [[7,1],[7,2],[7,3],[7,4],[7,5]],
-        green: [[1,7],[2,7],[3,7],[4,7],[5,7]],
-        yellow: [[7,13],[7,12],[7,11],[7,10],[7,9]],
-        blue: [[13,7],[12,7],[11,7],[10,7],[9,7]]
+
+      const ludoGrid = document.getElementById("ludoGrid");
+      const seatPodsGrid = document.getElementById("seatPodsGrid");
+      const roomCodeInput = document.getElementById("roomCodeInput");
+      const playerNameInput = document.getElementById("playerNameInput");
+      const roomBadge = document.getElementById("ludoRoomBadge");
+      const syncBadge = document.getElementById("ludoSyncBadge");
+      const activeTurnSwatch = document.getElementById("activeTurnSwatch");
+      const activeTurnText = document.getElementById("activeTurnText");
+      const ludoStatusLine = document.getElementById("ludoStatusLine");
+      const diceReadout = document.getElementById("diceReadout");
+      const rollDiceBtn = document.getElementById("rollDiceBtn");
+      const ludoMicBtn = document.getElementById("ludoMicBtn");
+      const ludoCamBtn = document.getElementById("ludoCamBtn");
+
+      const clientId = "peer_" + Math.random().toString(36).slice(2, 8);
+      let roomCode = "LOBBY-01";
+      let isHost = true;
+      let mySeat = "red";
+      let peer = null;
+      let hostConn = null;
+      const guestConns = {};
+      const peerSeatMap = {}; // peerId -> seatId
+      const remoteStreams = {}; // seatId -> MediaStream
+      let broadcastChannel = null;
+
+      let localStream = null;
+      let micOn = false;
+      let camOn = false;
+      let audioCtx = null;
+
+      let ludoState = {
+        turnIdx: 0,
+        dice: null,
+        seats: {
+          red: { name: "Raj (Host)", claimedBy: clientId, peerId: null },
+          green: { name: "Open Seat", claimedBy: null, peerId: null },
+          yellow: { name: "Open Seat", claimedBy: null, peerId: null },
+          blue: { name: "Open Seat", claimedBy: null, peerId: null }
+        },
+        tokens: {
+          red: [-1, -1, -1, -1],
+          green: [-1, -1, -1, -1],
+          yellow: [-1, -1, -1, -1],
+          blue: [-1, -1, -1, -1]
+        }
       };
 
-      const boardGridEl = document.getElementById("ludoBoardGrid");
-      const ludoRollBtn = document.getElementById("ludoRollBtn");
-      const ludoResetBtn = document.getElementById("ludoResetBtn");
-      const ludoDiceFace = document.getElementById("ludoDiceFace");
-      const ludoTurnText = document.getElementById("ludoTurnText");
-      const ludoTurnDot = document.getElementById("ludoTurnDot");
-      const ludoRoomMeta = document.getElementById("ludoRoomMeta");
-      const ludoLobbyStatus = document.getElementById("ludoLobbyStatus");
-      const ludoActionLog = document.getElementById("ludoActionLog");
-      const ludoNameInput = document.getElementById("ludoNameInput");
-      const ludoSeatSelect = document.getElementById("ludoSeatSelect");
-      const ludoCodeInput = document.getElementById("ludoCodeInput");
-
-      function createInitialTokens() {
-        return { red: [-1,-1,-1,-1], green: [-1,-1,-1,-1], yellow: [-1,-1,-1,-1], blue: [-1,-1,-1,-1] };
+      function normalizeCode(raw) {
+        return String(raw || "LOBBY-01").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 14) || "LOBBY-01";
       }
 
-      let roomCode = "LOCAL";
-      let localSeat = "red";
-      let playersMeta = {
-        red: { name: "Raj", connected: true },
-        green: { name: "Seat 2", connected: false },
-        yellow: { name: "Seat 3", connected: false },
-        blue: { name: "Seat 4", connected: false }
-      };
-      let gameState = { turnIndex: 0, dice: null, tokens: createInitialTokens() };
+      function peerIdForRoom(code) {
+        return "raj-ludo-" + code.toLowerCase().replace(/[^a-z0-9-]/g, "");
+      }
 
-      let syncChannel = null;
-      const peerConnections = {}; // seat -> RTCPeerConnection (hook for signaling server)
-      const remoteStreams = {};   // seat -> MediaStream
+      function findFirstOpenSeat() {
+        const open = SEATS.find((s) => !ludoState.seats[s.id].claimedBy);
+        return open ? open.id : "green";
+      }
 
-      function connectBroadcastChannel(code) {
-        if (syncChannel) { try { syncChannel.close(); } catch (_) {} }
-        if (!("BroadcastChannel" in window)) return;
-        syncChannel = new BroadcastChannel(`raj_ludo_room_${code}`);
-        syncChannel.onmessage = (ev) => {
-          const msg = ev.data || {};
-          if (msg.type === "STATE") {
-            gameState = msg.state;
-            renderBoard();
-          } else if (msg.type === "PRESENCE" && msg.seat) {
-            playersMeta[msg.seat] = { name: msg.name || SEAT_LABEL[msg.seat], connected: true };
-            renderVideoPods();
-          }
-        };
-        broadcastPresence();
+      function setupBroadcastFallback(code) {
+        if (broadcastChannel) broadcastChannel.close();
+        if ("BroadcastChannel" in window) {
+          broadcastChannel = new BroadcastChannel("raj_ludo_" + code);
+          broadcastChannel.onmessage = (ev) => {
+            if (!ev.data || ev.data.sender === clientId) return;
+            if (ev.data.type === "state") {
+              ludoState = ev.data.state;
+              renderLudo();
+            }
+          };
+        }
       }
 
       function broadcastState() {
-        if (syncChannel) {
-          try { syncChannel.postMessage({ type: "STATE", roomCode, state: gameState }); } catch (_) {}
+        if (broadcastChannel) broadcastChannel.postMessage({ type: "state", sender: clientId, state: ludoState });
+        if (isHost) {
+          Object.values(guestConns).forEach((conn) => {
+            if (conn && conn.open) conn.send({ type: "state", state: ludoState });
+          });
+        } else if (hostConn && hostConn.open) {
+          hostConn.send({ type: "state", state: ludoState });
         }
       }
 
-      function broadcastPresence() {
-        if (syncChannel) {
-          try {
-            syncChannel.postMessage({
-              type: "PRESENCE",
-              roomCode,
-              seat: localSeat,
-              name: (ludoNameInput.value || "").trim() || SEAT_LABEL[localSeat]
-            });
-          } catch (_) {}
+      function callPeerWithMedia(targetPeerId) {
+        if (!peer || !localStream || (!micOn && !camOn) || !targetPeerId) return;
+        const call = peer.call(targetPeerId, localStream, { metadata: { seat: mySeat } });
+        if (call) {
+          call.on("stream", (stream) => {
+            const seatId = call.metadata?.seat || peerSeatMap[targetPeerId] || "green";
+            remoteStreams[seatId] = stream;
+            renderSeatPods();
+          });
         }
       }
 
-      function joinRoom(code, modeLabel) {
-        roomCode = (code || "LOCAL").toUpperCase();
-        localSeat = ludoSeatSelect.value;
-        playersMeta[localSeat] = { name: (ludoNameInput.value || "").trim() || SEAT_LABEL[localSeat], connected: true };
-        ludoRoomMeta.textContent = `Room: ${roomCode} (${modeLabel}) • Safe squares marked with ★`;
-        ludoLobbyStatus.textContent = `Seated as ${playersMeta[localSeat].name} (${SEAT_LABEL[localSeat]}) in ${modeLabel} room ${roomCode}.`;
-        connectBroadcastChannel(roomCode);
-        attachLocalStreamToSeatPod();
-        renderVideoPods();
+      function initPeerHost(code) {
+        roomCode = normalizeCode(code);
+        roomCodeInput.value = roomCode;
+        roomBadge.textContent = `Room: ${roomCode}`;
+        isHost = true;
+        mySeat = "red";
+        setupBroadcastFallback(roomCode);
+
+        if (peer) { peer.destroy(); peer = null; }
+        if (typeof Peer === "undefined") {
+          syncBadge.textContent = "Local Tab Sync Only";
+          return;
+        }
+
+        const hostPeerId = peerIdForRoom(roomCode);
+        peer = new Peer(hostPeerId);
+
+        peer.on("open", () => {
+          ludoState.seats.red = { name: (playerNameInput.value.trim() || "Raj") + " (Host)", claimedBy: clientId, peerId: peer.id };
+          syncBadge.textContent = "Host Online (Cross-Device)";
+          ludoStatusLine.textContent = `Hosting ${roomCode}. Share code with friends to join.`;
+          renderLudo();
+        });
+
+        peer.on("connection", (conn) => {
+          conn.on("open", () => {
+            const openSeat = findFirstOpenSeat();
+            guestConns[conn.peer] = conn;
+            peerSeatMap[conn.peer] = openSeat;
+            ludoState.seats[openSeat] = { name: "Guest (" + openSeat.toUpperCase() + ")", claimedBy: conn.peer, peerId: conn.peer };
+            conn.send({ type: "welcome", assignedSeat: openSeat, state: ludoState });
+            broadcastState();
+            renderLudo();
+            callPeerWithMedia(conn.peer);
+          });
+
+          conn.on("data", (msg) => {
+            if (!msg) return;
+            if (msg.type === "hello" && msg.name) {
+              const s = peerSeatMap[conn.peer];
+              if (s) ludoState.seats[s].name = msg.name;
+              broadcastState();
+              renderLudo();
+            } else if (msg.type === "claim" && msg.seat) {
+              if (!ludoState.seats[msg.seat].claimedBy || ludoState.seats[msg.seat].claimedBy === conn.peer) {
+                Object.keys(ludoState.seats).forEach((k) => {
+                  if (ludoState.seats[k].claimedBy === conn.peer) {
+                    ludoState.seats[k] = { name: "Open Seat", claimedBy: null, peerId: null };
+                  }
+                });
+                peerSeatMap[conn.peer] = msg.seat;
+                ludoState.seats[msg.seat] = { name: msg.name || "Guest", claimedBy: conn.peer, peerId: conn.peer };
+                conn.send({ type: "seat_confirmed", assignedSeat: msg.seat });
+                broadcastState();
+                renderLudo();
+              }
+            } else if (msg.type === "state" && msg.state) {
+              ludoState = msg.state;
+              broadcastState();
+              renderLudo();
+            }
+          });
+
+          conn.on("close", () => {
+            const s = peerSeatMap[conn.peer];
+            if (s) ludoState.seats[s] = { name: "Open Seat", claimedBy: null, peerId: null };
+            delete guestConns[conn.peer];
+            delete peerSeatMap[conn.peer];
+            delete remoteStreams[s];
+            broadcastState();
+            renderLudo();
+          });
+        });
+
+        peer.on("call", (call) => {
+          if (localStream) call.answer(localStream);
+          else call.answer();
+          call.on("stream", (stream) => {
+            const seatId = call.metadata?.seat || peerSeatMap[call.peer] || "green";
+            remoteStreams[seatId] = stream;
+            renderSeatPods();
+          });
+        });
+
+        peer.on("error", (err) => {
+          if (err && err.type === "unavailable-id") {
+            initPeerGuest(roomCode);
+          } else {
+            syncBadge.textContent = "PeerJS Fallback";
+          }
+        });
       }
 
-      document.getElementById("randomQueueBtn").addEventListener("click", () => {
-        const qCode = "Q-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-        ludoCodeInput.value = qCode;
-        joinRoom(qCode, "Random Queue");
-      });
-      document.getElementById("createCodeBtn").addEventListener("click", () => {
-        const code = Math.random().toString(36).slice(2, 8).toUpperCase();
-        ludoCodeInput.value = code;
-        joinRoom(code, "Private Host");
-      });
-      document.getElementById("joinCodeBtn").addEventListener("click", () => {
-        const code = ludoCodeInput.value.trim();
-        if (!code) { ludoLobbyStatus.textContent = "Enter a room code first."; return; }
-        joinRoom(code, "Private Code");
-      });
-      ludoSeatSelect.addEventListener("change", () => joinRoom(roomCode, "Seat Switch"));
-      ludoNameInput.addEventListener("input", () => {
-        playersMeta[localSeat].name = (ludoNameInput.value || "").trim() || SEAT_LABEL[localSeat];
-        broadcastPresence();
-        renderVideoPods();
-      });
+      function initPeerGuest(code) {
+        roomCode = normalizeCode(code);
+        roomCodeInput.value = roomCode;
+        roomBadge.textContent = `Room: ${roomCode}`;
+        isHost = false;
+        setupBroadcastFallback(roomCode);
 
-      function tokenCoords(color, idx, step) {
-        if (step < 0) return HOME_YARDS[color][idx];
-        if (step >= 51 && step <= 55) return HOME_STRETCH[color][step - 51];
-        if (step >= 56) return [7, 7];
-        return TRACK[(START_OFFSET[color] + Math.min(50, step)) % TRACK.length];
+        if (peer) { peer.destroy(); peer = null; }
+        if (typeof Peer === "undefined") {
+          syncBadge.textContent = "Local Tab Sync Only";
+          return;
+        }
+
+        peer = new Peer();
+        peer.on("open", () => {
+          const hostPeerId = peerIdForRoom(roomCode);
+          const conn = peer.connect(hostPeerId);
+          hostConn = conn;
+          syncBadge.textContent = "Connecting to Host...";
+
+          conn.on("open", () => {
+            syncBadge.textContent = "Connected (Cross-Device)";
+            conn.send({ type: "hello", name: playerNameInput.value.trim() || "Friend" });
+            callPeerWithMedia(hostPeerId);
+          });
+
+          conn.on("data", (msg) => {
+            if (!msg) return;
+            if (msg.type === "welcome") {
+              mySeat = msg.assignedSeat || "green";
+              ludoState = msg.state;
+              ludoStatusLine.textContent = `Joined ${roomCode} as ${mySeat.toUpperCase()} seat.`;
+              renderLudo();
+            } else if (msg.type === "seat_confirmed") {
+              mySeat = msg.assignedSeat;
+              renderLudo();
+            } else if (msg.type === "state" && msg.state) {
+              ludoState = msg.state;
+              renderLudo();
+            }
+          });
+
+          conn.on("close", () => {
+            syncBadge.textContent = "Host Disconnected";
+          });
+        });
+
+        peer.on("call", (call) => {
+          if (localStream) call.answer(localStream);
+          else call.answer();
+          call.on("stream", (stream) => {
+            const seatId = call.metadata?.seat || "red";
+            remoteStreams[seatId] = stream;
+            renderSeatPods();
+          });
+        });
       }
 
-      function canTokenMove(color, step, dice) {
+      function canMoveToken(seatId, pos, dice) {
         if (dice === null) return false;
-        if (step < 0) return dice === 6;
-        return step + dice <= 56;
+        if (pos === -1) return dice === 6;
+        return pos + dice <= 56;
       }
 
-      function renderBoard() {
-        boardGridEl.innerHTML = "";
+      function getTokenGridCoord(seatId, pos, idx) {
+        if (pos === -1) return YARD_COORDS[seatId][idx];
+        const seat = SEATS.find((s) => s.id === seatId);
+        if (pos >= 51) {
+          const step = Math.min(pos - 51, 4);
+          if (seatId === "red") return [7, 1 + step];
+          if (seatId === "green") return [1 + step, 7];
+          if (seatId === "yellow") return [7, 13 - step];
+          return [13 - step, 7];
+        }
+        return TRACK[(seat.start + pos) % TRACK.length];
+      }
+
+      function renderLudo() {
+        const activeSeat = SEATS[ludoState.turnIdx];
+        activeTurnSwatch.style.backgroundColor = activeSeat.hex;
+        activeTurnText.textContent = `${activeSeat.label} Seat Turn`;
+
+        ludoGrid.innerHTML = "";
         const cellMap = new Map();
 
         for (let r = 0; r < 15; r++) {
           for (let c = 0; c < 15; c++) {
             const cell = document.createElement("div");
-            cell.className = "relative flex items-center justify-center bg-white select-none";
-            if (r < 6 && c < 6) cell.style.backgroundColor = "#fee2e2";
-            else if (r < 6 && c > 8) cell.style.backgroundColor = "#dcfce7";
+            cell.className = "ludo-cell";
+            if (r >= 6 && r <= 8 && c >= 6 && c <= 8) {
+              if (r === 7 && c === 7) cell.className = "ludo-cell ludo-center-home";
+              else cell.style.backgroundColor = "#0f172a";
+            } else if (r < 6 && c < 6) {
+              cell.style.backgroundColor = "#fee2e2";
+              if (r === 0 && c === 0) cell.innerHTML = '<div class="ludo-yard-ring" style="width:520%;height:520%;"></div>';
+            } else if (r < 6 && c > 8) cell.style.backgroundColor = "#dcfce7";
             else if (r > 8 && c > 8) cell.style.backgroundColor = "#fef9c3";
             else if (r > 8 && c < 6) cell.style.backgroundColor = "#dbeafe";
-            else if (r >= 6 && r <= 8 && c >= 6 && c <= 8) cell.style.backgroundColor = "#0f172a";
-
-            if (r === 7 && c >= 1 && c <= 5) cell.style.backgroundColor = "#fca5a5";
-            if (c === 7 && r >= 1 && r <= 5) cell.style.backgroundColor = "#86efac";
-            if (r === 7 && c >= 9 && c <= 13) cell.style.backgroundColor = "#fde047";
-            if (c === 7 && r >= 9 && r <= 13) cell.style.backgroundColor = "#93c5fd";
+            else if (r === 7 && c >= 1 && c <= 5) cell.style.backgroundColor = "#fca5a5";
+            else if (c === 7 && r >= 1 && r <= 5) cell.style.backgroundColor = "#86efac";
+            else if (r === 7 && c >= 9 && c <= 13) cell.style.backgroundColor = "#fde047";
+            else if (c === 7 && r >= 9 && r <= 13) cell.style.backgroundColor = "#93c5fd";
 
             const trackIdx = TRACK.findIndex(([tr, tc]) => tr === r && tc === c);
-            if (trackIdx !== -1 && SAFE_INDICES.has(trackIdx)) {
-              cell.innerHTML = '<span class="text-[9px] text-slate-500 pointer-events-none">&#9733;</span>';
+            if (trackIdx !== -1 && SAFE_INDICES.has(trackIdx) && !(r === 7 || c === 7)) {
+              const star = document.createElement("span");
+              star.textContent = "★";
+              star.className = "text-[10px] text-slate-500/75 pointer-events-none";
+              cell.appendChild(star);
             }
-            boardGridEl.appendChild(cell);
+            ludoGrid.appendChild(cell);
             cellMap.set(`${r},${c}`, cell);
           }
         }
 
-        const activeColor = SEATS[gameState.turnIndex];
-        ludoTurnDot.style.backgroundColor = SEAT_HEX[activeColor];
-        ludoTurnText.textContent = `${SEAT_LABEL[activeColor]}’s Turn ${gameState.dice !== null ? `• Rolled ${gameState.dice}` : "• Roll Dice"}`;
-        ludoDiceFace.textContent = gameState.dice !== null ? String(gameState.dice) : "-";
-
-        SEATS.forEach((color) => {
-          gameState.tokens[color].forEach((step, idx) => {
-            const [r, c] = tokenCoords(color, idx, step);
-            const targetCell = cellMap.get(`${r},${c}`);
-            if (!targetCell) return;
-
-            const movable = color === activeColor && canTokenMove(color, step, gameState.dice);
+        SEATS.forEach((seat) => {
+          ludoState.tokens[seat.id].forEach((pos, idx) => {
+            const [r, c] = getTokenGridCoord(seat.id, pos, idx);
+            const cell = cellMap.get(`${r},${c}`);
+            if (!cell) return;
+            const movable = seat.id === activeSeat.id && seat.id === mySeat && canMoveToken(seat.id, pos, ludoState.dice);
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.title = `${SEAT_LABEL[color]} Token ${idx + 1}`;
-            btn.className = `relative z-10 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2 border-white shadow transition-transform ${movable ? "ring-2 ring-slate-950 scale-110 cursor-pointer" : "cursor-default"}`;
-            btn.style.backgroundColor = SEAT_HEX[color];
-            btn.addEventListener("click", () => handleTokenMove(color, idx));
-            targetCell.appendChild(btn);
+            btn.className = `ludo-token ${movable ? "movable" : ""}`;
+            btn.style.backgroundColor = seat.hex;
+            btn.textContent = String(idx + 1);
+            btn.addEventListener("click", () => handleTokenMove(seat.id, idx));
+            cell.appendChild(btn);
           });
         });
 
-        renderVideoPods();
+        renderSeatPods();
       }
 
-      function handleTokenMove(color, idx) {
-        const activeColor = SEATS[gameState.turnIndex];
-        if (color !== activeColor || gameState.dice === null) return;
-        const step = gameState.tokens[color][idx];
-        if (!canTokenMove(color, step, gameState.dice)) return;
+      function handleTokenMove(seatId, idx) {
+        const activeSeat = SEATS[ludoState.turnIdx];
+        if (seatId !== activeSeat.id || seatId !== mySeat || ludoState.dice === null) return;
+        const currentPos = ludoState.tokens[seatId][idx];
+        if (!canMoveToken(seatId, currentPos, ludoState.dice)) return;
 
-        const nextStep = step < 0 ? 0 : step + gameState.dice;
-        gameState.tokens[color][idx] = nextStep;
+        const nextPos = currentPos === -1 ? 0 : currentPos + ludoState.dice;
+        ludoState.tokens[seatId][idx] = nextPos;
 
-        let captured = false;
-        if (nextStep >= 0 && nextStep <= 50) {
-          const absIdx = (START_OFFSET[color] + nextStep) % TRACK.length;
-          if (!SAFE_INDICES.has(absIdx)) {
+        if (nextPos < 51) {
+          const seatObj = SEATS.find((s) => s.id === seatId);
+          const absCell = (seatObj.start + nextPos) % TRACK.length;
+          if (!SAFE_INDICES.has(absCell)) {
             SEATS.forEach((other) => {
-              if (other === color) return;
-              gameState.tokens[other].forEach((oStep, oIdx) => {
-                if (oStep >= 0 && oStep <= 50 && ((START_OFFSET[other] + oStep) % TRACK.length) === absIdx) {
-                  gameState.tokens[other][oIdx] = -1;
-                  captured = true;
-                }
+              if (other.id === seatId) return;
+              ludoState.tokens[other.id] = ludoState.tokens[other.id].map((oPos) => {
+                if (oPos < 0 || oPos >= 51) return oPos;
+                return ((other.start + oPos) % TRACK.length) === absCell ? -1 : oPos;
               });
             });
           }
         }
 
-        const bonusRoll = gameState.dice === 6 || captured || nextStep === 56;
-        const rolled = gameState.dice;
-        gameState.dice = null;
-        if (!bonusRoll) gameState.turnIndex = (gameState.turnIndex + 1) % SEATS.length;
-
-        ludoActionLog.textContent = captured
-          ? `${SEAT_LABEL[color]} captured an opponent token and earned a bonus roll!`
-          : rolled === 6
-            ? `${SEAT_LABEL[color]} rolled 6 — bonus roll granted!`
-            : `${SEAT_LABEL[color]} advanced token ${idx + 1}.`;
-
-        broadcastState();
-        renderBoard();
-      }
-
-      ludoRollBtn.addEventListener("click", () => {
-        if (gameState.dice !== null) return;
-        const activeColor = SEATS[gameState.turnIndex];
-        gameState.dice = Math.floor(Math.random() * 6) + 1;
-        ludoDiceFace.classList.remove("dice-pop");
-        void ludoDiceFace.offsetWidth;
-        ludoDiceFace.classList.add("dice-pop");
-
-        const hasMove = gameState.tokens[activeColor].some((s) => canTokenMove(activeColor, s, gameState.dice));
-        if (!hasMove) {
-          ludoActionLog.textContent = `${SEAT_LABEL[activeColor]} rolled ${gameState.dice} with no legal move — turn passes.`;
-          const rolled = gameState.dice;
-          gameState.dice = null;
-          gameState.turnIndex = (gameState.turnIndex + 1) % SEATS.length;
-          ludoDiceFace.textContent = String(rolled);
-          broadcastState();
-          renderVideoPods();
-          return;
+        const bonusRoll = ludoState.dice === 6;
+        ludoState.dice = null;
+        diceReadout.textContent = "•";
+        if (!bonusRoll) {
+          ludoState.turnIdx = (ludoState.turnIdx + 1) % SEATS.length;
+          ludoStatusLine.textContent = `Turn passed to ${SEATS[ludoState.turnIdx].label}.`;
+        } else {
+          ludoStatusLine.textContent = `Rolled 6 — ${activeSeat.label} gets a bonus roll!`;
         }
         broadcastState();
-        renderBoard();
-      });
+        renderLudo();
+      }
 
-      ludoResetBtn.addEventListener("click", () => {
-        gameState = { turnIndex: 0, dice: null, tokens: createInitialTokens() };
-        ludoActionLog.textContent = "Match reset. Roll dice to begin.";
+      rollDiceBtn.addEventListener("click", () => {
+        const activeSeat = SEATS[ludoState.turnIdx];
+        if (activeSeat.id !== mySeat) {
+          ludoStatusLine.textContent = `Waiting for ${activeSeat.label} to roll.`;
+          return;
+        }
+        if (ludoState.dice !== null) return;
+        const rolled = Math.floor(Math.random() * 6) + 1;
+        ludoState.dice = rolled;
+        diceReadout.textContent = String(rolled);
+        diceReadout.classList.remove("dice-spin");
+        void diceReadout.offsetWidth;
+        diceReadout.classList.add("dice-spin");
+
+        const hasLegalMove = ludoState.tokens[activeSeat.id].some((pos) => canMoveToken(activeSeat.id, pos, rolled));
+        if (!hasLegalMove) {
+          ludoStatusLine.textContent = `${activeSeat.label} rolled ${rolled} (no legal move) — passing turn.`;
+          setTimeout(() => {
+            ludoState.dice = null;
+            diceReadout.textContent = "•";
+            ludoState.turnIdx = (ludoState.turnIdx + 1) % SEATS.length;
+            broadcastState();
+            renderLudo();
+          }, 750);
+        } else {
+          ludoStatusLine.textContent = `${activeSeat.label} rolled ${rolled} — click a glowing token.`;
+        }
         broadcastState();
-        renderBoard();
+        renderLudo();
       });
 
-      // =========================================================================
-      // 3. Per-Seat Individual Voice & Video Pods (All 4 Seats: R, G, Y, B)
-      // =========================================================================
-      const videoPodsGrid = document.getElementById("videoPodsGrid");
-      const myMicBtn = document.getElementById("myMicBtn");
-      const myCamBtn = document.getElementById("myCamBtn");
+      document.getElementById("resetBoardBtn").addEventListener("click", () => {
+        ludoState.turnIdx = 0;
+        ludoState.dice = null;
+        diceReadout.textContent = "•";
+        ludoState.tokens = {
+          red: [-1, -1, -1, -1],
+          green: [-1, -1, -1, -1],
+          yellow: [-1, -1, -1, -1],
+          blue: [-1, -1, -1, -1]
+        };
+        ludoStatusLine.textContent = "Table reset to starting yards.";
+        broadcastState();
+        renderLudo();
+      });
 
-      const podPrefs = {
-        red: { mutedLocally: false, hiddenLocally: false, speaking: false },
-        green: { mutedLocally: false, hiddenLocally: false, speaking: false },
-        yellow: { mutedLocally: false, hiddenLocally: false, speaking: false },
-        blue: { mutedLocally: false, hiddenLocally: false, speaking: false }
-      };
+      document.getElementById("randomMatchBtn").addEventListener("click", () => {
+        const qCode = "Q-NEPAL-01";
+        initPeerGuest(qCode);
+      });
+      document.getElementById("createRoomBtn").addEventListener("click", () => {
+        const code = "RS-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+        initPeerHost(code);
+      });
+      document.getElementById("joinRoomBtn").addEventListener("click", () => {
+        initPeerGuest(roomCodeInput.value);
+      });
+      document.getElementById("copyRoomBtn").addEventListener("click", () => {
+        navigator.clipboard?.writeText(roomCode).catch(() => {});
+        ludoStatusLine.textContent = `Copied room code ${roomCode}.`;
+      });
 
-      let localStream = null;
-      let myMicOn = false;
-      let myCamOn = false;
-      let audioCtx = null;
-      let meterRaf = null;
+      function renderSeatPods() {
+        const activeSeat = SEATS[ludoState.turnIdx];
+        seatPodsGrid.innerHTML = SEATS.map((seat) => {
+          const seatMeta = ludoState.seats[seat.id];
+          const isMine = seat.id === mySeat;
+          const isTurn = activeSeat.id === seat.id;
+          return `
+            <div id="pod-${seat.id}" class="rounded-2xl overflow-hidden border ${isTurn ? "border-emerald-500 ring-2 ring-emerald-500/30" : "border-slate-200 dark:border-slate-800"} bg-slate-900 text-white flex flex-col">
+              <div class="relative aspect-video bg-slate-950 flex items-center justify-center overflow-hidden">
+                <video id="video-${seat.id}" autoplay playsinline ${isMine ? "muted" : ""} class="w-full h-full object-cover hidden"></video>
+                <div id="avatar-${seat.id}" class="flex flex-col items-center gap-1.5">
+                  <span class="w-11 h-11 rounded-2xl flex items-center justify-center font-display font-extrabold text-sm shadow" style="background:${seat.hex}">${seat.label[0]}</span>
+                  <span class="text-[11px] text-slate-400">Camera Off</span>
+                </div>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase" style="background:${seat.hex}">${seat.label}</span>
+                ${isTurn ? '<span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500 text-slate-950">TURN</span>' : ""}
+              </div>
+              <div class="p-3 flex items-center justify-between gap-2 bg-slate-900">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold truncate">${escapeHtml(seatMeta.name)}</div>
+                  <div class="text-[10px] text-slate-400">${isMine ? "Your Seat" : (seatMeta.claimedBy ? "Occupied" : "Open Seat")}</div>
+                </div>
+                <button data-claim="${seat.id}" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${isMine ? "bg-emerald-600 text-white" : "bg-white/10 hover:bg-white/20 text-white"}">
+                  ${isMine ? "Active" : "Claim"}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
 
-      function startVoiceMeter(stream) {
-        stopVoiceMeter();
+        if (localStream && camOn) {
+          const myVid = document.getElementById("video-" + mySeat);
+          const myAv = document.getElementById("avatar-" + mySeat);
+          if (myVid && myAv) {
+            myVid.srcObject = localStream;
+            myVid.classList.remove("hidden");
+            myAv.classList.add("hidden");
+          }
+        }
+        Object.entries(remoteStreams).forEach(([seatId, stream]) => {
+          const vid = document.getElementById("video-" + seatId);
+          const av = document.getElementById("avatar-" + seatId);
+          if (vid && av && stream) {
+            vid.srcObject = stream;
+            vid.classList.remove("hidden");
+            av.classList.add("hidden");
+          }
+        });
+      }
+
+      seatPodsGrid.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-claim]");
+        if (!btn) return;
+        const seatId = btn.dataset.claim;
+        const name = playerNameInput.value.trim() || seatId.toUpperCase();
+        mySeat = seatId;
+
+        if (isHost) {
+          ludoState.seats[seatId] = { name: name + " (Host)", claimedBy: clientId, peerId: peer?.id || null };
+          broadcastState();
+          renderLudo();
+        } else if (hostConn && hostConn.open) {
+          hostConn.send({ type: "claim", seat: seatId, name });
+        } else {
+          renderLudo();
+        }
+        if (micOn || camOn) await attachMediaToSeat();
+      });
+
+      function startVoiceLevelMonitor(stream) {
         try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AudioContextClass();
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
           const source = audioCtx.createMediaStreamSource(stream);
           const analyser = audioCtx.createAnalyser();
           analyser.fftSize = 256;
@@ -1314,161 +1634,64 @@
           const tick = () => {
             analyser.getByteFrequencyData(data);
             const avg = data.reduce((a, b) => a + b, 0) / data.length;
-            podPrefs[localSeat].speaking = myMicOn && avg > 18;
-            const podEl = document.querySelector(`[data-pod-seat="${localSeat}"]`);
-            if (podEl) podEl.classList.toggle("speaking-ring", podPrefs[localSeat].speaking);
-            meterRaf = requestAnimationFrame(tick);
+            const pod = document.getElementById("pod-" + mySeat);
+            if (pod) pod.classList.toggle("speaking-ring", micOn && avg > 18);
+            if (localStream) requestAnimationFrame(tick);
           };
           tick();
         } catch (_) {}
       }
 
-      function stopVoiceMeter() {
-        if (meterRaf) cancelAnimationFrame(meterRaf);
-        if (audioCtx) { try { audioCtx.close(); } catch (_) {} audioCtx = null; }
-        podPrefs[localSeat].speaking = false;
-      }
-
-      async function ensureLocalStream(wantAudio, wantVideo) {
-        if (!wantAudio && !wantVideo) {
-          stopVoiceMeter();
+      async function attachMediaToSeat() {
+        if (!micOn && !camOn) {
           if (localStream) { localStream.getTracks().forEach((t) => t.stop()); localStream = null; }
-          attachLocalStreamToSeatPod();
+          renderLudo();
           return;
         }
-        if (!localStream || (wantVideo && !localStream.getVideoTracks().length) || (wantAudio && !localStream.getAudioTracks().length)) {
-          const next = await navigator.mediaDevices.getUserMedia({ audio: true, video: true }).catch(async () => {
-            return navigator.mediaDevices.getUserMedia({ audio: wantAudio, video: wantVideo });
-          });
-          if (localStream) localStream.getTracks().forEach((t) => t.stop());
-          localStream = next;
-        }
-        localStream.getAudioTracks().forEach((t) => { t.enabled = myMicOn; });
-        localStream.getVideoTracks().forEach((t) => { t.enabled = myCamOn; });
-
-        // Hook point for pushing tracks into RTCPeerConnection mesh per seat
-        Object.values(peerConnections).forEach((pc) => {
-          const senders = pc.getSenders();
-          localStream.getTracks().forEach((track) => {
-            const existing = senders.find((s) => s.track && s.track.kind === track.kind);
-            if (existing) existing.replaceTrack(track);
-            else pc.addTrack(track, localStream);
-          });
-        });
-
-        if (myMicOn && localStream.getAudioTracks().length) startVoiceMeter(localStream);
-        else stopVoiceMeter();
-
-        attachLocalStreamToSeatPod();
-      }
-
-      function attachLocalStreamToSeatPod() {
-        renderVideoPods();
-        const videoEl = document.getElementById(`podVideo_${localSeat}`);
-        if (!videoEl) return;
-        if (myCamOn && localStream && localStream.getVideoTracks().length && !podPrefs[localSeat].hiddenLocally) {
-          videoEl.srcObject = localStream;
-          videoEl.muted = true;
-          videoEl.classList.remove("hidden");
-        } else {
-          videoEl.srcObject = null;
-          videoEl.classList.add("hidden");
-        }
-      }
-
-      function syncMyMediaButtons() {
-        myMicBtn.textContent = myMicOn ? "My Mic: On" : "My Mic: Off";
-        myCamBtn.textContent = myCamOn ? "My Video: On" : "My Video: Off";
-      }
-
-      myMicBtn.addEventListener("click", async () => {
         try {
-          myMicOn = !myMicOn;
-          await ensureLocalStream(myMicOn, myCamOn);
-          syncMyMediaButtons();
-        } catch (_) {
-          myMicOn = false;
-          syncMyMediaButtons();
-          ludoLobbyStatus.textContent = "Microphone permission denied or unavailable on this device.";
-        }
-      });
-
-      myCamBtn.addEventListener("click", async () => {
-        try {
-          myCamOn = !myCamOn;
-          await ensureLocalStream(myMicOn, myCamOn);
-          syncMyMediaButtons();
-        } catch (_) {
-          myCamOn = false;
-          syncMyMediaButtons();
-          ludoLobbyStatus.textContent = "Camera permission denied or unavailable on this device.";
-        }
-      });
-
-      function renderVideoPods() {
-        const activeColor = SEATS[gameState.turnIndex];
-        videoPodsGrid.innerHTML = SEATS.map((seat) => {
-          const isLocal = seat === localSeat;
-          const isTurn = seat === activeColor;
-          const pref = podPrefs[seat];
-          const meta = playersMeta[seat];
-          const showVideo = !pref.hiddenLocally && ((isLocal && myCamOn) || (!isLocal && Boolean(remoteStreams[seat])));
-          const micBadge = isLocal ? (myMicOn ? "Mic On" : "Muted") : (remoteStreams[seat] ? "Live Audio" : "Standby");
-
-          return `
-            <div data-pod-seat="${seat}" class="rounded-2xl border ${isTurn ? "border-emerald-500" : "border-slate-200 dark:border-slate-800"} bg-slate-950 text-white overflow-hidden transition ${pref.speaking ? "speaking-ring" : ""}">
-              <div class="relative aspect-video bg-slate-900 flex items-center justify-center">
-                <video id="podVideo_${seat}" autoplay playsinline class="w-full h-full object-cover ${showVideo ? "" : "hidden"}"></video>
-                <div class="${showVideo ? "hidden" : "flex"} flex-col items-center justify-center gap-1.5 px-2 text-center">
-                  <span class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-extrabold text-white" style="background:${SEAT_HEX[seat]}">${SEAT_LABEL[seat][0]}</span>
-                  <span class="text-[11px] text-slate-300 font-semibold">${pref.hiddenLocally ? "Hidden Locally" : (isLocal ? "Camera Off" : "Waiting for Peer")}</span>
-                </div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase text-white" style="background:${SEAT_HEX[seat]}">${SEAT_LABEL[seat]}${isLocal ? " • YOU" : ""}</span>
-                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/70 text-[10px] text-slate-200">${micBadge}</span>
-              </div>
-              <div class="p-2.5 flex items-center justify-between gap-2 bg-slate-900/95 text-[11px]">
-                <span class="font-bold truncate">${escapeHtml(meta.name)}</span>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-pod-action="mute" data-seat="${seat}" class="px-2 py-0.5 rounded border border-slate-700 hover:border-emerald-500">${pref.mutedLocally ? "Unmute" : "Mute"}</button>
-                  <button type="button" data-pod-action="hide" data-seat="${seat}" class="px-2 py-0.5 rounded border border-slate-700 hover:border-emerald-500">${pref.hiddenLocally ? "Show" : "Hide"}</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
-
-        SEATS.forEach((seat) => {
-          const videoEl = document.getElementById(`podVideo_${seat}`);
-          if (!videoEl || podPrefs[seat].hiddenLocally) return;
-          if (seat === localSeat && myCamOn && localStream) {
-            videoEl.srcObject = localStream;
-            videoEl.muted = true;
-          } else if (remoteStreams[seat]) {
-            videoEl.srcObject = remoteStreams[seat];
-            videoEl.muted = podPrefs[seat].mutedLocally;
+          if (!localStream || (camOn && !localStream.getVideoTracks().length) || (micOn && !localStream.getAudioTracks().length)) {
+            const next = await navigator.mediaDevices.getUserMedia({ audio: true, video: true }).catch(() =>
+              navigator.mediaDevices.getUserMedia({ audio: micOn, video: camOn })
+            );
+            if (localStream) localStream.getTracks().forEach((t) => t.stop());
+            localStream = next;
+            startVoiceLevelMonitor(localStream);
           }
-        });
+          localStream.getAudioTracks().forEach((t) => { t.enabled = micOn; });
+          localStream.getVideoTracks().forEach((t) => { t.enabled = camOn; });
+
+          if (peer) {
+            if (isHost) {
+              Object.keys(guestConns).forEach((guestPeerId) => callPeerWithMedia(guestPeerId));
+            } else if (hostConn && hostConn.peer) {
+              callPeerWithMedia(hostConn.peer);
+            }
+          }
+          renderLudo();
+        } catch (_) {
+          micOn = false;
+          camOn = false;
+          ludoMicBtn.textContent = "Mic: Off";
+          ludoCamBtn.textContent = "Cam: Off";
+          ludoStatusLine.textContent = "Camera/microphone permission blocked or unavailable.";
+          renderLudo();
+        }
       }
 
-      videoPodsGrid.addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-pod-action]");
-        if (!btn) return;
-        const seat = btn.dataset.seat;
-        const action = btn.dataset.podAction;
-        if (action === "mute") {
-          podPrefs[seat].mutedLocally = !podPrefs[seat].mutedLocally;
-          if (seat === localSeat && localStream) {
-            localStream.getAudioTracks().forEach((t) => { t.enabled = !podPrefs[seat].mutedLocally && myMicOn; });
-          }
-        } else if (action === "hide") {
-          podPrefs[seat].hiddenLocally = !podPrefs[seat].hiddenLocally;
-        }
-        renderVideoPods();
+      ludoMicBtn.addEventListener("click", async () => {
+        micOn = !micOn;
+        ludoMicBtn.textContent = micOn ? "Mic: On" : "Mic: Off";
+        await attachMediaToSeat();
       });
 
-      // Initialize board & pods
-      connectBroadcastChannel(roomCode);
-      renderBoard();
+      ludoCamBtn.addEventListener("click", async () => {
+        camOn = !camOn;
+        ludoCamBtn.textContent = camOn ? "Cam: On" : "Cam: Off";
+        await attachMediaToSeat();
+      });
+
+      initPeerHost("LOBBY-01");
+      renderLudo();
     })();
   </script>
 </body>
