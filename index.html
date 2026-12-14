@@ -49,92 +49,104 @@
       background-size: 28px 28px;
     }
 
+    /* Vibrant Arcade Ludo Board Styling */
     .ludo-frame {
-      background: linear-gradient(145deg, #1e293b, #0f172a 65%, #064e3b);
-      box-shadow: 0 22px 45px -15px rgba(2, 6, 23, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.3), transparent 45%),
+        linear-gradient(155deg, #0b3b8c 0%, #09255e 52%, #06163b 100%);
+      box-shadow: 0 24px 50px -14px rgba(2, 6, 23, 0.72), inset 0 2px 2px rgba(255, 255, 255, 0.22);
     }
     .ludo-grid {
       display: grid;
       grid-template-columns: repeat(15, minmax(0, 1fr));
       grid-template-rows: repeat(15, minmax(0, 1fr));
-      gap: 1px;
-      background: #cbd5e1;
+      gap: 1.5px;
+      background: #1e293b;
     }
     .ludo-cell {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f8fafc;
+      background: #ffffff;
       overflow: visible;
     }
-    .ludo-yard-ring {
+    .ludo-yard-pad {
       position: absolute;
-      inset: 14%;
+      inset: 12%;
       border-radius: 9999px;
-      border: 2px dashed rgba(15, 23, 42, 0.22);
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid rgba(15, 23, 42, 0.18);
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.16);
       pointer-events: none;
     }
     .ludo-center-home {
       background: conic-gradient(
         from 45deg,
         #16a34a 0deg 90deg,
-        #eab308 90deg 180deg,
+        #facc15 90deg 180deg,
         #2563eb 180deg 270deg,
-        #dc2626 270deg 360deg
+        #ef4444 270deg 360deg
       );
       position: relative;
     }
     .ludo-center-home::after {
-      content: "★";
+      content: "♛";
       position: absolute;
-      inset: 22%;
+      inset: 18%;
       border-radius: 9999px;
-      background: #0f172a;
-      color: #fef08a;
+      background: linear-gradient(145deg, #fef08a, #f59e0b);
+      color: #0f172a;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(0.7rem, 1.8vw, 1.25rem);
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
+      font-size: clamp(0.75rem, 1.9vw, 1.35rem);
+      box-shadow: 0 0 0 3px #0f172a;
     }
     .ludo-token {
-      width: 78%;
-      height: 78%;
-      border-radius: 9999px;
-      border: 2px solid #ffffff;
-      box-shadow: 0 3px 6px rgba(15, 23, 42, 0.35), inset 0 -2px 3px rgba(0, 0, 0, 0.25);
+      position: relative;
+      width: 82%;
+      height: 82%;
+      border-radius: 9999px 9999px 9999px 4px;
+      transform: rotate(-45deg);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 8px rgba(15, 23, 42, 0.45), inset 0 -2px 3px rgba(0, 0, 0, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 9px;
-      font-weight: 800;
-      color: #ffffff;
       cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.16s ease;
       z-index: 10;
     }
+    .ludo-token span {
+      transform: rotate(45deg);
+      font-size: 9px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+    }
     .ludo-token:hover {
-      transform: scale(1.18);
+      transform: rotate(-45deg) scale(1.18);
       z-index: 20;
     }
     .ludo-token.movable {
-      animation: tokenPulse 1.15s infinite alternate;
-      box-shadow: 0 0 0 3px #10b981, 0 4px 10px rgba(16, 185, 129, 0.55);
+      animation: tokenBounce 0.95s infinite alternate;
+      box-shadow: 0 0 0 3px #fef08a, 0 0 14px rgba(250, 204, 21, 0.9);
     }
-    @keyframes tokenPulse {
-      from { transform: scale(1); }
-      to { transform: scale(1.14); }
+    @keyframes tokenBounce {
+      from { transform: rotate(-45deg) translateY(0) scale(1); }
+      to { transform: rotate(-45deg) translateY(-2px) scale(1.13); }
     }
     .speaking-ring {
-      box-shadow: 0 0 0 3px #10b981, 0 0 0 6px rgba(16, 185, 129, 0.28);
+      box-shadow: 0 0 0 3px #22c55e, 0 0 0 7px rgba(34, 197, 94, 0.34);
     }
     .dice-spin {
-      animation: diceSpin 0.45s ease;
+      animation: diceSpin 0.48s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes diceSpin {
-      0% { transform: rotate(0deg) scale(0.92); }
-      50% { transform: rotate(180deg) scale(1.12); }
+      0% { transform: rotate(0deg) scale(0.86); }
+      50% { transform: rotate(190deg) scale(1.18); }
       100% { transform: rotate(360deg) scale(1); }
     }
   </style>
@@ -375,19 +387,22 @@
       </div>
     </section>
 
-    <!-- Pictorial Multiplayer Ludo Lounge with Cross-Device PeerJS + Per-Seat Video/Mic -->
+    <!-- Arcade Multiplayer Ludo Lounge -->
     <section id="ludo-lounge" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/80 dark:border-slate-800/80">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-9 reveal">
         <div>
           <div class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Interactive Table Studio</div>
           <h2 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Ludo Lounge &bull; Cross-Device Voice &amp; Video</h2>
           <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
-            Create or join a room code across phones and laptops, use Random Queue, claim a seat, and turn on live camera &amp; microphone feeds.
+            Host-protected resets, bonus turns on 6 or cutting an opponent, dice sound effects, player nameplates, and live camera &amp; mic per seat.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span id="ludoSyncBadge" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
             PeerJS Connecting...
+          </span>
+          <span id="ludoRoleBadge" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950">
+            Role: Host
           </span>
           <span id="ludoRoomBadge" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white">
             Room: LOBBY-01
@@ -412,20 +427,23 @@
             </div>
           </div>
           <div class="md:col-span-6 flex flex-wrap gap-2">
-            <button id="randomMatchBtn" type="button" class="flex-1 min-w-[120px] py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+            <button id="randomMatchBtn" type="button" class="flex-1 min-w-[115px] py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
               Random Join
             </button>
-            <button id="createRoomBtn" type="button" class="flex-1 min-w-[120px] py-2.5 px-3.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+            <button id="createRoomBtn" type="button" class="flex-1 min-w-[115px] py-2.5 px-3 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold transition">
               Create Code
             </button>
-            <button id="joinRoomBtn" type="button" class="py-2.5 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-emerald-500 transition">
+            <button id="joinRoomBtn" type="button" class="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-emerald-500 transition">
               Join Code
             </button>
-            <button id="ludoMicBtn" type="button" class="py-2.5 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-emerald-500 transition">
+            <button id="ludoMicBtn" type="button" class="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-emerald-500 transition">
               Mic: Off
             </button>
-            <button id="ludoCamBtn" type="button" class="py-2.5 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-emerald-500 transition">
+            <button id="ludoCamBtn" type="button" class="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-emerald-500 transition">
               Cam: Off
+            </button>
+            <button id="ludoSoundBtn" type="button" class="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-emerald-500 transition">
+              Sound: On
             </button>
           </div>
         </div>
@@ -437,26 +455,26 @@
           <div class="ludo-frame rounded-3xl p-3.5 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5 text-white">
               <div class="flex items-center gap-2.5">
-                <span id="activeTurnSwatch" class="w-4 h-4 rounded-full bg-red-500 ring-2 ring-white/80"></span>
+                <span id="activeTurnSwatch" class="w-4 h-4 rounded-full bg-red-500 ring-2 ring-white/90"></span>
                 <div>
-                  <div id="activeTurnText" class="text-sm font-extrabold tracking-tight">RED Seat Turn</div>
-                  <div id="ludoStatusLine" class="text-[11px] text-slate-300">Share your room code or click Create Code to host.</div>
+                  <div id="activeTurnText" class="text-sm font-extrabold tracking-tight">RED &bull; Raj (Host)</div>
+                  <div id="ludoStatusLine" class="text-[11px] text-sky-200">Share your room code or click Create Code to host.</div>
                 </div>
               </div>
-              <div class="flex items-center gap-2.5">
-                <div id="diceReadout" class="w-11 h-11 rounded-2xl bg-white text-slate-900 font-display text-xl font-extrabold flex items-center justify-center shadow">
+              <div class="flex items-center gap-2">
+                <div id="diceReadout" class="w-11 h-11 rounded-2xl bg-amber-300 text-slate-950 font-display text-xl font-black flex items-center justify-center shadow-lg border-2 border-white">
                   &bull;
                 </div>
-                <button id="rollDiceBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">
+                <button id="rollDiceBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs transition shadow">
                   Roll Dice
                 </button>
-                <button id="resetBoardBtn" type="button" class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition">
+                <button id="resetBoardBtn" type="button" class="px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-45 disabled:cursor-not-allowed text-white font-bold text-xs transition">
                   Reset
                 </button>
               </div>
             </div>
 
-            <div class="aspect-square w-full rounded-2xl overflow-hidden border-2 border-white/20">
+            <div class="aspect-square w-full rounded-2xl overflow-hidden border-2 border-amber-300/70">
               <div id="ludoGrid" class="ludo-grid w-full h-full"></div>
             </div>
           </div>
@@ -471,9 +489,9 @@
           <div id="seatPodsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
 
           <div class="p-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-            <div class="font-bold text-slate-900 dark:text-white">Quick Rules &amp; Cross-Device Notes</div>
-            <p>Roll a <strong class="text-emerald-600 dark:text-emerald-400">6</strong> to exit a colored yard; <strong class="text-emerald-600 dark:text-emerald-400">&#9733;</strong> cells are safe; landing on an opponent sends their token home.</p>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Host stays in the room while guests join with the code; if a guest reloads, they can re-join the same code to re-sync.</p>
+            <div class="font-bold text-slate-900 dark:text-white">Table Rules &amp; Host Controls</div>
+            <p>Roll a <strong class="text-emerald-600 dark:text-emerald-400">6</strong> to exit a yard; <strong class="text-amber-500">&#9733;</strong> cells are safe; <strong>cutting an opponent</strong> sends their token home and awards an <strong>extra turn</strong>.</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Only the room host can reset the match. Updating your name automatically refreshes your nameplate across seats.</p>
           </div>
         </div>
       </div>
@@ -691,7 +709,6 @@
 
       const STORAGE_KEY = "raj_portfolio_inbox_v2";
       const THEME_KEY = "raj_portfolio_theme_v1";
-      const SEEN_IDS_KEY = "raj_portfolio_seen_v2";
 
       const storageBadge = document.getElementById("storageBadge");
       const contactStorageHint = document.getElementById("contactStorageHint");
@@ -825,7 +842,6 @@
 
       let storeCache = loadLocalStore();
       let isUnlocked = false;
-      let activePasscode = "";
 
       const unreadBadge = document.getElementById("unreadBadge");
       function updateUnreadBadge() {
@@ -863,7 +879,6 @@
       const messageInput = document.getElementById("messageInput");
       const charCount = document.getElementById("charCount");
       const formBanner = document.getElementById("formBanner");
-      const submitBtn = document.getElementById("submitBtn");
       const submitLabel = document.getElementById("submitLabel");
 
       function setFieldError(id, msg) {
@@ -880,7 +895,7 @@
         charCount.textContent = `${messageInput.value.length} / 1000`;
       });
 
-      form.addEventListener("submit", async (e) => {
+      form.addEventListener("submit", (e) => {
         e.preventDefault();
         let valid = true;
         const name = nameInput.value.trim();
@@ -970,7 +985,6 @@
         e.preventDefault();
         const entered = passcodeInput.value.trim();
         if (entered !== OWNER_PASSCODE) { passcodeError.classList.remove("hidden"); return; }
-        activePasscode = entered;
         isUnlocked = true;
         storeCache = loadLocalStore();
         updateUnreadBadge();
@@ -983,7 +997,6 @@
 
       lockInboxBtn.addEventListener("click", () => {
         isUnlocked = false;
-        activePasscode = "";
         inboxContentView.classList.add("hidden");
         inboxLockView.classList.remove("hidden");
       });
@@ -1108,10 +1121,10 @@
       });
 
       // =========================================================================
-      // 2) CROSS-DEVICE PEERJS LUDO MULTIPLAYER + PER-SEAT AUDIO/VIDEO
+      // 2) CROSS-DEVICE PEERJS LUDO MULTIPLAYER + SOUND + HOST RESET + CUT BONUS
       // =========================================================================
       const SEATS = [
-        { id: "red", label: "RED", hex: "#dc2626", start: 0 },
+        { id: "red", label: "RED", hex: "#ef4444", start: 0 },
         { id: "green", label: "GREEN", hex: "#16a34a", start: 13 },
         { id: "yellow", label: "YELLOW", hex: "#eab308", start: 26 },
         { id: "blue", label: "BLUE", hex: "#2563eb", start: 39 }
@@ -1135,24 +1148,28 @@
       const roomCodeInput = document.getElementById("roomCodeInput");
       const playerNameInput = document.getElementById("playerNameInput");
       const roomBadge = document.getElementById("ludoRoomBadge");
+      const roleBadge = document.getElementById("ludoRoleBadge");
       const syncBadge = document.getElementById("ludoSyncBadge");
       const activeTurnSwatch = document.getElementById("activeTurnSwatch");
       const activeTurnText = document.getElementById("activeTurnText");
       const ludoStatusLine = document.getElementById("ludoStatusLine");
       const diceReadout = document.getElementById("diceReadout");
       const rollDiceBtn = document.getElementById("rollDiceBtn");
+      const resetBoardBtn = document.getElementById("resetBoardBtn");
       const ludoMicBtn = document.getElementById("ludoMicBtn");
       const ludoCamBtn = document.getElementById("ludoCamBtn");
+      const ludoSoundBtn = document.getElementById("ludoSoundBtn");
 
       const clientId = "peer_" + Math.random().toString(36).slice(2, 8);
       let roomCode = "LOBBY-01";
       let isHost = true;
       let mySeat = "red";
+      let soundOn = true;
       let peer = null;
       let hostConn = null;
       const guestConns = {};
-      const peerSeatMap = {}; // peerId -> seatId
-      const remoteStreams = {}; // seatId -> MediaStream
+      const peerSeatMap = {};
+      const remoteStreams = {};
       let broadcastChannel = null;
 
       let localStream = null;
@@ -1177,6 +1194,51 @@
         }
       };
 
+      function ensureAudioContext() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playDiceRollSound() {
+        if (!soundOn) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [0, 0.06, 0.12, 0.19, 0.27].forEach((offset, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(340 + i * 75, now + offset);
+          gain.gain.setValueAtTime(0.08, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.045);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.05);
+        });
+      }
+
+      function playCaptureSound() {
+        if (!soundOn) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(560, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.24);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      }
+
       function normalizeCode(raw) {
         return String(raw || "LOBBY-01").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 14) || "LOBBY-01";
       }
@@ -1190,6 +1252,15 @@
         return open ? open.id : "green";
       }
 
+      function syncRoleControls() {
+        roleBadge.textContent = isHost ? "Role: Host" : "Role: Guest";
+        roleBadge.className = isHost
+          ? "px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950"
+          : "px-3 py-1.5 rounded-full text-xs font-bold bg-slate-700 text-slate-100";
+        resetBoardBtn.disabled = !isHost;
+        resetBoardBtn.textContent = isHost ? "Reset" : "Host Only";
+      }
+
       function setupBroadcastFallback(code) {
         if (broadcastChannel) broadcastChannel.close();
         if ("BroadcastChannel" in window) {
@@ -1199,6 +1270,8 @@
             if (ev.data.type === "state") {
               ludoState = ev.data.state;
               renderLudo();
+            } else if (ev.data.type === "dice_sound") {
+              playDiceRollSound();
             }
           };
         }
@@ -1212,6 +1285,17 @@
           });
         } else if (hostConn && hostConn.open) {
           hostConn.send({ type: "state", state: ludoState });
+        }
+      }
+
+      function broadcastDiceSound() {
+        if (broadcastChannel) broadcastChannel.postMessage({ type: "dice_sound", sender: clientId });
+        if (isHost) {
+          Object.values(guestConns).forEach((conn) => {
+            if (conn && conn.open) conn.send({ type: "dice_sound" });
+          });
+        } else if (hostConn && hostConn.open) {
+          hostConn.send({ type: "dice_sound" });
         }
       }
 
@@ -1233,6 +1317,7 @@
         roomBadge.textContent = `Room: ${roomCode}`;
         isHost = true;
         mySeat = "red";
+        syncRoleControls();
         setupBroadcastFallback(roomCode);
 
         if (peer) { peer.destroy(); peer = null; }
@@ -1265,7 +1350,9 @@
 
           conn.on("data", (msg) => {
             if (!msg) return;
-            if (msg.type === "hello" && msg.name) {
+            if (msg.type === "dice_sound") {
+              playDiceRollSound();
+            } else if (msg.type === "hello" && msg.name) {
               const s = peerSeatMap[conn.peer];
               if (s) ludoState.seats[s].name = msg.name;
               broadcastState();
@@ -1325,6 +1412,7 @@
         roomCodeInput.value = roomCode;
         roomBadge.textContent = `Room: ${roomCode}`;
         isHost = false;
+        syncRoleControls();
         setupBroadcastFallback(roomCode);
 
         if (peer) { peer.destroy(); peer = null; }
@@ -1348,7 +1436,9 @@
 
           conn.on("data", (msg) => {
             if (!msg) return;
-            if (msg.type === "welcome") {
+            if (msg.type === "dice_sound") {
+              playDiceRollSound();
+            } else if (msg.type === "welcome") {
               mySeat = msg.assignedSeat || "green";
               ludoState = msg.state;
               ludoStatusLine.textContent = `Joined ${roomCode} as ${mySeat.toUpperCase()} seat.`;
@@ -1399,8 +1489,9 @@
 
       function renderLudo() {
         const activeSeat = SEATS[ludoState.turnIdx];
+        const activePlayerName = ludoState.seats[activeSeat.id]?.name || activeSeat.label;
         activeTurnSwatch.style.backgroundColor = activeSeat.hex;
-        activeTurnText.textContent = `${activeSeat.label} Seat Turn`;
+        activeTurnText.textContent = `${activeSeat.label} • ${activePlayerName}`;
 
         ludoGrid.innerHTML = "";
         const cellMap = new Map();
@@ -1413,22 +1504,34 @@
               if (r === 7 && c === 7) cell.className = "ludo-cell ludo-center-home";
               else cell.style.backgroundColor = "#0f172a";
             } else if (r < 6 && c < 6) {
-              cell.style.backgroundColor = "#fee2e2";
-              if (r === 0 && c === 0) cell.innerHTML = '<div class="ludo-yard-ring" style="width:520%;height:520%;"></div>';
-            } else if (r < 6 && c > 8) cell.style.backgroundColor = "#dcfce7";
-            else if (r > 8 && c > 8) cell.style.backgroundColor = "#fef9c3";
-            else if (r > 8 && c < 6) cell.style.backgroundColor = "#dbeafe";
-            else if (r === 7 && c >= 1 && c <= 5) cell.style.backgroundColor = "#fca5a5";
-            else if (c === 7 && r >= 1 && r <= 5) cell.style.backgroundColor = "#86efac";
-            else if (r === 7 && c >= 9 && c <= 13) cell.style.backgroundColor = "#fde047";
-            else if (c === 7 && r >= 9 && r <= 13) cell.style.backgroundColor = "#93c5fd";
+              cell.style.backgroundColor = "#ef4444";
+              if (r === 1 && c === 1) cell.innerHTML = '<div class="ludo-yard-pad" style="width:420%;height:420%;"></div>';
+            } else if (r < 6 && c > 8) {
+              cell.style.backgroundColor = "#16a34a";
+              if (r === 1 && c === 10) cell.innerHTML = '<div class="ludo-yard-pad" style="width:420%;height:420%;"></div>';
+            } else if (r > 8 && c > 8) {
+              cell.style.backgroundColor = "#eab308";
+              if (r === 10 && c === 10) cell.innerHTML = '<div class="ludo-yard-pad" style="width:420%;height:420%;"></div>';
+            } else if (r > 8 && c < 6) {
+              cell.style.backgroundColor = "#2563eb";
+              if (r === 10 && c === 1) cell.innerHTML = '<div class="ludo-yard-pad" style="width:420%;height:420%;"></div>';
+            } else if (r === 7 && c >= 1 && c <= 5) cell.style.backgroundColor = "#ef4444";
+            else if (c === 7 && r >= 1 && r <= 5) cell.style.backgroundColor = "#16a34a";
+            else if (r === 7 && c >= 9 && c <= 13) cell.style.backgroundColor = "#eab308";
+            else if (c === 7 && r >= 9 && r <= 13) cell.style.backgroundColor = "#2563eb";
 
             const trackIdx = TRACK.findIndex(([tr, tc]) => tr === r && tc === c);
-            if (trackIdx !== -1 && SAFE_INDICES.has(trackIdx) && !(r === 7 || c === 7)) {
-              const star = document.createElement("span");
-              star.textContent = "★";
-              star.className = "text-[10px] text-slate-500/75 pointer-events-none";
-              cell.appendChild(star);
+            if (trackIdx !== -1 && SAFE_INDICES.has(trackIdx)) {
+              if (trackIdx === 0) cell.style.backgroundColor = "#fca5a5";
+              if (trackIdx === 13) cell.style.backgroundColor = "#86efac";
+              if (trackIdx === 26) cell.style.backgroundColor = "#fde047";
+              if (trackIdx === 39) cell.style.backgroundColor = "#93c5fd";
+              if (!(r === 7 || c === 7)) {
+                const star = document.createElement("span");
+                star.textContent = "★";
+                star.className = "text-[11px] font-black text-slate-700 pointer-events-none";
+                cell.appendChild(star);
+              }
             }
             ludoGrid.appendChild(cell);
             cellMap.set(`${r},${c}`, cell);
@@ -1445,7 +1548,7 @@
             btn.type = "button";
             btn.className = `ludo-token ${movable ? "movable" : ""}`;
             btn.style.backgroundColor = seat.hex;
-            btn.textContent = String(idx + 1);
+            btn.innerHTML = `<span>${idx + 1}</span>`;
             btn.addEventListener("click", () => handleTokenMove(seat.id, idx));
             cell.appendChild(btn);
           });
@@ -1463,6 +1566,7 @@
         const nextPos = currentPos === -1 ? 0 : currentPos + ludoState.dice;
         ludoState.tokens[seatId][idx] = nextPos;
 
+        let cutOpponent = false;
         if (nextPos < 51) {
           const seatObj = SEATS.find((s) => s.id === seatId);
           const absCell = (seatObj.start + nextPos) % TRACK.length;
@@ -1471,20 +1575,28 @@
               if (other.id === seatId) return;
               ludoState.tokens[other.id] = ludoState.tokens[other.id].map((oPos) => {
                 if (oPos < 0 || oPos >= 51) return oPos;
-                return ((other.start + oPos) % TRACK.length) === absCell ? -1 : oPos;
+                if (((other.start + oPos) % TRACK.length) === absCell) {
+                  cutOpponent = true;
+                  return -1;
+                }
+                return oPos;
               });
             });
           }
         }
 
-        const bonusRoll = ludoState.dice === 6;
+        const extraTurn = ludoState.dice === 6 || cutOpponent;
         ludoState.dice = null;
         diceReadout.textContent = "•";
-        if (!bonusRoll) {
+
+        if (cutOpponent) {
+          playCaptureSound();
+          ludoStatusLine.textContent = `CUT! ${activeSeat.label} knocked an opponent home & earned an extra turn!`;
+        } else if (extraTurn) {
+          ludoStatusLine.textContent = `Rolled 6 — ${activeSeat.label} gets a bonus roll!`;
+        } else {
           ludoState.turnIdx = (ludoState.turnIdx + 1) % SEATS.length;
           ludoStatusLine.textContent = `Turn passed to ${SEATS[ludoState.turnIdx].label}.`;
-        } else {
-          ludoStatusLine.textContent = `Rolled 6 — ${activeSeat.label} gets a bonus roll!`;
         }
         broadcastState();
         renderLudo();
@@ -1497,6 +1609,10 @@
           return;
         }
         if (ludoState.dice !== null) return;
+
+        playDiceRollSound();
+        broadcastDiceSound();
+
         const rolled = Math.floor(Math.random() * 6) + 1;
         ludoState.dice = rolled;
         diceReadout.textContent = String(rolled);
@@ -1521,7 +1637,11 @@
         renderLudo();
       });
 
-      document.getElementById("resetBoardBtn").addEventListener("click", () => {
+      resetBoardBtn.addEventListener("click", () => {
+        if (!isHost) {
+          ludoStatusLine.textContent = "Only the room host can reset the Ludo game.";
+          return;
+        }
         ludoState.turnIdx = 0;
         ludoState.dice = null;
         diceReadout.textContent = "•";
@@ -1531,25 +1651,36 @@
           yellow: [-1, -1, -1, -1],
           blue: [-1, -1, -1, -1]
         };
-        ludoStatusLine.textContent = "Table reset to starting yards.";
+        ludoStatusLine.textContent = "Host reset the table to starting yards.";
         broadcastState();
         renderLudo();
       });
 
-      document.getElementById("randomMatchBtn").addEventListener("click", () => {
-        const qCode = "Q-NEPAL-01";
-        initPeerGuest(qCode);
+      playerNameInput.addEventListener("input", () => {
+        const cleanName = playerNameInput.value.trim() || mySeat.toUpperCase();
+        if (isHost) {
+          ludoState.seats[mySeat].name = cleanName + " (Host)";
+          broadcastState();
+          renderLudo();
+        } else if (hostConn && hostConn.open) {
+          hostConn.send({ type: "hello", name: cleanName });
+        }
       });
+
+      document.getElementById("randomMatchBtn").addEventListener("click", () => initPeerGuest("Q-NEPAL-01"));
       document.getElementById("createRoomBtn").addEventListener("click", () => {
         const code = "RS-" + Math.random().toString(36).slice(2, 6).toUpperCase();
         initPeerHost(code);
       });
-      document.getElementById("joinRoomBtn").addEventListener("click", () => {
-        initPeerGuest(roomCodeInput.value);
-      });
+      document.getElementById("joinRoomBtn").addEventListener("click", () => initPeerGuest(roomCodeInput.value));
       document.getElementById("copyRoomBtn").addEventListener("click", () => {
         navigator.clipboard?.writeText(roomCode).catch(() => {});
         ludoStatusLine.textContent = `Copied room code ${roomCode}.`;
+      });
+
+      ludoSoundBtn.addEventListener("click", () => {
+        soundOn = !soundOn;
+        ludoSoundBtn.textContent = soundOn ? "Sound: On" : "Sound: Off";
       });
 
       function renderSeatPods() {
@@ -1559,22 +1690,22 @@
           const isMine = seat.id === mySeat;
           const isTurn = activeSeat.id === seat.id;
           return `
-            <div id="pod-${seat.id}" class="rounded-2xl overflow-hidden border ${isTurn ? "border-emerald-500 ring-2 ring-emerald-500/30" : "border-slate-200 dark:border-slate-800"} bg-slate-900 text-white flex flex-col">
+            <div id="pod-${seat.id}" class="rounded-2xl overflow-hidden border-2 ${isTurn ? "border-amber-300 ring-2 ring-amber-300/40" : "border-slate-700"} bg-slate-900 text-white flex flex-col shadow">
               <div class="relative aspect-video bg-slate-950 flex items-center justify-center overflow-hidden">
                 <video id="video-${seat.id}" autoplay playsinline ${isMine ? "muted" : ""} class="w-full h-full object-cover hidden"></video>
                 <div id="avatar-${seat.id}" class="flex flex-col items-center gap-1.5">
-                  <span class="w-11 h-11 rounded-2xl flex items-center justify-center font-display font-extrabold text-sm shadow" style="background:${seat.hex}">${seat.label[0]}</span>
+                  <span class="w-11 h-11 rounded-2xl flex items-center justify-center font-display font-black text-sm shadow" style="background:${seat.hex}">${seat.label[0]}</span>
                   <span class="text-[11px] text-slate-400">Camera Off</span>
                 </div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase" style="background:${seat.hex}">${seat.label}</span>
-                ${isTurn ? '<span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500 text-slate-950">TURN</span>' : ""}
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-black uppercase text-white" style="background:${seat.hex}">${seat.label}</span>
+                ${isTurn ? '<span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-300 text-slate-950">TURN</span>' : ""}
               </div>
               <div class="p-3 flex items-center justify-between gap-2 bg-slate-900">
                 <div class="min-w-0">
-                  <div class="text-xs font-bold truncate">${escapeHtml(seatMeta.name)}</div>
+                  <div class="text-xs font-extrabold truncate">${escapeHtml(seatMeta.name)}</div>
                   <div class="text-[10px] text-slate-400">${isMine ? "Your Seat" : (seatMeta.claimedBy ? "Occupied" : "Open Seat")}</div>
                 </div>
-                <button data-claim="${seat.id}" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${isMine ? "bg-emerald-600 text-white" : "bg-white/10 hover:bg-white/20 text-white"}">
+                <button data-claim="${seat.id}" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${isMine ? "bg-emerald-500 text-slate-950" : "bg-white/10 hover:bg-white/20 text-white"}">
                   ${isMine ? "Active" : "Claim"}
                 </button>
               </div>
@@ -1623,11 +1754,10 @@
 
       function startVoiceLevelMonitor(stream) {
         try {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          if (!audioCtx) audioCtx = new Ctx();
-          const source = audioCtx.createMediaStreamSource(stream);
-          const analyser = audioCtx.createAnalyser();
+          const ctx = ensureAudioContext();
+          if (!ctx) return;
+          const source = ctx.createMediaStreamSource(stream);
+          const analyser = ctx.createAnalyser();
           analyser.fftSize = 256;
           source.connect(analyser);
           const data = new Uint8Array(analyser.frequencyBinCount);
