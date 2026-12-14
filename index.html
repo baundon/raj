@@ -138,6 +138,25 @@
       from { transform: rotate(-45deg) translateY(0) scale(1); }
       to { transform: rotate(-45deg) translateY(-2px) scale(1.13); }
     }
+
+    /* Call Break Felt Table Styling */
+    .cb-felt {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.28), transparent 60%),
+        linear-gradient(155deg, #064e3b 0%, #022c22 55%, #0f172a 100%);
+      box-shadow: 0 24px 50px -14px rgba(2, 6, 23, 0.72), inset 0 2px 2px rgba(255, 255, 255, 0.18);
+    }
+    .playing-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 8px 18px -6px rgba(2, 6, 23, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .playing-card:hover:not(:disabled) {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 24px -8px rgba(16, 185, 129, 0.55);
+    }
     .speaking-ring {
       box-shadow: 0 0 0 3px #22c55e, 0 0 0 7px rgba(34, 197, 94, 0.34);
     }
@@ -166,13 +185,13 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a href="#home" data-nav="home" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Overview</a>
-        <a href="#about" data-nav="about" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Profile</a>
-        <a href="#experience" data-nav="experience" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Practice</a>
-        <a href="#skills" data-nav="skills" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Skills</a>
-        <a href="#ludo-lounge" data-nav="ludo-lounge" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Ludo Lounge</a>
-        <a href="#contact" data-nav="contact" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Consultation</a>
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium">
+        <a href="#home" class="text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Overview</a>
+        <a href="#about" class="text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:text-emerald-400 transition">Profile</a>
+        <a href="#experience" class="text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Practice</a>
+        <a href="#ludo-lounge" class="text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Ludo</a>
+        <a href="#callbreak-lounge" class="text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Call Break</a>
+        <a href="#contact" class="text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Consultation</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
@@ -197,6 +216,7 @@
       <a href="#experience" class="block py-1.5 text-slate-700 dark:text-slate-200">Practice Areas</a>
       <a href="#skills" class="block py-1.5 text-slate-700 dark:text-slate-200">Core Competencies</a>
       <a href="#ludo-lounge" class="block py-1.5 text-slate-700 dark:text-slate-200">Ludo Lounge</a>
+      <a href="#callbreak-lounge" class="block py-1.5 text-slate-700 dark:text-slate-200">Call Break Lounge</a>
       <a href="#contact" class="block py-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">Consultation</a>
     </div>
   </header>
@@ -236,8 +256,11 @@
               <a href="#contact" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-sm transition">
                 Request Consultation
               </a>
-              <a href="#ludo-lounge" class="px-6 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 hover:border-emerald-500 text-slate-800 dark:text-slate-100 font-semibold text-sm transition">
-                Enter Ludo Lounge
+              <a href="#ludo-lounge" class="px-5 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 hover:border-emerald-500 text-slate-800 dark:text-slate-100 font-semibold text-sm transition">
+                Play Ludo
+              </a>
+              <a href="#callbreak-lounge" class="px-5 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 hover:border-emerald-500 text-slate-800 dark:text-slate-100 font-semibold text-sm transition">
+                Play Call Break
               </a>
             </div>
 
@@ -391,7 +414,7 @@
     <section id="ludo-lounge" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/80 dark:border-slate-800/80">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-9 reveal">
         <div>
-          <div class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Interactive Table Studio</div>
+          <div class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Interactive Table Studio 01</div>
           <h2 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Ludo Lounge &bull; Cross-Device Voice &amp; Video</h2>
           <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
             Host-protected resets, bonus turns on 6 or cutting an opponent, dice sound effects, player nameplates, and live camera &amp; mic per seat.
@@ -410,7 +433,6 @@
         </div>
       </div>
 
-      <!-- Lobby & Media Command Bar -->
       <div class="p-5 rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-7 reveal">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
           <div class="md:col-span-3">
@@ -419,7 +441,7 @@
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
           </div>
           <div class="md:col-span-3">
-            <label for="roomCodeInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Room Code</label>
+            <label for="roomCodeInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Ludo Room Code</label>
             <div class="flex gap-2">
               <input id="roomCodeInput" type="text" value="LOBBY-01" maxlength="14"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-950 text-sm uppercase tracking-wider text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
@@ -449,7 +471,6 @@
         </div>
       </div>
 
-      <!-- Main Table Layout: Board + 4-Seat Video Grid -->
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
         <div class="xl:col-span-7 reveal">
           <div class="ludo-frame rounded-3xl p-3.5 sm:p-5">
@@ -482,7 +503,7 @@
 
         <div class="xl:col-span-5 space-y-4 reveal">
           <div class="flex items-center justify-between">
-            <h3 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Player Seats &amp; Live Video</h3>
+            <h3 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Ludo Seats &amp; Live Video</h3>
             <span class="text-xs text-slate-500 dark:text-slate-400">Auto-assigned on join; click Claim to switch</span>
           </div>
 
@@ -491,8 +512,118 @@
           <div class="p-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
             <div class="font-bold text-slate-900 dark:text-white">Table Rules &amp; Host Controls</div>
             <p>Roll a <strong class="text-emerald-600 dark:text-emerald-400">6</strong> to exit a yard; <strong class="text-amber-500">&#9733;</strong> cells are safe; <strong>cutting an opponent</strong> sends their token home and awards an <strong>extra turn</strong>.</p>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Only the room host can reset the match. Updating your name automatically refreshes your nameplate across seats.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Separate Call Break Card Lounge with Voice & Video -->
+    <section id="callbreak-lounge" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-9 reveal">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">Interactive Table Studio 02</div>
+          <h2 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Call Break Lounge &bull; 4-Player Voice &amp; Video</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+            Separate card table with Random Join, Private Room Codes, Host-Only Deal/Reset, Spades (&#9824;) trump bidding, and individual camera &amp; mic pods.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="cbSyncBadge" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">
+            PeerJS Connecting...
+          </span>
+          <span id="cbRoleBadge" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950">
+            Role: Host
+          </span>
+          <span id="cbRoomBadge" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white">
+            Room: CB-01
+          </span>
+        </div>
+      </div>
+
+      <div class="p-5 rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-7 reveal">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <div class="md:col-span-3">
+            <label for="cbRoomInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Call Break Room Code</label>
+            <div class="flex gap-2">
+              <input id="cbRoomInput" type="text" value="CB-01" maxlength="14"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-950 text-sm uppercase tracking-wider text-slate-900 dark:text-white focus:outline-none focus:border-teal-500" />
+              <button id="cbCopyBtn" type="button" class="px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-teal-500">Copy</button>
+            </div>
+          </div>
+          <div class="md:col-span-9 flex flex-wrap gap-2">
+            <button id="cbRandomBtn" type="button" class="py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">
+              Random Join
+            </button>
+            <button id="cbCreateBtn" type="button" class="py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+              Create Code
+            </button>
+            <button id="cbJoinBtn" type="button" class="py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-teal-500 transition">
+              Join Code
+            </button>
+            <button id="cbMicBtn" type="button" class="py-2.5 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-teal-500 transition">
+              Mic: Off
+            </button>
+            <button id="cbCamBtn" type="button" class="py-2.5 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-teal-500 transition">
+              Cam: Off
+            </button>
+            <button id="cbResetBtn" type="button" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold transition">
+              Deal / Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
+        <div class="xl:col-span-7 reveal space-y-5">
+          <div class="cb-felt rounded-3xl p-5 sm:p-6 text-white space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div id="cbTurnText" class="text-sm font-extrabold">SOUTH Turn &bull; Place Bids</div>
+                <div id="cbStatusLine" class="text-xs text-emerald-200">Spades (&#9824;) is trump. Select your bid (1–8) to start tricks.</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="cbBidSelect" class="px-3 py-2 rounded-xl bg-slate-900/90 border border-white/20 text-xs font-bold text-white">
+                  <option value="1">Bid 1</option>
+                  <option value="2" selected>Bid 2</option>
+                  <option value="3">Bid 3</option>
+                  <option value="4">Bid 4</option>
+                  <option value="5">Bid 5</option>
+                  <option value="6">Bid 6</option>
+                  <option value="7">Bid 7</option>
+                  <option value="8">Bid 8</option>
+                </select>
+                <button id="cbLockBidBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 font-extrabold text-xs transition">
+                  Lock Bid
+                </button>
+              </div>
+            </div>
+
+            <!-- Trick Center -->
+            <div class="min-h-[155px] rounded-2xl bg-black/25 border border-white/15 p-4 flex flex-col items-center justify-center gap-3">
+              <div class="text-[11px] uppercase tracking-wider text-emerald-200 font-bold">Current Trick</div>
+              <div id="cbTrickCards" class="flex flex-wrap items-center justify-center gap-3"></div>
+            </div>
+
+            <!-- Scoreboard Strip -->
+            <div id="cbScoreStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+          </div>
+
+          <!-- Your Hand -->
+          <div class="p-5 rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Your Hand</div>
+              <div id="cbHandHint" class="text-xs text-slate-500 dark:text-slate-400">Click a card to play during your turn</div>
+            </div>
+            <div id="cbHandContainer" class="flex flex-wrap gap-2.5 min-h-[96px]"></div>
+          </div>
+        </div>
+
+        <div class="xl:col-span-5 space-y-4 reveal">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Call Break Seats &amp; Live Video</h3>
+            <span class="text-xs text-slate-500 dark:text-slate-400">4 individual pods</span>
+          </div>
+          <div id="cbPodsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
         </div>
       </div>
     </section>
@@ -705,19 +836,8 @@
       // 1) PORTFOLIO & ADMIN INBOX
       // =========================================================================
       const OWNER_PASSCODE = "raj2026";
-      const SHARED_INBOX_URL = "";
-
       const STORAGE_KEY = "raj_portfolio_inbox_v2";
       const THEME_KEY = "raj_portfolio_theme_v1";
-
-      const storageBadge = document.getElementById("storageBadge");
-      const contactStorageHint = document.getElementById("contactStorageHint");
-      const hasSharedBackend = Boolean(SHARED_INBOX_URL.trim());
-
-      storageBadge.textContent = hasSharedBackend ? "Storage: Shared Backend" : "Storage: Browser Local";
-      contactStorageHint.textContent = hasSharedBackend
-        ? "Connected to your live backend endpoint for cross-device inquiry syncing."
-        : "Running in Browser Local mode—messages & consultations unlock immediately on this browser with zero network errors.";
 
       document.getElementById("yearSpan").textContent = String(new Date().getFullYear());
 
@@ -726,25 +846,14 @@
       const themeIcon = document.getElementById("themeIcon");
 
       function applyTheme(theme) {
-        if (theme === "dark") {
-          htmlEl.classList.add("dark");
-          themeIcon.innerHTML = "&#9728;";
-        } else {
-          htmlEl.classList.remove("dark");
-          themeIcon.innerHTML = "&#9790;";
-        }
+        if (theme === "dark") { htmlEl.classList.add("dark"); themeIcon.innerHTML = "&#9728;"; }
+        else { htmlEl.classList.remove("dark"); themeIcon.innerHTML = "&#9790;"; }
         try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
       }
-
       let savedTheme = "light";
-      try {
-        savedTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      } catch (_) {}
+      try { savedTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (_) {}
       applyTheme(savedTheme);
-
-      themeToggle.addEventListener("click", () => {
-        applyTheme(htmlEl.classList.contains("dark") ? "light" : "dark");
-      });
+      themeToggle.addEventListener("click", () => applyTheme(htmlEl.classList.contains("dark") ? "light" : "dark"));
 
       const mobileMenuBtn = document.getElementById("mobileMenuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
@@ -762,110 +871,62 @@
       document.documentElement.classList.add("reveal-ready");
       const revealEls = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.08 }
-        );
-        revealEls.forEach((el) => observer.observe(el));
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        revealEls.forEach((el) => obs.observe(el));
         setTimeout(() => revealEls.forEach((el) => el.classList.add("is-visible")), 1200);
-      } else {
-        revealEls.forEach((el) => el.classList.add("is-visible"));
-      }
+      } else revealEls.forEach((el) => el.classList.add("is-visible"));
 
       const notifyToast = document.getElementById("notifyToast");
       const toastTag = document.getElementById("toastTag");
       const toastSender = document.getElementById("toastSender");
       const toastPreview = document.getElementById("toastPreview");
-      const dismissToastBtn = document.getElementById("dismissToastBtn");
+      document.getElementById("dismissToastBtn").addEventListener("click", () => notifyToast.classList.add("hidden"));
+
       const enableNotifyBtn = document.getElementById("enableNotifyBtn");
-
-      dismissToastBtn.addEventListener("click", () => notifyToast.classList.add("hidden"));
-
       function syncNotifyButton() {
-        if (!("Notification" in window)) {
-          enableNotifyBtn.textContent = "Alerts: In-App";
-          return;
-        }
-        if (Notification.permission === "granted") enableNotifyBtn.textContent = "Alerts: On";
-        else if (Notification.permission === "denied") enableNotifyBtn.textContent = "Alerts: Blocked";
-        else enableNotifyBtn.textContent = "Alerts: Off";
+        if (!("Notification" in window)) { enableNotifyBtn.textContent = "Alerts: In-App"; return; }
+        enableNotifyBtn.textContent = Notification.permission === "granted" ? "Alerts: On" : (Notification.permission === "denied" ? "Alerts: Blocked" : "Alerts: Off");
       }
       syncNotifyButton();
-
       enableNotifyBtn.addEventListener("click", async () => {
-        if (!("Notification" in window)) return;
-        if (Notification.permission === "default") await Notification.requestPermission();
+        if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission();
         syncNotifyButton();
       });
 
       function triggerNotification(item, isAppointment) {
         toastTag.textContent = isAppointment ? "New Consultation Request" : "New Client Inquiry";
         toastSender.textContent = `${item.name} (${item.subject || "Inquiry"})`;
-        toastPreview.textContent = isAppointment
-          ? `${item.date || ""} ${item.timeSlot || ""} • ${item.mode || ""} — ${item.message || ""}`
-          : (item.message || "");
+        toastPreview.textContent = isAppointment ? `${item.date || ""} ${item.timeSlot || ""} • ${item.mode || ""} — ${item.message || ""}` : (item.message || "");
         notifyToast.classList.remove("hidden");
         setTimeout(() => notifyToast.classList.add("hidden"), 7000);
-
-        if ("Notification" in window && Notification.permission === "granted") {
-          try {
-            new Notification(isAppointment ? `Consultation: ${item.name}` : `Inquiry: ${item.name}`, {
-              body: toastPreview.textContent.slice(0, 140)
-            });
-          } catch (_) {}
-        }
       }
 
       function loadLocalStore() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          const parsed = raw ? JSON.parse(raw) : null;
-          return {
-            messages: Array.isArray(parsed?.messages) ? parsed.messages : [],
-            appointments: Array.isArray(parsed?.appointments) ? parsed.appointments : []
-          };
-        } catch (_) {
-          return { messages: [], appointments: [] };
-        }
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          return { messages: Array.isArray(parsed?.messages) ? parsed.messages : [], appointments: Array.isArray(parsed?.appointments) ? parsed.appointments : [] };
+        } catch (_) { return { messages: [], appointments: [] }; }
       }
-
-      function saveLocalStore(store) {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
-      }
+      function saveLocalStore(s) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (_) {} }
 
       let storeCache = loadLocalStore();
       let isUnlocked = false;
-
       const unreadBadge = document.getElementById("unreadBadge");
       function updateUnreadBadge() {
-        const uMsg = storeCache.messages.filter((m) => !m.read).length;
-        const uApt = storeCache.appointments.filter((a) => !a.read).length;
-        unreadBadge.textContent = String(uMsg + uApt);
+        unreadBadge.textContent = String(storeCache.messages.filter((m) => !m.read).length + storeCache.appointments.filter((a) => !a.read).length);
       }
       updateUnreadBadge();
 
       let currentKind = "message";
       const kindTabs = document.querySelectorAll(".kind-tab");
       const appointmentFields = document.getElementById("appointmentFields");
-      const dateInput = document.getElementById("dateInput");
-      const slotInput = document.getElementById("slotInput");
-      const modeInput = document.getElementById("modeInput");
-
+      const submitLabel = document.getElementById("submitLabel");
       kindTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
           currentKind = tab.dataset.kind;
-          kindTabs.forEach((t) => {
-            t.className = t.dataset.kind === currentKind
-              ? "kind-tab flex-1 py-2.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition"
-              : "kind-tab flex-1 py-2.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300 transition";
-          });
+          kindTabs.forEach((t) => { t.className = t.dataset.kind === currentKind ? "kind-tab flex-1 py-2.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition" : "kind-tab flex-1 py-2.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300 transition"; });
           appointmentFields.classList.toggle("hidden", currentKind !== "appointment");
           submitLabel.textContent = currentKind === "appointment" ? "Request Consultation Slot" : "Submit Inquiry";
         });
@@ -876,252 +937,124 @@
       const emailInput = document.getElementById("emailInput");
       const phoneInput = document.getElementById("phoneInput");
       const subjectInput = document.getElementById("subjectInput");
+      const dateInput = document.getElementById("dateInput");
+      const slotInput = document.getElementById("slotInput");
+      const modeInput = document.getElementById("modeInput");
       const messageInput = document.getElementById("messageInput");
       const charCount = document.getElementById("charCount");
       const formBanner = document.getElementById("formBanner");
-      const submitLabel = document.getElementById("submitLabel");
-
-      function setFieldError(id, msg) {
-        const errEl = document.querySelector(`[data-error-for="${id}"]`);
-        if (!errEl) return;
-        errEl.textContent = msg || "";
-        errEl.classList.toggle("hidden", !msg);
-      }
-
-      [nameInput, emailInput, messageInput, dateInput].forEach((el) => {
-        el.addEventListener("input", () => setFieldError(el.id, ""));
-      });
-      messageInput.addEventListener("input", () => {
-        charCount.textContent = `${messageInput.value.length} / 1000`;
-      });
+      messageInput.addEventListener("input", () => { charCount.textContent = `${messageInput.value.length} / 1000`; });
 
       form.addEventListener("submit", (e) => {
         e.preventDefault();
-        let valid = true;
-        const name = nameInput.value.trim();
-        const email = emailInput.value.trim();
-        const phone = phoneInput.value.trim();
-        const subject = subjectInput.value;
-        const message = messageInput.value.trim();
-        const date = dateInput.value;
-        const timeSlot = slotInput.value;
-        const mode = modeInput.value;
-
-        if (name.length < 2) { setFieldError("nameInput", "Please provide your full name."); valid = false; }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldError("emailInput", "Please provide a valid email address."); valid = false; }
-        if (currentKind === "appointment" && !date) { setFieldError("dateInput", "Please select a preferred date."); valid = false; }
-        if (message.length < 4) { setFieldError("messageInput", "Please enter brief details about your inquiry."); valid = false; }
-
-        if (!valid) {
-          formBanner.className = "p-4 rounded-xl text-sm font-medium border bg-red-50 dark:bg-red-950/50 border-red-300 dark:border-red-800 text-red-700 dark:text-red-300";
-          formBanner.textContent = "Please review and complete the highlighted fields above.";
+        const name = nameInput.value.trim(), email = emailInput.value.trim(), message = messageInput.value.trim();
+        if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 4 || (currentKind === "appointment" && !dateInput.value)) {
+          formBanner.className = "p-4 rounded-xl text-sm font-medium border bg-red-50 border-red-300 text-red-700";
+          formBanner.textContent = "Please complete all required fields.";
           formBanner.classList.remove("hidden");
           return;
         }
-
-        const localItem = {
-          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          kind: currentKind, name, email, phone, subject, message,
-          date: currentKind === "appointment" ? date : "",
-          timeSlot: currentKind === "appointment" ? timeSlot : "",
-          mode: currentKind === "appointment" ? mode : "",
-          status: currentKind === "appointment" ? "pending" : "new",
-          read: false,
-          createdAt: new Date().toISOString()
+        const item = {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, kind: currentKind, name, email,
+          phone: phoneInput.value.trim(), subject: subjectInput.value, message,
+          date: currentKind === "appointment" ? dateInput.value : "", timeSlot: currentKind === "appointment" ? slotInput.value : "", mode: currentKind === "appointment" ? modeInput.value : "",
+          status: currentKind === "appointment" ? "pending" : "new", read: false, createdAt: new Date().toISOString()
         };
         const bucket = currentKind === "appointment" ? "appointments" : "messages";
-        storeCache[bucket] = [localItem, ...storeCache[bucket]];
+        storeCache[bucket] = [item, ...storeCache[bucket]];
         saveLocalStore(storeCache);
         updateUnreadBadge();
-        triggerNotification(localItem, currentKind === "appointment");
-
-        form.reset();
-        charCount.textContent = "0 / 1000";
-        formBanner.className = "p-4 rounded-xl text-sm font-medium border bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200";
-        formBanner.textContent = currentKind === "appointment"
-          ? "Consultation request recorded in the Admin Inbox."
-          : "Inquiry recorded in the Admin Inbox.";
+        triggerNotification(item, currentKind === "appointment");
+        form.reset(); charCount.textContent = "0 / 1000";
+        formBanner.className = "p-4 rounded-xl text-sm font-medium border bg-emerald-50 border-emerald-300 text-emerald-800";
+        formBanner.textContent = "Saved to Admin Inbox.";
         formBanner.classList.remove("hidden");
       });
 
       const inboxModal = document.getElementById("inboxModal");
-      const openInboxBtn = document.getElementById("openInboxBtn");
-      const closeInboxBtn = document.getElementById("closeInboxBtn");
       const inboxLockView = document.getElementById("inboxLockView");
       const inboxContentView = document.getElementById("inboxContentView");
-      const unlockForm = document.getElementById("unlockForm");
       const passcodeInput = document.getElementById("passcodeInput");
       const passcodeError = document.getElementById("passcodeError");
-      const lockInboxBtn = document.getElementById("lockInboxBtn");
-      const clearAllBtn = document.getElementById("clearAllBtn");
-      const refreshInboxBtn = document.getElementById("refreshInboxBtn");
-      const inboxSearch = document.getElementById("inboxSearch");
       const messagesList = document.getElementById("messagesList");
-      const sectionBtns = document.querySelectorAll(".section-btn");
-      const filterBtns = document.querySelectorAll(".filter-btn");
+      let activeSection = "messages", activeFilter = "all";
 
-      let activeSection = "messages";
-      let activeFilter = "all";
+      function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
-      function openInbox() {
-        inboxModal.classList.remove("hidden");
-        passcodeError.classList.add("hidden");
-        if (isUnlocked) {
-          inboxLockView.classList.add("hidden");
-          inboxContentView.classList.remove("hidden");
-          renderItems();
-        } else {
-          inboxLockView.classList.remove("hidden");
-          inboxContentView.classList.add("hidden");
-          setTimeout(() => passcodeInput.focus(), 50);
-        }
-      }
-
-      openInboxBtn.addEventListener("click", openInbox);
-      closeInboxBtn.addEventListener("click", () => inboxModal.classList.add("hidden"));
-      inboxModal.addEventListener("click", (e) => { if (e.target === inboxModal) inboxModal.classList.add("hidden"); });
-
-      unlockForm.addEventListener("submit", (e) => {
+      document.getElementById("openInboxBtn").addEventListener("click", () => {
+        inboxModal.classList.remove("hidden"); passcodeError.classList.add("hidden");
+        if (isUnlocked) { inboxLockView.classList.add("hidden"); inboxContentView.classList.remove("hidden"); renderInbox(); }
+        else { inboxLockView.classList.remove("hidden"); inboxContentView.classList.add("hidden"); }
+      });
+      document.getElementById("closeInboxBtn").addEventListener("click", () => inboxModal.classList.add("hidden"));
+      document.getElementById("unlockForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const entered = passcodeInput.value.trim();
-        if (entered !== OWNER_PASSCODE) { passcodeError.classList.remove("hidden"); return; }
-        isUnlocked = true;
-        storeCache = loadLocalStore();
-        updateUnreadBadge();
-        passcodeInput.value = "";
-        passcodeError.classList.add("hidden");
-        inboxLockView.classList.add("hidden");
-        inboxContentView.classList.remove("hidden");
-        renderItems();
+        if (passcodeInput.value.trim() !== OWNER_PASSCODE) { passcodeError.classList.remove("hidden"); return; }
+        isUnlocked = true; passcodeInput.value = ""; inboxLockView.classList.add("hidden"); inboxContentView.classList.remove("hidden"); renderInbox();
       });
+      document.getElementById("lockInboxBtn").addEventListener("click", () => { isUnlocked = false; inboxContentView.classList.add("hidden"); inboxLockView.classList.remove("hidden"); });
+      document.getElementById("clearAllBtn").addEventListener("click", () => { storeCache[activeSection] = []; saveLocalStore(storeCache); updateUnreadBadge(); renderInbox(); });
 
-      lockInboxBtn.addEventListener("click", () => {
-        isUnlocked = false;
-        inboxContentView.classList.add("hidden");
-        inboxLockView.classList.remove("hidden");
-      });
-
-      refreshInboxBtn.addEventListener("click", () => { storeCache = loadLocalStore(); renderItems(); });
-
-      sectionBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeSection = btn.dataset.section;
-          sectionBtns.forEach((b) => {
-            b.className = b.dataset.section === activeSection
-              ? "section-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 dark:bg-emerald-600 text-white"
-              : "section-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200";
-          });
-          renderItems();
-        });
-      });
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeFilter = btn.dataset.filter;
-          filterBtns.forEach((b) => {
-            b.className = b.dataset.filter === activeFilter
-              ? "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white"
-              : "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200";
-          });
-          renderItems();
-        });
-      });
-
-      inboxSearch.addEventListener("input", renderItems);
-
-      clearAllBtn.addEventListener("click", () => {
-        if (!confirm(`Clear all ${activeSection === "appointments" ? "consultations" : "inquiries"}?`)) return;
-        storeCache = { ...storeCache, [activeSection]: [] };
-        saveLocalStore(storeCache);
-        updateUnreadBadge();
-        renderItems();
-      });
-
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      function renderInbox() {
+        const q = document.getElementById("inboxSearch").value.trim().toLowerCase();
+        const items = (storeCache[activeSection] || []).filter((i) => (activeFilter !== "unread" || !i.read) && (!q || [i.name, i.email, i.subject, i.message].some((v) => String(v || "").toLowerCase().includes(q))));
+        messagesList.innerHTML = items.length ? items.map((i) => `<article class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-1.5"><div class="font-bold text-sm">${escapeHtml(i.name)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(i.email)})</span></div><div class="text-xs font-semibold text-emerald-600">${escapeHtml(i.subject)}</div><p class="text-sm">${escapeHtml(i.message)}</p></article>`).join("") : '<div class="text-center py-10 text-sm text-slate-500">No entries.</div>';
       }
-
-      function renderItems() {
-        const query = inboxSearch.value.trim().toLowerCase();
-        const items = (storeCache[activeSection] || []).filter((item) => {
-          if (activeFilter === "unread" && item.read) return false;
-          if (!query) return true;
-          return [item.name, item.email, item.subject, item.date, item.message]
-            .some((v) => String(v || "").toLowerCase().includes(query));
-        });
-
-        if (!items.length) {
-          messagesList.innerHTML = `<div class="text-center py-12 text-sm text-slate-500 dark:text-slate-400">No ${activeSection === "appointments" ? "consultations" : "inquiries"} match this filter.</div>`;
-          return;
-        }
-
-        messagesList.innerHTML = items.map((item) => {
-          const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleString() : "";
-          const isApt = activeSection === "appointments";
-          return `
-            <article class="p-4 rounded-2xl border ${item.read ? "border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900" : "border-emerald-400/60 bg-emerald-50/40 dark:bg-emerald-950/20"} space-y-2.5">
-              <div class="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <div class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
-                    <span>${escapeHtml(item.name)}</span>
-                    ${!item.read ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-600 text-white uppercase">Unread</span>' : ""}
-                    ${isApt ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-white uppercase">${escapeHtml(item.status || "pending")}</span>` : ""}
-                  </div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(item.email)}${item.phone ? ` &bull; ${escapeHtml(item.phone)}` : ""}</div>
-                </div>
-                <div class="text-[11px] text-slate-400">${escapeHtml(dateStr)}</div>
-              </div>
-              <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                ${escapeHtml(item.subject || "Inquiry")}
-                ${isApt ? ` — ${escapeHtml(item.date || "")} (${escapeHtml(item.timeSlot || "")}, ${escapeHtml(item.mode || "")})` : ""}
-              </div>
-              <p class="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(item.message)}</p>
-              <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                <button data-action="toggle" data-id="${escapeHtml(item.id)}" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold hover:border-emerald-500">${item.read ? "Mark Unread" : "Mark Read"}</button>
-                ${isApt ? `
-                  <button data-action="confirm" data-id="${escapeHtml(item.id)}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-semibold">Confirm</button>
-                  <button data-action="cancel" data-id="${escapeHtml(item.id)}" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold">Cancel</button>
-                ` : ""}
-                <a href="mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent("Re: " + (item.subject || "Portfolio Consultation"))}" class="px-3 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-semibold">Reply via Email</a>
-                <button data-action="delete" data-id="${escapeHtml(item.id)}" class="px-3 py-1 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 font-semibold">Delete</button>
-              </div>
-            </article>
-          `;
-        }).join("");
-      }
-
-      messagesList.addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-        const id = btn.dataset.id;
-        const action = btn.dataset.action;
-        const list = [...(storeCache[activeSection] || [])];
-        if (action === "toggle") {
-          const found = list.find((x) => x.id === id);
-          if (found) found.read = !found.read;
-        } else if (action === "confirm") {
-          const found = list.find((x) => x.id === id);
-          if (found) { found.status = "confirmed"; found.read = true; }
-        } else if (action === "cancel") {
-          const found = list.find((x) => x.id === id);
-          if (found) { found.status = "cancelled"; found.read = true; }
-        } else if (action === "delete") {
-          storeCache = { ...storeCache, [activeSection]: list.filter((x) => x.id !== id) };
-          saveLocalStore(storeCache);
-          updateUnreadBadge();
-          renderItems();
-          return;
-        }
-        storeCache = { ...storeCache, [activeSection]: list };
-        saveLocalStore(storeCache);
-        updateUnreadBadge();
-        renderItems();
-      });
 
       // =========================================================================
-      // 2) CROSS-DEVICE PEERJS LUDO MULTIPLAYER + SOUND + HOST RESET + CUT BONUS
+      // 2) SHARED MEDIA HELPER (SINGLE getUserMedia STREAM FOR LUDO + CALL BREAK)
+      // =========================================================================
+      const playerNameInput = document.getElementById("playerNameInput");
+      let sharedStream = null, micOn = false, camOn = false, audioCtx = null;
+      const mediaListeners = [];
+
+      function ensureAudioContext() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      async function toggleSharedMedia(kind) {
+        if (kind === "mic") micOn = !micOn;
+        if (kind === "cam") camOn = !camOn;
+        if (!micOn && !camOn) {
+          if (sharedStream) { sharedStream.getTracks().forEach((t) => t.stop()); sharedStream = null; }
+          mediaListeners.forEach((fn) => fn());
+          return;
+        }
+        try {
+          if (!sharedStream || (camOn && !sharedStream.getVideoTracks().length) || (micOn && !sharedStream.getAudioTracks().length)) {
+            const next = await navigator.mediaDevices.getUserMedia({ audio: true, video: true }).catch(() => navigator.mediaDevices.getUserMedia({ audio: micOn, video: camOn }));
+            if (sharedStream) sharedStream.getTracks().forEach((t) => t.stop());
+            sharedStream = next;
+          }
+          sharedStream.getAudioTracks().forEach((t) => { t.enabled = micOn; });
+          sharedStream.getVideoTracks().forEach((t) => { t.enabled = camOn; });
+        } catch (_) { micOn = false; camOn = false; }
+        mediaListeners.forEach((fn) => fn());
+      }
+
+      function attachVoiceMonitor(stream, podId) {
+        try {
+          const ctx = ensureAudioContext(); if (!ctx || !stream) return;
+          const src = ctx.createMediaStreamSource(stream);
+          const analyser = ctx.createAnalyser(); analyser.fftSize = 256; src.connect(analyser);
+          const arr = new Uint8Array(analyser.frequencyBinCount);
+          const tick = () => {
+            analyser.getByteFrequencyData(arr);
+            const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
+            const pod = document.getElementById(podId);
+            if (pod) pod.classList.toggle("speaking-ring", micOn && avg > 18);
+            if (sharedStream === stream) requestAnimationFrame(tick);
+          };
+          tick();
+        } catch (_) {}
+      }
+
+      // =========================================================================
+      // 3) LUDO LOUNGE (HOST-ONLY RESET + CUT BONUS + DICE SOUND + PEERJS)
       // =========================================================================
       const SEATS = [
         { id: "red", label: "RED", hex: "#ef4444", start: 0 },
@@ -1136,692 +1069,383 @@
         [8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],
         [13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]
       ];
-      const YARD_COORDS = {
-        red: [[1,1],[1,4],[4,1],[4,4]],
-        green: [[1,10],[1,13],[4,10],[4,13]],
-        yellow: [[10,10],[10,13],[13,10],[13,13]],
-        blue: [[10,1],[10,4],[13,1],[13,4]]
-      };
+      const YARD_COORDS = { red: [[1,1],[1,4],[4,1],[4,4]], green: [[1,10],[1,13],[4,10],[4,13]], yellow: [[10,10],[10,13],[13,10],[13,13]], blue: [[10,1],[10,4],[13,1],[13,4]] };
 
-      const ludoGrid = document.getElementById("ludoGrid");
-      const seatPodsGrid = document.getElementById("seatPodsGrid");
-      const roomCodeInput = document.getElementById("roomCodeInput");
-      const playerNameInput = document.getElementById("playerNameInput");
-      const roomBadge = document.getElementById("ludoRoomBadge");
-      const roleBadge = document.getElementById("ludoRoleBadge");
-      const syncBadge = document.getElementById("ludoSyncBadge");
-      const activeTurnSwatch = document.getElementById("activeTurnSwatch");
-      const activeTurnText = document.getElementById("activeTurnText");
-      const ludoStatusLine = document.getElementById("ludoStatusLine");
-      const diceReadout = document.getElementById("diceReadout");
-      const rollDiceBtn = document.getElementById("rollDiceBtn");
-      const resetBoardBtn = document.getElementById("resetBoardBtn");
-      const ludoMicBtn = document.getElementById("ludoMicBtn");
-      const ludoCamBtn = document.getElementById("ludoCamBtn");
-      const ludoSoundBtn = document.getElementById("ludoSoundBtn");
+      const ludoGrid = document.getElementById("ludoGrid"), seatPodsGrid = document.getElementById("seatPodsGrid");
+      const roomCodeInput = document.getElementById("roomCodeInput"), roomBadge = document.getElementById("ludoRoomBadge");
+      const roleBadge = document.getElementById("ludoRoleBadge"), syncBadge = document.getElementById("ludoSyncBadge");
+      const activeTurnSwatch = document.getElementById("activeTurnSwatch"), activeTurnText = document.getElementById("activeTurnText");
+      const ludoStatusLine = document.getElementById("ludoStatusLine"), diceReadout = document.getElementById("diceReadout");
+      const resetBoardBtn = document.getElementById("resetBoardBtn"), ludoMicBtn = document.getElementById("ludoMicBtn"), ludoCamBtn = document.getElementById("ludoCamBtn"), ludoSoundBtn = document.getElementById("ludoSoundBtn");
 
       const clientId = "peer_" + Math.random().toString(36).slice(2, 8);
-      let roomCode = "LOBBY-01";
-      let isHost = true;
-      let mySeat = "red";
-      let soundOn = true;
-      let peer = null;
-      let hostConn = null;
-      const guestConns = {};
-      const peerSeatMap = {};
-      const remoteStreams = {};
-      let broadcastChannel = null;
-
-      let localStream = null;
-      let micOn = false;
-      let camOn = false;
-      let audioCtx = null;
-
+      let ludoRoom = "LOBBY-01", ludoIsHost = true, ludoMySeat = "red", soundOn = true;
+      let ludoPeer = null, ludoHostConn = null;
+      const ludoGuests = {}, ludoPeerSeats = {}, ludoRemoteStreams = {};
       let ludoState = {
-        turnIdx: 0,
-        dice: null,
-        seats: {
-          red: { name: "Raj (Host)", claimedBy: clientId, peerId: null },
-          green: { name: "Open Seat", claimedBy: null, peerId: null },
-          yellow: { name: "Open Seat", claimedBy: null, peerId: null },
-          blue: { name: "Open Seat", claimedBy: null, peerId: null }
-        },
-        tokens: {
-          red: [-1, -1, -1, -1],
-          green: [-1, -1, -1, -1],
-          yellow: [-1, -1, -1, -1],
-          blue: [-1, -1, -1, -1]
-        }
+        turnIdx: 0, dice: null,
+        seats: { red: { name: "Raj (Host)", claimedBy: clientId }, green: { name: "Open Seat", claimedBy: null }, yellow: { name: "Open Seat", claimedBy: null }, blue: { name: "Open Seat", claimedBy: null } },
+        tokens: { red: [-1,-1,-1,-1], green: [-1,-1,-1,-1], yellow: [-1,-1,-1,-1], blue: [-1,-1,-1,-1] }
       };
 
-      function ensureAudioContext() {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return null;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-        return audioCtx;
-      }
-
-      function playDiceRollSound() {
+      function playDiceSound() {
         if (!soundOn) return;
-        const ctx = ensureAudioContext();
-        if (!ctx) return;
+        const ctx = ensureAudioContext(); if (!ctx) return;
         const now = ctx.currentTime;
-        [0, 0.06, 0.12, 0.19, 0.27].forEach((offset, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(340 + i * 75, now + offset);
-          gain.gain.setValueAtTime(0.08, now + offset);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.045);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + offset);
-          osc.stop(now + offset + 0.05);
+        [0, 0.06, 0.12, 0.19, 0.27].forEach((off, i) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "triangle"; osc.frequency.setValueAtTime(340 + i * 75, now + off);
+          g.gain.setValueAtTime(0.08, now + off); g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.045);
+          osc.connect(g); g.connect(ctx.destination); osc.start(now + off); osc.stop(now + off + 0.05);
         });
       }
 
-      function playCaptureSound() {
-        if (!soundOn) return;
-        const ctx = ensureAudioContext();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(560, now);
-        osc.frequency.exponentialRampToValueAtTime(160, now + 0.24);
-        gain.gain.setValueAtTime(0.1, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.26);
+      function syncLudoRoleUI() {
+        roleBadge.textContent = ludoIsHost ? "Role: Host" : "Role: Guest";
+        resetBoardBtn.disabled = !ludoIsHost;
+        resetBoardBtn.textContent = ludoIsHost ? "Reset" : "Host Only";
       }
 
-      function normalizeCode(raw) {
-        return String(raw || "LOBBY-01").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 14) || "LOBBY-01";
+      function broadcastLudo() {
+        if (ludoIsHost) Object.values(ludoGuests).forEach((c) => c?.open && c.send({ type: "state", state: ludoState }));
+        else if (ludoHostConn?.open) ludoHostConn.send({ type: "state", state: ludoState });
       }
 
-      function peerIdForRoom(code) {
-        return "raj-ludo-" + code.toLowerCase().replace(/[^a-z0-9-]/g, "");
+      function callLudoPeer(peerId) {
+        if (!ludoPeer || !sharedStream || (!micOn && !camOn) || !peerId) return;
+        const call = ludoPeer.call(peerId, sharedStream, { metadata: { seat: ludoMySeat } });
+        call?.on("stream", (s) => { ludoRemoteStreams[call.metadata?.seat || ludoPeerSeats[peerId] || "green"] = s; renderLudoPods(); });
       }
 
-      function findFirstOpenSeat() {
-        const open = SEATS.find((s) => !ludoState.seats[s.id].claimedBy);
-        return open ? open.id : "green";
-      }
-
-      function syncRoleControls() {
-        roleBadge.textContent = isHost ? "Role: Host" : "Role: Guest";
-        roleBadge.className = isHost
-          ? "px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950"
-          : "px-3 py-1.5 rounded-full text-xs font-bold bg-slate-700 text-slate-100";
-        resetBoardBtn.disabled = !isHost;
-        resetBoardBtn.textContent = isHost ? "Reset" : "Host Only";
-      }
-
-      function setupBroadcastFallback(code) {
-        if (broadcastChannel) broadcastChannel.close();
-        if ("BroadcastChannel" in window) {
-          broadcastChannel = new BroadcastChannel("raj_ludo_" + code);
-          broadcastChannel.onmessage = (ev) => {
-            if (!ev.data || ev.data.sender === clientId) return;
-            if (ev.data.type === "state") {
-              ludoState = ev.data.state;
-              renderLudo();
-            } else if (ev.data.type === "dice_sound") {
-              playDiceRollSound();
-            }
-          };
-        }
-      }
-
-      function broadcastState() {
-        if (broadcastChannel) broadcastChannel.postMessage({ type: "state", sender: clientId, state: ludoState });
-        if (isHost) {
-          Object.values(guestConns).forEach((conn) => {
-            if (conn && conn.open) conn.send({ type: "state", state: ludoState });
-          });
-        } else if (hostConn && hostConn.open) {
-          hostConn.send({ type: "state", state: ludoState });
-        }
-      }
-
-      function broadcastDiceSound() {
-        if (broadcastChannel) broadcastChannel.postMessage({ type: "dice_sound", sender: clientId });
-        if (isHost) {
-          Object.values(guestConns).forEach((conn) => {
-            if (conn && conn.open) conn.send({ type: "dice_sound" });
-          });
-        } else if (hostConn && hostConn.open) {
-          hostConn.send({ type: "dice_sound" });
-        }
-      }
-
-      function callPeerWithMedia(targetPeerId) {
-        if (!peer || !localStream || (!micOn && !camOn) || !targetPeerId) return;
-        const call = peer.call(targetPeerId, localStream, { metadata: { seat: mySeat } });
-        if (call) {
-          call.on("stream", (stream) => {
-            const seatId = call.metadata?.seat || peerSeatMap[targetPeerId] || "green";
-            remoteStreams[seatId] = stream;
-            renderSeatPods();
-          });
-        }
-      }
-
-      function initPeerHost(code) {
-        roomCode = normalizeCode(code);
-        roomCodeInput.value = roomCode;
-        roomBadge.textContent = `Room: ${roomCode}`;
-        isHost = true;
-        mySeat = "red";
-        syncRoleControls();
-        setupBroadcastFallback(roomCode);
-
-        if (peer) { peer.destroy(); peer = null; }
-        if (typeof Peer === "undefined") {
-          syncBadge.textContent = "Local Tab Sync Only";
-          return;
-        }
-
-        const hostPeerId = peerIdForRoom(roomCode);
-        peer = new Peer(hostPeerId);
-
-        peer.on("open", () => {
-          ludoState.seats.red = { name: (playerNameInput.value.trim() || "Raj") + " (Host)", claimedBy: clientId, peerId: peer.id };
-          syncBadge.textContent = "Host Online (Cross-Device)";
-          ludoStatusLine.textContent = `Hosting ${roomCode}. Share code with friends to join.`;
-          renderLudo();
+      function initLudoHost(code) {
+        ludoRoom = (code || "LOBBY-01").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 14) || "LOBBY-01";
+        roomCodeInput.value = ludoRoom; roomBadge.textContent = `Room: ${ludoRoom}`;
+        ludoIsHost = true; ludoMySeat = "red"; syncLudoRoleUI();
+        if (ludoPeer) ludoPeer.destroy();
+        if (typeof Peer === "undefined") { syncBadge.textContent = "Offline Mode"; return; }
+        ludoPeer = new Peer("raj-ludo-" + ludoRoom.toLowerCase());
+        ludoPeer.on("open", () => {
+          ludoState.seats.red = { name: (playerNameInput.value.trim() || "Raj") + " (Host)", claimedBy: clientId };
+          syncBadge.textContent = "Host Online"; renderLudo();
         });
-
-        peer.on("connection", (conn) => {
+        ludoPeer.on("connection", (conn) => {
           conn.on("open", () => {
-            const openSeat = findFirstOpenSeat();
-            guestConns[conn.peer] = conn;
-            peerSeatMap[conn.peer] = openSeat;
-            ludoState.seats[openSeat] = { name: "Guest (" + openSeat.toUpperCase() + ")", claimedBy: conn.peer, peerId: conn.peer };
+            const openSeat = (SEATS.find((s) => !ludoState.seats[s.id].claimedBy) || SEATS[1]).id;
+            ludoGuests[conn.peer] = conn; ludoPeerSeats[conn.peer] = openSeat;
+            ludoState.seats[openSeat] = { name: "Guest (" + openSeat.toUpperCase() + ")", claimedBy: conn.peer };
             conn.send({ type: "welcome", assignedSeat: openSeat, state: ludoState });
-            broadcastState();
-            renderLudo();
-            callPeerWithMedia(conn.peer);
+            broadcastLudo(); renderLudo(); callLudoPeer(conn.peer);
           });
-
           conn.on("data", (msg) => {
             if (!msg) return;
-            if (msg.type === "dice_sound") {
-              playDiceRollSound();
-            } else if (msg.type === "hello" && msg.name) {
-              const s = peerSeatMap[conn.peer];
-              if (s) ludoState.seats[s].name = msg.name;
-              broadcastState();
-              renderLudo();
-            } else if (msg.type === "claim" && msg.seat) {
-              if (!ludoState.seats[msg.seat].claimedBy || ludoState.seats[msg.seat].claimedBy === conn.peer) {
-                Object.keys(ludoState.seats).forEach((k) => {
-                  if (ludoState.seats[k].claimedBy === conn.peer) {
-                    ludoState.seats[k] = { name: "Open Seat", claimedBy: null, peerId: null };
-                  }
-                });
-                peerSeatMap[conn.peer] = msg.seat;
-                ludoState.seats[msg.seat] = { name: msg.name || "Guest", claimedBy: conn.peer, peerId: conn.peer };
-                conn.send({ type: "seat_confirmed", assignedSeat: msg.seat });
-                broadcastState();
-                renderLudo();
-              }
-            } else if (msg.type === "state" && msg.state) {
-              ludoState = msg.state;
-              broadcastState();
-              renderLudo();
-            }
-          });
-
-          conn.on("close", () => {
-            const s = peerSeatMap[conn.peer];
-            if (s) ludoState.seats[s] = { name: "Open Seat", claimedBy: null, peerId: null };
-            delete guestConns[conn.peer];
-            delete peerSeatMap[conn.peer];
-            delete remoteStreams[s];
-            broadcastState();
-            renderLudo();
+            if (msg.type === "dice_sound") playDiceSound();
+            else if (msg.type === "hello" && msg.name) { const s = ludoPeerSeats[conn.peer]; if (s) ludoState.seats[s].name = msg.name; broadcastLudo(); renderLudo(); }
+            else if (msg.type === "state" && msg.state) { ludoState = msg.state; broadcastLudo(); renderLudo(); }
           });
         });
-
-        peer.on("call", (call) => {
-          if (localStream) call.answer(localStream);
-          else call.answer();
-          call.on("stream", (stream) => {
-            const seatId = call.metadata?.seat || peerSeatMap[call.peer] || "green";
-            remoteStreams[seatId] = stream;
-            renderSeatPods();
-          });
+        ludoPeer.on("call", (call) => {
+          call.answer(sharedStream || undefined);
+          call.on("stream", (s) => { ludoRemoteStreams[call.metadata?.seat || ludoPeerSeats[call.peer] || "green"] = s; renderLudoPods(); });
         });
-
-        peer.on("error", (err) => {
-          if (err && err.type === "unavailable-id") {
-            initPeerGuest(roomCode);
-          } else {
-            syncBadge.textContent = "PeerJS Fallback";
-          }
-        });
+        ludoPeer.on("error", (err) => { if (err?.type === "unavailable-id") initLudoGuest(ludoRoom); });
       }
 
-      function initPeerGuest(code) {
-        roomCode = normalizeCode(code);
-        roomCodeInput.value = roomCode;
-        roomBadge.textContent = `Room: ${roomCode}`;
-        isHost = false;
-        syncRoleControls();
-        setupBroadcastFallback(roomCode);
-
-        if (peer) { peer.destroy(); peer = null; }
-        if (typeof Peer === "undefined") {
-          syncBadge.textContent = "Local Tab Sync Only";
-          return;
-        }
-
-        peer = new Peer();
-        peer.on("open", () => {
-          const hostPeerId = peerIdForRoom(roomCode);
-          const conn = peer.connect(hostPeerId);
-          hostConn = conn;
-          syncBadge.textContent = "Connecting to Host...";
-
-          conn.on("open", () => {
-            syncBadge.textContent = "Connected (Cross-Device)";
-            conn.send({ type: "hello", name: playerNameInput.value.trim() || "Friend" });
-            callPeerWithMedia(hostPeerId);
-          });
-
+      function initLudoGuest(code) {
+        ludoRoom = (code || "LOBBY-01").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 14) || "LOBBY-01";
+        roomCodeInput.value = ludoRoom; roomBadge.textContent = `Room: ${ludoRoom}`;
+        ludoIsHost = false; syncLudoRoleUI();
+        if (ludoPeer) ludoPeer.destroy();
+        if (typeof Peer === "undefined") return;
+        ludoPeer = new Peer();
+        ludoPeer.on("open", () => {
+          const hostId = "raj-ludo-" + ludoRoom.toLowerCase();
+          const conn = ludoPeer.connect(hostId); ludoHostConn = conn; syncBadge.textContent = "Connecting...";
+          conn.on("open", () => { syncBadge.textContent = "Connected"; conn.send({ type: "hello", name: playerNameInput.value.trim() || "Friend" }); callLudoPeer(hostId); });
           conn.on("data", (msg) => {
             if (!msg) return;
-            if (msg.type === "dice_sound") {
-              playDiceRollSound();
-            } else if (msg.type === "welcome") {
-              mySeat = msg.assignedSeat || "green";
-              ludoState = msg.state;
-              ludoStatusLine.textContent = `Joined ${roomCode} as ${mySeat.toUpperCase()} seat.`;
-              renderLudo();
-            } else if (msg.type === "seat_confirmed") {
-              mySeat = msg.assignedSeat;
-              renderLudo();
-            } else if (msg.type === "state" && msg.state) {
-              ludoState = msg.state;
-              renderLudo();
-            }
-          });
-
-          conn.on("close", () => {
-            syncBadge.textContent = "Host Disconnected";
+            if (msg.type === "dice_sound") playDiceSound();
+            else if (msg.type === "welcome") { ludoMySeat = msg.assignedSeat || "green"; ludoState = msg.state; renderLudo(); }
+            else if (msg.type === "state" && msg.state) { ludoState = msg.state; renderLudo(); }
           });
         });
-
-        peer.on("call", (call) => {
-          if (localStream) call.answer(localStream);
-          else call.answer();
-          call.on("stream", (stream) => {
-            const seatId = call.metadata?.seat || "red";
-            remoteStreams[seatId] = stream;
-            renderSeatPods();
-          });
+        ludoPeer.on("call", (call) => {
+          call.answer(sharedStream || undefined);
+          call.on("stream", (s) => { ludoRemoteStreams[call.metadata?.seat || "red"] = s; renderLudoPods(); });
         });
       }
 
-      function canMoveToken(seatId, pos, dice) {
-        if (dice === null) return false;
-        if (pos === -1) return dice === 6;
-        return pos + dice <= 56;
-      }
-
-      function getTokenGridCoord(seatId, pos, idx) {
+      function canMoveLudo(seatId, pos, dice) { return dice !== null && (pos === -1 ? dice === 6 : pos + dice <= 56); }
+      function ludoCoord(seatId, pos, idx) {
         if (pos === -1) return YARD_COORDS[seatId][idx];
         const seat = SEATS.find((s) => s.id === seatId);
-        if (pos >= 51) {
-          const step = Math.min(pos - 51, 4);
-          if (seatId === "red") return [7, 1 + step];
-          if (seatId === "green") return [1 + step, 7];
-          if (seatId === "yellow") return [7, 13 - step];
-          return [13 - step, 7];
-        }
+        if (pos >= 51) { const step = Math.min(pos - 51, 4); return seatId === "red" ? [7,1+step] : seatId === "green" ? [1+step,7] : seatId === "yellow" ? [7,13-step] : [13-step,7]; }
         return TRACK[(seat.start + pos) % TRACK.length];
       }
 
       function renderLudo() {
-        const activeSeat = SEATS[ludoState.turnIdx];
-        const activePlayerName = ludoState.seats[activeSeat.id]?.name || activeSeat.label;
-        activeTurnSwatch.style.backgroundColor = activeSeat.hex;
-        activeTurnText.textContent = `${activeSeat.label} • ${activePlayerName}`;
-
+        const active = SEATS[ludoState.turnIdx];
+        activeTurnSwatch.style.backgroundColor = active.hex;
+        activeTurnText.textContent = `${active.label} • ${ludoState.seats[active.id]?.name || active.label}`;
         ludoGrid.innerHTML = "";
-        const cellMap = new Map();
-
-        for (let r = 0; r < 15; r++) {
-          for (let c = 0; c < 15; c++) {
-            const cell = document.createElement("div");
-            cell.className = "ludo-cell";
-            if (r >= 6 && r <= 8 && c >= 6 && c <= 8) {
-              if (r === 7 && c === 7) cell.className = "ludo-cell ludo-center-home";
-              else cell.style.backgroundColor = "#0f172a";
-            } else if (r < 6 && c < 6) {
-              cell.style.backgroundColor = "#ef4444";
-              if (r === 1 && c === 1) cell.innerHTML = '<div class="ludo-yard-pad" style="width:420%;height:420%;"></div>';
-            } else if (r < 6 && c > 8) {
-              cell.style.backgroundColor = "#16a34a";
-              if (r === 1 && c === 10) cell.innerHTML = '<div class="ludo-yard-pad" style="width:420%;height:420%;"></div>';
-            } else if (r > 8 && c > 8) {
-              cell.style.backgroundColor = "#eab308";
-              if (r === 10 && c === 10) cell.innerHTML = '<div class="ludo-yard-pad" style="width:420%;height:420%;"></div>';
-            } else if (r > 8 && c < 6) {
-              cell.style.backgroundColor = "#2563eb";
-              if (r === 10 && c === 1) cell.innerHTML = '<div class="ludo-yard-pad" style="width:420%;height:420%;"></div>';
-            } else if (r === 7 && c >= 1 && c <= 5) cell.style.backgroundColor = "#ef4444";
-            else if (c === 7 && r >= 1 && r <= 5) cell.style.backgroundColor = "#16a34a";
-            else if (r === 7 && c >= 9 && c <= 13) cell.style.backgroundColor = "#eab308";
-            else if (c === 7 && r >= 9 && r <= 13) cell.style.backgroundColor = "#2563eb";
-
-            const trackIdx = TRACK.findIndex(([tr, tc]) => tr === r && tc === c);
-            if (trackIdx !== -1 && SAFE_INDICES.has(trackIdx)) {
-              if (trackIdx === 0) cell.style.backgroundColor = "#fca5a5";
-              if (trackIdx === 13) cell.style.backgroundColor = "#86efac";
-              if (trackIdx === 26) cell.style.backgroundColor = "#fde047";
-              if (trackIdx === 39) cell.style.backgroundColor = "#93c5fd";
-              if (!(r === 7 || c === 7)) {
-                const star = document.createElement("span");
-                star.textContent = "★";
-                star.className = "text-[11px] font-black text-slate-700 pointer-events-none";
-                cell.appendChild(star);
-              }
-            }
-            ludoGrid.appendChild(cell);
-            cellMap.set(`${r},${c}`, cell);
-          }
+        const map = new Map();
+        for (let r = 0; r < 15; r++) for (let c = 0; c < 15; c++) {
+          const cell = document.createElement("div"); cell.className = "ludo-cell";
+          if (r >= 6 && r <= 8 && c >= 6 && c <= 8) { if (r === 7 && c === 7) cell.className = "ludo-cell ludo-center-home"; else cell.style.backgroundColor = "#0f172a"; }
+          else if (r < 6 && c < 6) { cell.style.backgroundColor = "#ef4444"; if (r === 1 && c === 1) cell.innerHTML = '<div class="ludo-yard-pad" style="width:420%;height:420%;"></div>'; }
+          else if (r < 6 && c > 8) { cell.style.backgroundColor = "#16a34a"; if (r === 1 && c === 10) cell.innerHTML = '<div class="ludo-yard-pad" style="width:420%;height:420%;"></div>'; }
+          else if (r > 8 && c > 8) { cell.style.backgroundColor = "#eab308"; if (r === 10 && c === 10) cell.innerHTML = '<div class="ludo-yard-pad" style="width:420%;height:420%;"></div>'; }
+          else if (r > 8 && c < 6) { cell.style.backgroundColor = "#2563eb"; if (r === 10 && c === 1) cell.innerHTML = '<div class="ludo-yard-pad" style="width:420%;height:420%;"></div>'; }
+          else if (r === 7 && c >= 1 && c <= 5) cell.style.backgroundColor = "#ef4444";
+          else if (c === 7 && r >= 1 && r <= 5) cell.style.backgroundColor = "#16a34a";
+          else if (r === 7 && c >= 9 && c <= 13) cell.style.backgroundColor = "#eab308";
+          else if (c === 7 && r >= 9 && r <= 13) cell.style.backgroundColor = "#2563eb";
+          const tIdx = TRACK.findIndex(([tr, tc]) => tr === r && tc === c);
+          if (tIdx !== -1 && SAFE_INDICES.has(tIdx) && !(r === 7 || c === 7)) cell.innerHTML = '<span class="text-[11px] font-black text-slate-700 pointer-events-none">★</span>';
+          ludoGrid.appendChild(cell); map.set(`${r},${c}`, cell);
         }
-
-        SEATS.forEach((seat) => {
-          ludoState.tokens[seat.id].forEach((pos, idx) => {
-            const [r, c] = getTokenGridCoord(seat.id, pos, idx);
-            const cell = cellMap.get(`${r},${c}`);
-            if (!cell) return;
-            const movable = seat.id === activeSeat.id && seat.id === mySeat && canMoveToken(seat.id, pos, ludoState.dice);
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = `ludo-token ${movable ? "movable" : ""}`;
-            btn.style.backgroundColor = seat.hex;
-            btn.innerHTML = `<span>${idx + 1}</span>`;
-            btn.addEventListener("click", () => handleTokenMove(seat.id, idx));
-            cell.appendChild(btn);
+        SEATS.forEach((seat) => ludoState.tokens[seat.id].forEach((pos, idx) => {
+          const [r, c] = ludoCoord(seat.id, pos, idx); const cell = map.get(`${r},${c}`); if (!cell) return;
+          const movable = seat.id === active.id && seat.id === ludoMySeat && canMoveLudo(seat.id, pos, ludoState.dice);
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = `ludo-token ${movable ? "movable" : ""}`;
+          btn.style.backgroundColor = seat.hex; btn.innerHTML = `<span>${idx + 1}</span>`;
+          btn.addEventListener("click", () => {
+            if (!movable) return;
+            const nextPos = pos === -1 ? 0 : pos + ludoState.dice;
+            ludoState.tokens[seat.id][idx] = nextPos;
+            let cut = false;
+            if (nextPos < 51) {
+              const abs = (seat.start + nextPos) % TRACK.length;
+              if (!SAFE_INDICES.has(abs)) SEATS.forEach((o) => { if (o.id !== seat.id) ludoState.tokens[o.id] = ludoState.tokens[o.id].map((op) => (op >= 0 && op < 51 && ((o.start + op) % TRACK.length) === abs) ? (cut = true, -1) : op); });
+            }
+            const bonus = ludoState.dice === 6 || cut;
+            ludoState.dice = null; diceReadout.textContent = "•";
+            if (!bonus) ludoState.turnIdx = (ludoState.turnIdx + 1) % SEATS.length;
+            ludoStatusLine.textContent = cut ? `CUT! ${seat.label} knocked an opponent home & gets an extra turn!` : (bonus ? `Rolled 6 — bonus turn!` : `Turn: ${SEATS[ludoState.turnIdx].label}`);
+            broadcastLudo(); renderLudo();
           });
-        });
-
-        renderSeatPods();
+          cell.appendChild(btn);
+        }));
+        renderLudoPods();
       }
 
-      function handleTokenMove(seatId, idx) {
-        const activeSeat = SEATS[ludoState.turnIdx];
-        if (seatId !== activeSeat.id || seatId !== mySeat || ludoState.dice === null) return;
-        const currentPos = ludoState.tokens[seatId][idx];
-        if (!canMoveToken(seatId, currentPos, ludoState.dice)) return;
-
-        const nextPos = currentPos === -1 ? 0 : currentPos + ludoState.dice;
-        ludoState.tokens[seatId][idx] = nextPos;
-
-        let cutOpponent = false;
-        if (nextPos < 51) {
-          const seatObj = SEATS.find((s) => s.id === seatId);
-          const absCell = (seatObj.start + nextPos) % TRACK.length;
-          if (!SAFE_INDICES.has(absCell)) {
-            SEATS.forEach((other) => {
-              if (other.id === seatId) return;
-              ludoState.tokens[other.id] = ludoState.tokens[other.id].map((oPos) => {
-                if (oPos < 0 || oPos >= 51) return oPos;
-                if (((other.start + oPos) % TRACK.length) === absCell) {
-                  cutOpponent = true;
-                  return -1;
-                }
-                return oPos;
-              });
-            });
-          }
-        }
-
-        const extraTurn = ludoState.dice === 6 || cutOpponent;
-        ludoState.dice = null;
-        diceReadout.textContent = "•";
-
-        if (cutOpponent) {
-          playCaptureSound();
-          ludoStatusLine.textContent = `CUT! ${activeSeat.label} knocked an opponent home & earned an extra turn!`;
-        } else if (extraTurn) {
-          ludoStatusLine.textContent = `Rolled 6 — ${activeSeat.label} gets a bonus roll!`;
-        } else {
-          ludoState.turnIdx = (ludoState.turnIdx + 1) % SEATS.length;
-          ludoStatusLine.textContent = `Turn passed to ${SEATS[ludoState.turnIdx].label}.`;
-        }
-        broadcastState();
-        renderLudo();
-      }
-
-      rollDiceBtn.addEventListener("click", () => {
-        const activeSeat = SEATS[ludoState.turnIdx];
-        if (activeSeat.id !== mySeat) {
-          ludoStatusLine.textContent = `Waiting for ${activeSeat.label} to roll.`;
-          return;
-        }
-        if (ludoState.dice !== null) return;
-
-        playDiceRollSound();
-        broadcastDiceSound();
-
-        const rolled = Math.floor(Math.random() * 6) + 1;
-        ludoState.dice = rolled;
-        diceReadout.textContent = String(rolled);
-        diceReadout.classList.remove("dice-spin");
-        void diceReadout.offsetWidth;
-        diceReadout.classList.add("dice-spin");
-
-        const hasLegalMove = ludoState.tokens[activeSeat.id].some((pos) => canMoveToken(activeSeat.id, pos, rolled));
-        if (!hasLegalMove) {
-          ludoStatusLine.textContent = `${activeSeat.label} rolled ${rolled} (no legal move) — passing turn.`;
-          setTimeout(() => {
-            ludoState.dice = null;
-            diceReadout.textContent = "•";
-            ludoState.turnIdx = (ludoState.turnIdx + 1) % SEATS.length;
-            broadcastState();
-            renderLudo();
-          }, 750);
-        } else {
-          ludoStatusLine.textContent = `${activeSeat.label} rolled ${rolled} — click a glowing token.`;
-        }
-        broadcastState();
-        renderLudo();
-      });
-
-      resetBoardBtn.addEventListener("click", () => {
-        if (!isHost) {
-          ludoStatusLine.textContent = "Only the room host can reset the Ludo game.";
-          return;
-        }
-        ludoState.turnIdx = 0;
-        ludoState.dice = null;
-        diceReadout.textContent = "•";
-        ludoState.tokens = {
-          red: [-1, -1, -1, -1],
-          green: [-1, -1, -1, -1],
-          yellow: [-1, -1, -1, -1],
-          blue: [-1, -1, -1, -1]
-        };
-        ludoStatusLine.textContent = "Host reset the table to starting yards.";
-        broadcastState();
-        renderLudo();
-      });
-
-      playerNameInput.addEventListener("input", () => {
-        const cleanName = playerNameInput.value.trim() || mySeat.toUpperCase();
-        if (isHost) {
-          ludoState.seats[mySeat].name = cleanName + " (Host)";
-          broadcastState();
-          renderLudo();
-        } else if (hostConn && hostConn.open) {
-          hostConn.send({ type: "hello", name: cleanName });
-        }
-      });
-
-      document.getElementById("randomMatchBtn").addEventListener("click", () => initPeerGuest("Q-NEPAL-01"));
-      document.getElementById("createRoomBtn").addEventListener("click", () => {
-        const code = "RS-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-        initPeerHost(code);
-      });
-      document.getElementById("joinRoomBtn").addEventListener("click", () => initPeerGuest(roomCodeInput.value));
-      document.getElementById("copyRoomBtn").addEventListener("click", () => {
-        navigator.clipboard?.writeText(roomCode).catch(() => {});
-        ludoStatusLine.textContent = `Copied room code ${roomCode}.`;
-      });
-
-      ludoSoundBtn.addEventListener("click", () => {
-        soundOn = !soundOn;
-        ludoSoundBtn.textContent = soundOn ? "Sound: On" : "Sound: Off";
-      });
-
-      function renderSeatPods() {
-        const activeSeat = SEATS[ludoState.turnIdx];
-        seatPodsGrid.innerHTML = SEATS.map((seat) => {
-          const seatMeta = ludoState.seats[seat.id];
-          const isMine = seat.id === mySeat;
-          const isTurn = activeSeat.id === seat.id;
-          return `
-            <div id="pod-${seat.id}" class="rounded-2xl overflow-hidden border-2 ${isTurn ? "border-amber-300 ring-2 ring-amber-300/40" : "border-slate-700"} bg-slate-900 text-white flex flex-col shadow">
-              <div class="relative aspect-video bg-slate-950 flex items-center justify-center overflow-hidden">
-                <video id="video-${seat.id}" autoplay playsinline ${isMine ? "muted" : ""} class="w-full h-full object-cover hidden"></video>
-                <div id="avatar-${seat.id}" class="flex flex-col items-center gap-1.5">
-                  <span class="w-11 h-11 rounded-2xl flex items-center justify-center font-display font-black text-sm shadow" style="background:${seat.hex}">${seat.label[0]}</span>
-                  <span class="text-[11px] text-slate-400">Camera Off</span>
-                </div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-black uppercase text-white" style="background:${seat.hex}">${seat.label}</span>
-                ${isTurn ? '<span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-300 text-slate-950">TURN</span>' : ""}
-              </div>
-              <div class="p-3 flex items-center justify-between gap-2 bg-slate-900">
-                <div class="min-w-0">
-                  <div class="text-xs font-extrabold truncate">${escapeHtml(seatMeta.name)}</div>
-                  <div class="text-[10px] text-slate-400">${isMine ? "Your Seat" : (seatMeta.claimedBy ? "Occupied" : "Open Seat")}</div>
-                </div>
-                <button data-claim="${seat.id}" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${isMine ? "bg-emerald-500 text-slate-950" : "bg-white/10 hover:bg-white/20 text-white"}">
-                  ${isMine ? "Active" : "Claim"}
-                </button>
-              </div>
-            </div>
-          `;
+      function renderLudoPods() {
+        const active = SEATS[ludoState.turnIdx];
+        seatPodsGrid.innerHTML = SEATS.map((s) => {
+          const isMine = s.id === ludoMySeat, isTurn = active.id === s.id;
+          return `<div id="ludo-pod-${s.id}" class="rounded-2xl overflow-hidden border-2 ${isTurn ? "border-amber-300" : "border-slate-700"} bg-slate-900 text-white"><div class="relative aspect-video bg-slate-950 flex items-center justify-center"><video id="ludo-vid-${s.id}" autoplay playsinline ${isMine ? "muted" : ""} class="w-full h-full object-cover hidden"></video><div id="ludo-av-${s.id}" class="text-center"><span class="w-10 h-10 rounded-xl inline-flex items-center justify-center font-black text-sm" style="background:${s.hex}">${s.label[0]}</span><div class="text-[10px] text-slate-400 mt-1">Camera Off</div></div><span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-black" style="background:${s.hex}">${s.label}</span></div><div class="p-2.5 flex items-center justify-between gap-2"><span class="text-xs font-bold truncate">${escapeHtml(ludoState.seats[s.id].name)}</span><button data-ludo-claim="${s.id}" type="button" class="px-2 py-1 rounded text-[10px] font-bold ${isMine ? "bg-emerald-500 text-slate-950" : "bg-white/10"}">${isMine ? "Active" : "Claim"}</button></div></div>`;
         }).join("");
+        if (sharedStream && camOn) { const v = document.getElementById("ludo-vid-" + ludoMySeat), a = document.getElementById("ludo-av-" + ludoMySeat); if (v && a) { v.srcObject = sharedStream; v.classList.remove("hidden"); a.classList.add("hidden"); } attachVoiceMonitor(sharedStream, "ludo-pod-" + ludoMySeat); }
+        Object.entries(ludoRemoteStreams).forEach(([sid, st]) => { const v = document.getElementById("ludo-vid-" + sid), a = document.getElementById("ludo-av-" + sid); if (v && a && st) { v.srcObject = st; v.classList.remove("hidden"); a.classList.add("hidden"); } });
+      }
 
-        if (localStream && camOn) {
-          const myVid = document.getElementById("video-" + mySeat);
-          const myAv = document.getElementById("avatar-" + mySeat);
-          if (myVid && myAv) {
-            myVid.srcObject = localStream;
-            myVid.classList.remove("hidden");
-            myAv.classList.add("hidden");
-          }
+      seatPodsGrid.addEventListener("click", (e) => { const b = e.target.closest("button[data-ludo-claim]"); if (!b) return; ludoMySeat = b.dataset.ludoClaim; ludoState.seats[ludoMySeat].name = playerNameInput.value.trim() || ludoMySeat.toUpperCase(); broadcastLudo(); renderLudo(); });
+      document.getElementById("rollDiceBtn").addEventListener("click", () => {
+        const active = SEATS[ludoState.turnIdx]; if (active.id !== ludoMySeat || ludoState.dice !== null) return;
+        playDiceSound();
+        if (ludoIsHost) Object.values(ludoGuests).forEach((c) => c?.open && c.send({ type: "dice_sound" })); else ludoHostConn?.open && ludoHostConn.send({ type: "dice_sound" });
+        const rolled = Math.floor(Math.random() * 6) + 1; ludoState.dice = rolled; diceReadout.textContent = String(rolled);
+        diceReadout.classList.remove("dice-spin"); void diceReadout.offsetWidth; diceReadout.classList.add("dice-spin");
+        if (!ludoState.tokens[active.id].some((p) => canMoveLudo(active.id, p, rolled))) {
+          setTimeout(() => { ludoState.dice = null; diceReadout.textContent = "•"; ludoState.turnIdx = (ludoState.turnIdx + 1) % SEATS.length; broadcastLudo(); renderLudo(); }, 700);
         }
-        Object.entries(remoteStreams).forEach(([seatId, stream]) => {
-          const vid = document.getElementById("video-" + seatId);
-          const av = document.getElementById("avatar-" + seatId);
-          if (vid && av && stream) {
-            vid.srcObject = stream;
-            vid.classList.remove("hidden");
-            av.classList.add("hidden");
-          }
+        broadcastLudo(); renderLudo();
+      });
+      resetBoardBtn.addEventListener("click", () => { if (!ludoIsHost) return; ludoState.turnIdx = 0; ludoState.dice = null; diceReadout.textContent = "•"; SEATS.forEach((s) => ludoState.tokens[s.id] = [-1,-1,-1,-1]); broadcastLudo(); renderLudo(); });
+      document.getElementById("createRoomBtn").addEventListener("click", () => initLudoHost("RS-" + Math.random().toString(36).slice(2, 6).toUpperCase()));
+      document.getElementById("joinRoomBtn").addEventListener("click", () => initLudoGuest(roomCodeInput.value));
+      document.getElementById("randomMatchBtn").addEventListener("click", () => initLudoGuest("Q-NEPAL-01"));
+      document.getElementById("copyRoomBtn").addEventListener("click", () => navigator.clipboard?.writeText(ludoRoom).catch(() => {}));
+      ludoSoundBtn.addEventListener("click", () => { soundOn = !soundOn; ludoSoundBtn.textContent = soundOn ? "Sound: On" : "Sound: Off"; });
+
+      // =========================================================================
+      // 4) CALL BREAK LOUNGE (SPADES TRUMP + BIDDING + HOST RESET + VOICE/VIDEO)
+      // =========================================================================
+      const CB_SEATS = ["south", "east", "north", "west"];
+      const SUITS = ["♠", "♥", "♦", "♣"];
+      const RANKS = ["2","3","4","5","6","7","8","9","10","J","Q","K","A"];
+
+      const cbRoomInput = document.getElementById("cbRoomInput"), cbRoomBadge = document.getElementById("cbRoomBadge");
+      const cbRoleBadge = document.getElementById("cbRoleBadge"), cbSyncBadge = document.getElementById("cbSyncBadge");
+      const cbResetBtn = document.getElementById("cbResetBtn"), cbPodsGrid = document.getElementById("cbPodsGrid");
+      const cbHandContainer = document.getElementById("cbHandContainer"), cbTrickCards = document.getElementById("cbTrickCards");
+      const cbScoreStrip = document.getElementById("cbScoreStrip"), cbTurnText = document.getElementById("cbTurnText"), cbStatusLine = document.getElementById("cbStatusLine");
+
+      let cbRoom = "CB-01", cbIsHost = true, cbMySeat = "south";
+      let cbPeer = null, cbHostConn = null;
+      const cbGuests = {}, cbPeerSeats = {}, cbRemoteStreams = {};
+
+      let cbState = {
+        phase: "bidding", // bidding | playing
+        turnIdx: 0,
+        leadSuit: null,
+        trick: [], // { seat, card }
+        names: { south: "Raj (Host)", east: "East Seat", north: "North Seat", west: "West Seat" },
+        bids: { south: null, east: null, north: null, west: null },
+        tricksWon: { south: 0, east: 0, north: 0, west: 0 },
+        scores: { south: 0, east: 0, north: 0, west: 0 },
+        hands: { south: [], east: [], north: [], west: [] }
+      };
+
+      function buildDeck() {
+        const deck = [];
+        SUITS.forEach((suit, si) => RANKS.forEach((rank, ri) => deck.push({ id: `${rank}${suit}`, suit, rank, value: ri + 2, isSpade: si === 0 })));
+        for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+        return deck;
+      }
+
+      function dealCallBreak() {
+        const deck = buildDeck();
+        cbState.phase = "bidding"; cbState.turnIdx = 0; cbState.leadSuit = null; cbState.trick = [];
+        cbState.bids = { south: null, east: null, north: null, west: null };
+        cbState.tricksWon = { south: 0, east: 0, north: 0, west: 0 };
+        CB_SEATS.forEach((s, i) => { cbState.hands[s] = deck.slice(i * 13, (i + 1) * 13).sort((a, b) => a.suit === b.suit ? a.value - b.value : SUITS.indexOf(a.suit) - SUITS.indexOf(b.suit)); });
+      }
+
+      function syncCbRoleUI() {
+        cbRoleBadge.textContent = cbIsHost ? "Role: Host" : "Role: Guest";
+        cbResetBtn.disabled = !cbIsHost;
+        cbResetBtn.textContent = cbIsHost ? "Deal / Reset" : "Host Only";
+      }
+
+      function broadcastCb() {
+        if (cbIsHost) Object.values(cbGuests).forEach((c) => c?.open && c.send({ type: "cb_state", state: cbState }));
+        else if (cbHostConn?.open) cbHostConn.send({ type: "cb_state", state: cbState });
+      }
+
+      function callCbPeer(peerId) {
+        if (!cbPeer || !sharedStream || (!micOn && !camOn) || !peerId) return;
+        const call = cbPeer.call(peerId, sharedStream, { metadata: { game: "cb", seat: cbMySeat } });
+        call?.on("stream", (s) => { cbRemoteStreams[call.metadata?.seat || cbPeerSeats[peerId] || "east"] = s; renderCbPods(); });
+      }
+
+      function initCbHost(code) {
+        cbRoom = (code || "CB-01").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 14) || "CB-01";
+        cbRoomInput.value = cbRoom; cbRoomBadge.textContent = `Room: ${cbRoom}`;
+        cbIsHost = true; cbMySeat = "south"; syncCbRoleUI();
+        if (cbPeer) cbPeer.destroy();
+        if (typeof Peer === "undefined") { cbSyncBadge.textContent = "Offline Mode"; return; }
+        cbPeer = new Peer("raj-cb-" + cbRoom.toLowerCase());
+        cbPeer.on("open", () => { cbState.names.south = (playerNameInput.value.trim() || "Raj") + " (Host)"; cbSyncBadge.textContent = "Host Online"; broadcastCb(); renderCb(); });
+        cbPeer.on("connection", (conn) => {
+          conn.on("open", () => {
+            const open = CB_SEATS.find((s) => s !== "south" && cbState.names[s].endsWith("Seat")) || "east";
+            cbGuests[conn.peer] = conn; cbPeerSeats[conn.peer] = open; cbState.names[open] = "Guest (" + open.toUpperCase() + ")";
+            conn.send({ type: "cb_welcome", seat: open, state: cbState }); broadcastCb(); renderCb(); callCbPeer(conn.peer);
+          });
+          conn.on("data", (m) => { if (m?.type === "cb_state" && m.state) { cbState = m.state; broadcastCb(); renderCb(); } });
         });
+        cbPeer.on("call", (call) => { if (call.metadata?.game !== "cb") return; call.answer(sharedStream || undefined); call.on("stream", (s) => { cbRemoteStreams[call.metadata?.seat || "east"] = s; renderCbPods(); }); });
+        cbPeer.on("error", (err) => { if (err?.type === "unavailable-id") initCbGuest(cbRoom); });
       }
 
-      seatPodsGrid.addEventListener("click", async (e) => {
-        const btn = e.target.closest("button[data-claim]");
-        if (!btn) return;
-        const seatId = btn.dataset.claim;
-        const name = playerNameInput.value.trim() || seatId.toUpperCase();
-        mySeat = seatId;
-
-        if (isHost) {
-          ludoState.seats[seatId] = { name: name + " (Host)", claimedBy: clientId, peerId: peer?.id || null };
-          broadcastState();
-          renderLudo();
-        } else if (hostConn && hostConn.open) {
-          hostConn.send({ type: "claim", seat: seatId, name });
-        } else {
-          renderLudo();
-        }
-        if (micOn || camOn) await attachMediaToSeat();
-      });
-
-      function startVoiceLevelMonitor(stream) {
-        try {
-          const ctx = ensureAudioContext();
-          if (!ctx) return;
-          const source = ctx.createMediaStreamSource(stream);
-          const analyser = ctx.createAnalyser();
-          analyser.fftSize = 256;
-          source.connect(analyser);
-          const data = new Uint8Array(analyser.frequencyBinCount);
-          const tick = () => {
-            analyser.getByteFrequencyData(data);
-            const avg = data.reduce((a, b) => a + b, 0) / data.length;
-            const pod = document.getElementById("pod-" + mySeat);
-            if (pod) pod.classList.toggle("speaking-ring", micOn && avg > 18);
-            if (localStream) requestAnimationFrame(tick);
-          };
-          tick();
-        } catch (_) {}
+      function initCbGuest(code) {
+        cbRoom = (code || "CB-01").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 14) || "CB-01";
+        cbRoomInput.value = cbRoom; cbRoomBadge.textContent = `Room: ${cbRoom}`;
+        cbIsHost = false; syncCbRoleUI();
+        if (cbPeer) cbPeer.destroy();
+        if (typeof Peer === "undefined") return;
+        cbPeer = new Peer();
+        cbPeer.on("open", () => {
+          const hostId = "raj-cb-" + cbRoom.toLowerCase();
+          const conn = cbPeer.connect(hostId); cbHostConn = conn; cbSyncBadge.textContent = "Connecting...";
+          conn.on("open", () => { cbSyncBadge.textContent = "Connected"; callCbPeer(hostId); });
+          conn.on("data", (m) => { if (m?.type === "cb_welcome") { cbMySeat = m.seat; cbState = m.state; renderCb(); } else if (m?.type === "cb_state" && m.state) { cbState = m.state; renderCb(); } });
+        });
+        cbPeer.on("call", (call) => { if (call.metadata?.game !== "cb") return; call.answer(sharedStream || undefined); call.on("stream", (s) => { cbRemoteStreams[call.metadata?.seat || "south"] = s; renderCbPods(); }); });
       }
 
-      async function attachMediaToSeat() {
-        if (!micOn && !camOn) {
-          if (localStream) { localStream.getTracks().forEach((t) => t.stop()); localStream = null; }
-          renderLudo();
-          return;
-        }
-        try {
-          if (!localStream || (camOn && !localStream.getVideoTracks().length) || (micOn && !localStream.getAudioTracks().length)) {
-            const next = await navigator.mediaDevices.getUserMedia({ audio: true, video: true }).catch(() =>
-              navigator.mediaDevices.getUserMedia({ audio: micOn, video: camOn })
-            );
-            if (localStream) localStream.getTracks().forEach((t) => t.stop());
-            localStream = next;
-            startVoiceLevelMonitor(localStream);
+      function resolveTrickWinner() {
+        const spades = cbState.trick.filter((t) => t.card.suit === "♠");
+        const pool = spades.length ? spades : cbState.trick.filter((t) => t.card.suit === cbState.leadSuit);
+        pool.sort((a, b) => b.card.value - a.card.value);
+        return pool[0].seat;
+      }
+
+      function renderCb() {
+        const turnSeat = CB_SEATS[cbState.turnIdx];
+        cbTurnText.textContent = `${turnSeat.toUpperCase()} • ${cbState.phase === "bidding" ? "Place Bid" : "Play Card"}`;
+        cbStatusLine.textContent = cbState.phase === "bidding" ? "All 4 seats must lock a bid (1–8) before trick play starts." : `Lead suit: ${cbState.leadSuit || "Any"} • Spades (♠) is trump.`;
+
+        cbTrickCards.innerHTML = cbState.trick.map((t) => {
+          const red = t.card.suit === "♥" || t.card.suit === "♦";
+          return `<div class="playing-card w-16 h-24 p-2 flex flex-col justify-between ${red ? "text-red-600" : "text-slate-900"}"><div class="text-xs font-black">${t.card.rank}${t.card.suit}</div><div class="text-[10px] font-bold uppercase text-slate-500 text-right">${t.seat}</div></div>`;
+        }).join("") || '<div class="text-xs text-emerald-200/80">No cards in center yet</div>';
+
+        cbScoreStrip.innerHTML = CB_SEATS.map((s) => `<div class="p-2.5 rounded-xl bg-black/30 border border-white/10"><div class="font-extrabold truncate">${escapeHtml(cbState.names[s])}</div><div class="text-[11px] text-emerald-200 mt-0.5">Bid: ${cbState.bids[s] ?? "-"} &bull; Won: ${cbState.tricksWon[s]} &bull; Pts: ${cbState.scores[s].toFixed(1)}</div></div>`).join("");
+
+        const hand = cbState.hands[cbMySeat] || [];
+        const hasLead = cbState.leadSuit && hand.some((c) => c.suit === cbState.leadSuit);
+        cbHandContainer.innerHTML = hand.map((card) => {
+          const red = card.suit === "♥" || card.suit === "♦";
+          const legal = cbState.phase === "playing" && turnSeat === cbMySeat && (!hasLead || card.suit === cbState.leadSuit);
+          return `<button type="button" ${legal ? "" : "disabled"} data-card="${card.id}" class="playing-card w-14 h-20 p-1.5 flex flex-col justify-between ${red ? "text-red-600" : "text-slate-900"} ${legal ? "ring-2 ring-emerald-500 cursor-pointer" : "opacity-60 cursor-not-allowed"}"><span class="text-xs font-black">${card.rank}</span><span class="text-base self-center">${card.suit}</span></button>`;
+        }).join("");
+        renderCbPods();
+      }
+
+      cbHandContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-card]"); if (!btn) return;
+        const cardId = btn.dataset.card;
+        const idx = cbState.hands[cbMySeat].findIndex((c) => c.id === cardId); if (idx === -1) return;
+        const [card] = cbState.hands[cbMySeat].splice(idx, 1);
+        if (!cbState.trick.length) cbState.leadSuit = card.suit;
+        cbState.trick.push({ seat: cbMySeat, card });
+
+        if (cbState.trick.length === 4) {
+          const winner = resolveTrickWinner();
+          cbState.tricksWon[winner] += 1;
+          cbState.trick = []; cbState.leadSuit = null;
+          cbState.turnIdx = CB_SEATS.indexOf(winner);
+          if (Object.values(cbState.tricksWon).reduce((a, b) => a + b, 0) === 13) {
+            CB_SEATS.forEach((s) => { const bid = cbState.bids[s] || 1, won = cbState.tricksWon[s]; cbState.scores[s] += won >= bid ? bid + (won - bid) * 0.1 : -bid; });
+            cbStatusLine.textContent = "Round complete! Scores updated. Host can click Deal / Reset.";
           }
-          localStream.getAudioTracks().forEach((t) => { t.enabled = micOn; });
-          localStream.getVideoTracks().forEach((t) => { t.enabled = camOn; });
+        } else cbState.turnIdx = (cbState.turnIdx + 1) % 4;
+        broadcastCb(); renderCb();
+      });
 
-          if (peer) {
-            if (isHost) {
-              Object.keys(guestConns).forEach((guestPeerId) => callPeerWithMedia(guestPeerId));
-            } else if (hostConn && hostConn.peer) {
-              callPeerWithMedia(hostConn.peer);
-            }
-          }
-          renderLudo();
-        } catch (_) {
-          micOn = false;
-          camOn = false;
-          ludoMicBtn.textContent = "Mic: Off";
-          ludoCamBtn.textContent = "Cam: Off";
-          ludoStatusLine.textContent = "Camera/microphone permission blocked or unavailable.";
-          renderLudo();
-        }
+      document.getElementById("cbLockBidBtn").addEventListener("click", () => {
+        if (cbState.phase !== "bidding") return;
+        cbState.bids[cbMySeat] = Number(document.getElementById("cbBidSelect").value) || 1;
+        if (CB_SEATS.every((s) => cbState.bids[s] !== null)) { cbState.phase = "playing"; cbState.turnIdx = 0; }
+        broadcastCb(); renderCb();
+      });
+
+      cbResetBtn.addEventListener("click", () => { if (!cbIsHost) return; dealCallBreak(); broadcastCb(); renderCb(); });
+      document.getElementById("cbCreateBtn").addEventListener("click", () => initCbHost("CB-" + Math.random().toString(36).slice(2, 6).toUpperCase()));
+      document.getElementById("cbJoinBtn").addEventListener("click", () => initCbGuest(cbRoomInput.value));
+      document.getElementById("cbRandomBtn").addEventListener("click", () => initCbGuest("CB-QUEUE-01"));
+      document.getElementById("cbCopyBtn").addEventListener("click", () => navigator.clipboard?.writeText(cbRoom).catch(() => {}));
+
+      function renderCbPods() {
+        const turnSeat = CB_SEATS[cbState.turnIdx];
+        cbPodsGrid.innerHTML = CB_SEATS.map((s) => {
+          const isMine = s === cbMySeat, isTurn = turnSeat === s;
+          return `<div id="cb-pod-${s}" class="rounded-2xl overflow-hidden border-2 ${isTurn ? "border-amber-300" : "border-slate-700"} bg-slate-900 text-white"><div class="relative aspect-video bg-slate-950 flex items-center justify-center"><video id="cb-vid-${s}" autoplay playsinline ${isMine ? "muted" : ""} class="w-full h-full object-cover hidden"></video><div id="cb-av-${s}" class="text-center"><span class="w-10 h-10 rounded-xl inline-flex items-center justify-center font-black text-sm bg-teal-600">${s[0].toUpperCase()}</span><div class="text-[10px] text-slate-400 mt-1">Camera Off</div></div><span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-black bg-teal-600 uppercase">${s}</span></div><div class="p-2.5 flex items-center justify-between gap-2"><span class="text-xs font-bold truncate">${escapeHtml(cbState.names[s])}</span><button data-cb-claim="${s}" type="button" class="px-2 py-1 rounded text-[10px] font-bold ${isMine ? "bg-teal-400 text-slate-950" : "bg-white/10"}">${isMine ? "Active" : "Claim"}</button></div></div>`;
+        }).join("");
+        if (sharedStream && camOn) { const v = document.getElementById("cb-vid-" + cbMySeat), a = document.getElementById("cb-av-" + cbMySeat); if (v && a) { v.srcObject = sharedStream; v.classList.remove("hidden"); a.classList.add("hidden"); } attachVoiceMonitor(sharedStream, "cb-pod-" + cbMySeat); }
+        Object.entries(cbRemoteStreams).forEach(([sid, st]) => { const v = document.getElementById("cb-vid-" + sid), a = document.getElementById("cb-av-" + sid); if (v && a && st) { v.srcObject = st; v.classList.remove("hidden"); a.classList.add("hidden"); } });
       }
+      cbPodsGrid.addEventListener("click", (e) => { const b = e.target.closest("button[data-cb-claim]"); if (!b) return; cbMySeat = b.dataset.cbClaim; cbState.names[cbMySeat] = playerNameInput.value.trim() || cbMySeat.toUpperCase(); broadcastCb(); renderCb(); });
 
-      ludoMicBtn.addEventListener("click", async () => {
-        micOn = !micOn;
-        ludoMicBtn.textContent = micOn ? "Mic: On" : "Mic: Off";
-        await attachMediaToSeat();
-      });
+      // Sync Mic/Cam buttons across both lounges
+      function syncMediaButtons() {
+        const m = micOn ? "Mic: On" : "Mic: Off", c = camOn ? "Cam: On" : "Cam: Off";
+        ludoMicBtn.textContent = m; document.getElementById("cbMicBtn").textContent = m;
+        ludoCamBtn.textContent = c; document.getElementById("cbCamBtn").textContent = c;
+        renderLudoPods(); renderCbPods();
+      }
+      mediaListeners.push(syncMediaButtons);
+      ludoMicBtn.addEventListener("click", () => toggleSharedMedia("mic"));
+      document.getElementById("cbMicBtn").addEventListener("click", () => toggleSharedMedia("mic"));
+      ludoCamBtn.addEventListener("click", () => toggleSharedMedia("cam"));
+      document.getElementById("cbCamBtn").addEventListener("click", () => toggleSharedMedia("cam"));
 
-      ludoCamBtn.addEventListener("click", async () => {
-        camOn = !camOn;
-        ludoCamBtn.textContent = camOn ? "Cam: On" : "Cam: Off";
-        await attachMediaToSeat();
-      });
-
-      initPeerHost("LOBBY-01");
+      dealCallBreak();
+      initLudoHost("LOBBY-01");
+      initCbHost("CB-01");
       renderLudo();
+      renderCb();
     })();
   </script>
 </body>
