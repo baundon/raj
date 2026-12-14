@@ -1,740 +1,1464 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raj Subedi | CA Finalist &amp; Finance Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Foldit&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            navy: { 950: '#070d1a' }
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Foldit', 'cursive']
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raj Subedi | CA Finalist &amp; Finance Professional</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Tailwind CSS CDN & Custom Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 10px 40px -15px rgba(15, 23, 42, 0.08)',
+                        'soft-lg': '0 20px 50px -12px rgba(15, 23, 42, 0.14)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Custom Styling for Scroll-Reveal, Scrollbar & High-Contrast Form Inputs -->
+    <style>
+        html {
+            scroll-behavior: smooth;
         }
-      }
-    };
-  </script>
-  <style>
-    .reveal {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .reveal-ready .reveal:not(.is-visible) {
-      opacity: 0;
-      transform: translateY(18px);
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .dark ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* High-Contrast Form Controls (1.5px Visible Borders in Light & Dark Modes) */
+        .form-input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 0.75rem;
+            border: 1.5px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #0f172a;
+            font-size: 0.925rem;
+            line-height: 1.5;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .dark .form-input-field {
+            border-color: #475569;
+            background-color: #020617;
+            color: #f8fafc;
+        }
+
+        .form-input-field::placeholder {
+            color: #64748b;
+        }
+
+        .dark .form-input-field::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-input-field:hover {
+            border-color: #94a3b8;
+        }
+
+        .dark .form-input-field:hover {
+            border-color: #64748b;
+        }
+
+        .form-input-field:focus {
+            outline: none;
+            border-color: #10b981 !important;
+            box-shadow: 0 0 0 3.5px rgba(16, 185, 129, 0.2);
+        }
+
+        .form-input-field.input-error {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+        }
+    </style>
+
+    <!-- Prevent Flash of Unstyled Theme -->
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('raj_portfolio_theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {
+                // Fallback silently if storage is restricted
+            }
+        })();
+    </script>
 </head>
+
 <body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-200 antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300 transition-colors duration-300 overflow-x-hidden">
 
-  <!-- Sticky Glassmorphic Navbar -->
-  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-navy-950/85 border-b border-slate-200/80 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#home" class="flex items-center gap-3 group">
-        <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center shadow-sm group-hover:bg-emerald-500 transition">RS</span>
-        <div class="leading-tight">
-          <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Raj Subedi</div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400">CA Finalist &bull; Finance</div>
+    <!-- ======================================================================= -->
+    <!-- 1. STICKY GLASSMORPHIC NAVIGATION BAR                                   -->
+    <!-- ======================================================================= -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-navy-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+
+                <!-- Brand Logo ("RS" Monogram + Name) -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                    <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white font-heading font-extrabold text-base flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        RS
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-bold text-base sm:text-lg tracking-tight text-navy-900 dark:text-white leading-none">
+                            Raj Subedi
+                        </span>
+                        <span class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">
+                            CA Finalist &bull; Finance
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors">
+                        Home
+                    </a>
+                    <a href="#about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors">
+                        About
+                    </a>
+                    <a href="#experience" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors">
+                        Experience
+                    </a>
+                    <a href="#skills" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors">
+                        Skills
+                    </a>
+                    <a href="#contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors">
+                        Contact
+                    </a>
+                </nav>
+
+                <!-- Right Controls: Theme Toggle & Mobile Hamburger -->
+                <div class="flex items-center gap-2.5">
+                    <button id="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode"
+                        class="p-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500 dark:hover:border-emerald-500 transition-colors">
+                        <i id="theme-icon-sun" class="fa-solid fa-sun hidden dark:inline text-amber-400 text-sm"></i>
+                        <i id="theme-icon-moon" class="fa-solid fa-moon inline dark:hidden text-slate-700 text-sm"></i>
+                    </button>
+
+                    <a href="#contact"
+                        class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                        <span>Hire / Connect</span>
+                        <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                    </a>
+
+                    <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle Navigation Menu"
+                        class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500 transition-colors">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
         </div>
-      </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a href="#home" data-nav="home" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Home</a>
-        <a href="#about" data-nav="about" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">About</a>
-        <a href="#experience" data-nav="experience" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Experience</a>
-        <a href="#skills" data-nav="skills" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Skills</a>
-        <a href="#contact" data-nav="contact" class="nav-link text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Contact</a>
-      </nav>
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-950 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+            <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-600">Home</a>
+            <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-600">About</a>
+            <a href="#experience" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-600">Experience</a>
+            <a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-600">Skills</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/40">Contact Me</a>
+        </div>
+    </header>
 
-      <div class="flex items-center gap-2.5">
-        <button id="themeToggle" type="button" aria-label="Toggle dark mode"
-          class="w-10 h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex items-center justify-center hover:border-emerald-500 transition">
-          <span id="themeIcon">&#9790;</span>
-        </button>
-        <a href="#contact"
-          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-sm transition">
-          Hire / Connect &rarr;
-        </a>
-        <button id="mobileMenuBtn" type="button" aria-label="Toggle menu"
-          class="md:hidden w-10 h-10 rounded-xl border border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200">
-          &#9776;
-        </button>
-      </div>
+    <main>
+        <!-- =================================================================== -->
+        <!-- 2. HERO SECTION (#home)                                             -->
+        <!-- =================================================================== -->
+        <section id="home" class="relative pt-12 pb-20 sm:pt-16 sm:pb-28 overflow-hidden">
+            <!-- Decorative Subtle Background Glow -->
+            <div aria-hidden="true" class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
+            <div aria-hidden="true" class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-teal-500/10 blur-3xl"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+                    <!-- Hero Left Column: Identity, Summary & CTAs -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/80 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span>CA Finalist &amp; BBS Student &bull; Kamalpokhari, Kathmandu</span>
+                        </div>
+
+                        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-navy-900 dark:text-white leading-[1.12]">
+                            Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">Raj Subedi</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            A dedicated Chartered Accountancy (CA) Finalist and Bachelor's in Business Studies (BBS) scholar with hands-on experience in <strong class="font-semibold text-navy-900 dark:text-white">accounting, statutory &amp; internal auditing, taxation, and financial reporting</strong> across the <strong class="font-semibold text-navy-900 dark:text-white">NGO/INGO and microfinance sectors</strong>.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                            <a href="#contact"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm bg-emerald-600 hover:bg-emerald-500 text-white shadow-soft hover:shadow-md transition-all">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Get In Touch</span>
+                            </a>
+                            <a href="#experience"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm bg-white dark:bg-navy-900 text-navy-900 dark:text-white border-2 border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-500 transition-all">
+                                <i class="fa-solid fa-briefcase text-emerald-600 dark:text-emerald-400"></i>
+                                <span>Explore Experience</span>
+                            </a>
+                        </div>
+
+                        <!-- Quick Stats Row -->
+                        <div class="pt-6 border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+                            <div class="p-3.5 rounded-xl bg-white/80 dark:bg-navy-900/80 border border-slate-200/80 dark:border-slate-800">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Qualification</p>
+                                <p class="text-sm font-bold text-navy-900 dark:text-white mt-0.5">CA Finalist &amp; BBS</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white/80 dark:bg-navy-900/80 border border-slate-200/80 dark:border-slate-800">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Sector Focus</p>
+                                <p class="text-sm font-bold text-navy-900 dark:text-white mt-0.5">NGO/INGO &amp; Microfinance</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white/80 dark:bg-navy-900/80 border border-slate-200/80 dark:border-slate-800">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Base Location</p>
+                                <p class="text-sm font-bold text-navy-900 dark:text-white mt-0.5">Kamalpokhari, Kathmandu</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Right Column: Portrait Image Card -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-sm">
+                            <!-- Ambient Emerald Glow -->
+                            <div aria-hidden="true" class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-emerald-500/25 via-teal-500/15 to-transparent blur-xl"></div>
+
+                            <div class="relative rounded-3xl overflow-hidden bg-white dark:bg-navy-900 border-2 border-slate-200 dark:border-slate-800 shadow-soft-lg p-3">
+                                <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200 dark:from-navy-800 dark:to-navy-950 flex items-center justify-center">
+                                    <img id="hero-portrait"
+                                        src="https://wallpaper.dog/large/20477324.png"
+                                        alt="Portrait of Raj Subedi — CA Finalist & Finance Professional"
+                                        class="w-full h-full object-cover object-top"
+                                        onerror="this.style.display='none'; document.getElementById('portrait-fallback').classList.remove('hidden');">
+
+                                    <!-- Graceful SVG / Monogram Fallback if External Image Fails -->
+                                    <div id="portrait-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-emerald-900 via-navy-900 to-navy-950 text-white">
+                                        <div class="w-24 h-24 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-3xl font-heading font-extrabold text-emerald-300 mb-4">
+                                            RS
+                                        </div>
+                                        <p class="font-heading font-bold text-lg">Raj Subedi</p>
+                                        <p class="text-xs text-emerald-300 mt-1">CA Finalist &amp; Finance Professional</p>
+                                    </div>
+                                </div>
+
+                                <!-- Floating Professional Badge -->
+                                <div class="mt-3 px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200/90 dark:border-slate-800 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-8 h-8 rounded-lg bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                            <i class="fa-solid fa-shield-halved text-sm"></i>
+                                        </span>
+                                        <div>
+                                            <p class="text-xs font-bold text-navy-900 dark:text-white">Ethical Finance &amp; Audit Professional</p>
+                                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Precision &bull; Integrity &bull; Compliance</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-600 text-white">
+                                        Nepal
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 3. ABOUT & PERSONAL BACKGROUND SECTION (#about)                     -->
+        <!-- =================================================================== -->
+        <section id="about" class="py-20 bg-white dark:bg-navy-900/60 border-y border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal max-w-3xl mb-12">
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                        About Me
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-900 dark:text-white tracking-tight">
+                        Analytical Rigor Grounded in Personal Values
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Narrative Biography -->
+                    <div class="reveal lg:col-span-7 space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base">
+                        <p>
+                            Hello, my name is <strong class="font-semibold text-navy-900 dark:text-white">Raj Subedi</strong>. At 18 years old and residing in <strong class="font-semibold text-navy-900 dark:text-white">Kamalpokhari, Kathmandu, Nepal</strong>, I am currently pursuing my <strong class="font-semibold text-navy-900 dark:text-white">Chartered Accountancy (CA)</strong> qualification as a CA Finalist alongside my <strong class="font-semibold text-navy-900 dark:text-white">Bachelor's degree in Business Studies (BBS)</strong>, building on a strong academic foundation in Management.
+                        </p>
+                        <p>
+                            I bring practical field experience in <strong class="font-semibold text-navy-900 dark:text-white">accounting and auditing</strong>, particularly within the <strong class="font-semibold text-navy-900 dark:text-white">NGO/INGO and microfinance sectors</strong>. My core professional interests center on corporate finance, taxation, statutory and internal auditing, and transparent financial reporting.
+                        </p>
+                        <p>
+                            Growing up in a close-knit family of four in Kathmandu—alongside my parents and younger brother—instilled in me discipline, accountability, and respect for hard work. I consider myself a curious and dedicated learner who enjoys exploring modern financial technologies and continuously sharpening my analytical and professional capabilities.
+                        </p>
+                        <p class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border-l-4 border-emerald-600 text-navy-900 dark:text-slate-200 font-medium">
+                            "My career mission is to become a competent, ethical finance professional who bridges strict regulatory compliance with modern technological efficiency—delivering lasting value to organizations and communities."
+                        </p>
+                    </div>
+
+                    <!-- Structured Profile Highlight Cards -->
+                    <div class="reveal lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Location</h3>
+                                <p class="text-sm font-bold text-navy-900 dark:text-white mt-0.5">Kamalpokhari, Kathmandu, Nepal</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Available for Kathmandu-based &amp; remote audit engagements</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Education</h3>
+                                <p class="text-sm font-bold text-navy-900 dark:text-white mt-0.5">CA Finalist &amp; BBS (Management Stream)</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Focused on Financial Reporting, Audit Assurance &amp; Tax Law</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sectors</h3>
+                                <p class="text-sm font-bold text-navy-900 dark:text-white mt-0.5">NGO/INGO &amp; Microfinance</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Practical field audit, grant verification &amp; institutional accounting</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Core Values</h3>
+                                <p class="text-sm font-bold text-navy-900 dark:text-white mt-0.5">Ethics, Precision &amp; Continuous Growth</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Committed to professional skepticism and lifelong learning</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 4. EXPERIENCE & SECTOR FOCUS SECTION (#experience)                  -->
+        <!-- =================================================================== -->
+        <section id="experience" class="py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal max-w-3xl mb-12">
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                        Practical Experience &amp; Domain Focus
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-900 dark:text-white tracking-tight">
+                        Audit, Accounting &amp; Regulatory Assurance
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300 mt-3 text-base">
+                        Hands-on exposure to financial verification, internal control evaluations, and statutory compliance across development and microfinance institutions.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1: Microfinance -->
+                    <article class="reveal group rounded-2xl p-6 sm:p-7 bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/70 dark:hover:border-emerald-500/70 shadow-soft transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-landmark text-xl"></i>
+                            </div>
+                            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-300 mb-3">
+                                Financial Institutions
+                            </span>
+                            <h3 class="font-heading text-xl font-bold text-navy-900 dark:text-white mb-3">
+                                Microfinance Audit &amp; Financial Reporting
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                                Evaluating loan portfolio quality, provisioning norms, branch-level internal controls, and regulatory compliance with central bank directives and NFRS standards.
+                            </p>
+                        </div>
+                        <ul class="space-y-2 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-400">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Portfolio &amp; Interest Reconciliation</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Internal Control &amp; Risk Testing</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> NFRS Financial Statement Review</li>
+                        </ul>
+                    </article>
+
+                    <!-- Card 2: NGO / INGO -->
+                    <article class="reveal group rounded-2xl p-6 sm:p-7 bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/70 dark:hover:border-emerald-500/70 shadow-soft transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-hand-holding-heart text-xl"></i>
+                            </div>
+                            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-300 mb-3">
+                                Development Sector
+                            </span>
+                            <h3 class="font-heading text-xl font-bold text-navy-900 dark:text-white mb-3">
+                                NGO / INGO Accounting &amp; Donor Compliance
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                                Conducting project audits, grant fund utilization verification, budget-to-actual variance analysis, and Social Welfare Council (SWC) compliance checks.
+                            </p>
+                        </div>
+                        <ul class="space-y-2 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-400">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Restricted Grant Fund Accounting</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Procurement &amp; Voucher Vouching</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Donor Audit Readiness &amp; Reporting</li>
+                        </ul>
+                    </article>
+
+                    <!-- Card 3: Taxation & Compliance -->
+                    <article class="reveal group rounded-2xl p-6 sm:p-7 bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/70 dark:hover:border-emerald-500/70 shadow-soft transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-file-invoice-dollar text-xl"></i>
+                            </div>
+                            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-300 mb-3">
+                                Statutory Compliance
+                            </span>
+                            <h3 class="font-heading text-xl font-bold text-navy-900 dark:text-white mb-3">
+                                Taxation &amp; Statutory Filings
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                                Assisting entities with Nepal Income Tax computations, TDS verification, VAT reconciliations, and accurate statutory ledger maintenance.
+                            </p>
+                        </div>
+                        <ul class="space-y-2 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-400">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Corporate &amp; Institutional Tax Computation</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> E-TDS &amp; VAT Ledger Reconciliation</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Statutory Audit Working Papers</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 5. CORE COMPETENCIES & SKILLS SECTION (#skills)                     -->
+        <!-- =================================================================== -->
+        <section id="skills" class="py-20 bg-white dark:bg-navy-900/60 border-y border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal max-w-3xl mb-12">
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                        Core Competencies
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-900 dark:text-white tracking-tight">
+                        Technical &amp; Professional Skillset
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Skill 1 -->
+                    <div class="reveal p-6 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-heading font-bold text-base text-navy-900 dark:text-white">Financial Reporting &amp; NFRS</span>
+                            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">92%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-3">
+                            <div class="h-full rounded-full bg-emerald-600" style="width: 92%"></div>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Preparation and review of Balance Sheets, Income Statements, Cash Flows, and Notes in compliance with Nepal Financial Reporting Standards.
+                        </p>
+                    </div>
+
+                    <!-- Skill 2 -->
+                    <div class="reveal p-6 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-heading font-bold text-base text-navy-900 dark:text-white">Internal &amp; External Auditing</span>
+                            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">90%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-3">
+                            <div class="h-full rounded-full bg-emerald-600" style="width: 90%"></div>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Substantive audit testing, analytical procedures, audit sampling, and drafting actionable management letters under NSA guidelines.
+                        </p>
+                    </div>
+
+                    <!-- Skill 3 -->
+                    <div class="reveal p-6 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-heading font-bold text-base text-navy-900 dark:text-white">Taxation &amp; Regulatory Law</span>
+                            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">88%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-3">
+                            <div class="h-full rounded-full bg-emerald-600" style="width: 88%"></div>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Practical application of Income Tax Act, VAT regulations, withholding tax compliance, and corporate governance statutes.
+                        </p>
+                    </div>
+
+                    <!-- Skill 4 -->
+                    <div class="reveal p-6 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-heading font-bold text-base text-navy-900 dark:text-white">Financial Modeling &amp; Excel</span>
+                            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">86%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-3">
+                            <div class="h-full rounded-full bg-emerald-600" style="width: 86%"></div>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Advanced spreadsheet automation, pivot analysis, loan amortization schedules, variance dashboards, and accounting software proficiency.
+                        </p>
+                    </div>
+
+                    <!-- Skill 5 -->
+                    <div class="reveal p-6 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 md:col-span-2 lg:col-span-2">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-heading font-bold text-base text-navy-900 dark:text-white">Ethical Governance &amp; Risk Assessment</span>
+                            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">95%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-3">
+                            <div class="h-full rounded-full bg-emerald-600" style="width: 95%"></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">ICAI / ICAN Code of Ethics</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Internal Control Evaluation</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Donor Compliance</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Financial Due Diligence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 6. HIGH-CONTRAST CONTACT SECTION (#contact)                         -->
+        <!-- =================================================================== -->
+        <section id="contact" class="py-20 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal max-w-3xl mb-12">
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                        Get In Touch
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-900 dark:text-white tracking-tight">
+                        Send a Direct Message
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300 mt-3 text-base">
+                        Have an inquiry regarding auditing, accounting, taxation, or professional collaboration? Fill out the form below—your message is delivered directly to Raj Subedi's private dashboard.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+                    <!-- Left Column: Contact Information Card -->
+                    <div class="reveal lg:col-span-5 space-y-6">
+                        <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-navy-900 border-2 border-slate-200/90 dark:border-slate-800 shadow-soft space-y-6">
+                            <div>
+                                <h3 class="font-heading text-xl font-bold text-navy-900 dark:text-white">
+                                    Contact Details
+                                </h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                                    Based in Kathmandu and open to professional engagements, audit assignments, and networking.
+                                </p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-4">
+                                    <span class="w-11 h-11 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-location-dot text-base"></i>
+                                    </span>
+                                    <div>
+                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Location</p>
+                                        <p class="text-sm font-semibold text-navy-900 dark:text-white mt-0.5">Kamalpokhari, Kathmandu, Nepal</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <span class="w-11 h-11 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-clock text-base"></i>
+                                    </span>
+                                    <div>
+                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Availability</p>
+                                        <p class="text-sm font-semibold text-navy-900 dark:text-white mt-0.5">Open for Audit, Accounting &amp; Advisory Inquiries</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <span class="w-11 h-11 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-lock text-base"></i>
+                                    </span>
+                                    <div>
+                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Private Direct Delivery</p>
+                                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                                            Submissions go straight to Raj's private website inbox—only Raj can view your message.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Connect Links -->
+                            <div class="pt-5 border-t border-slate-200 dark:border-slate-800">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Quick Links</p>
+                                <div class="flex items-center gap-3">
+                                    <a href="#home" aria-label="Portfolio Home"
+                                        class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 hover:text-emerald-600 flex items-center justify-center transition-colors">
+                                        <i class="fa-solid fa-globe text-sm"></i>
+                                    </a>
+                                    <a href="#experience" aria-label="Professional Experience"
+                                        class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 hover:text-emerald-600 flex items-center justify-center transition-colors">
+                                        <i class="fa-solid fa-briefcase text-sm"></i>
+                                    </a>
+                                    <a href="#skills" aria-label="Core Competencies"
+                                        class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 hover:text-emerald-600 flex items-center justify-center transition-colors">
+                                        <i class="fa-solid fa-chart-line text-sm"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Elevated High-Contrast Interactive Contact Form -->
+                    <div class="reveal lg:col-span-7">
+                        <form id="contact-form" novalidate
+                            class="bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-8 border-2 border-slate-200 dark:border-slate-700/90 shadow-soft-lg space-y-5">
+
+                            <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-4">
+                                <div>
+                                    <h3 class="font-heading text-lg font-bold text-navy-900 dark:text-white">Message Form</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Fields marked with <span class="text-red-500 font-bold">*</span> are required</p>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                                    <i class="fa-solid fa-shield-check"></i> Encrypted Save
+                                </span>
+                            </div>
+
+                            <!-- Row 1: Full Name & Email Address -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-2">
+                                        Full Name <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="name" name="name" required placeholder="e.g., Aarav Sharma"
+                                        class="form-input-field">
+                                    <p id="error-name" class="hidden mt-1.5 text-xs font-semibold text-red-600 dark:text-red-400"></p>
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-2">
+                                        Email Address <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="email" id="email" name="email" required placeholder="you@example.com"
+                                        class="form-input-field">
+                                    <p id="error-email" class="hidden mt-1.5 text-xs font-semibold text-red-600 dark:text-red-400"></p>
+                                </div>
+                            </div>
+
+                            <!-- Row 2: Phone / WhatsApp (Optional) & Subject Dropdown -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-2">
+                                        Phone / WhatsApp <span class="text-slate-400 font-normal normal-case">(Optional)</span>
+                                    </label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+977 98XXXXXXXX"
+                                        class="form-input-field">
+                                </div>
+
+                                <div>
+                                    <label for="subject" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-2">
+                                        Subject <span class="text-red-500">*</span>
+                                    </label>
+                                    <select id="subject" name="subject" required class="form-input-field cursor-pointer">
+                                        <option value="Audit & Assurance Inquiry">Audit &amp; Assurance Inquiry</option>
+                                        <option value="Accounting & Financial Reporting">Accounting &amp; Financial Reporting</option>
+                                        <option value="Taxation Consultation">Taxation Consultation</option>
+                                        <option value="Career / Collaboration">Career / Collaboration</option>
+                                        <option value="General Message">General Message</option>
+                                    </select>
+                                    <p id="error-subject" class="hidden mt-1.5 text-xs font-semibold text-red-600 dark:text-red-400"></p>
+                                </div>
+                            </div>
+
+                            <!-- Row 3: Message Textarea with Live Character Counter -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="message" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                                        Message <span class="text-red-500">*</span>
+                                    </label>
+                                    <span id="char-counter" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                        0 / 1000
+                                    </span>
+                                </div>
+                                <textarea id="message" name="message" rows="4" maxlength="1000" required
+                                    placeholder="Write your message for Raj Subedi..."
+                                    class="form-input-field resize-y"></textarea>
+                                <p id="error-message" class="hidden mt-1.5 text-xs font-semibold text-red-600 dark:text-red-400"></p>
+                            </div>
+
+                            <!-- Prominent Status Banner (#formStatusBanner) -->
+                            <div id="formStatusBanner" role="status" aria-live="polite"
+                                class="hidden rounded-xl p-4 text-sm font-medium flex items-start gap-3">
+                                <i id="formStatusIcon" class="fa-solid fa-circle-check text-lg mt-0.5 shrink-0"></i>
+                                <div id="formStatusText" class="leading-relaxed"></div>
+                            </div>
+
+                            <!-- Full-Width Emerald Submit Button -->
+                            <button id="submit-btn" type="submit"
+                                class="w-full inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 disabled:opacity-60 disabled:cursor-not-allowed text-white shadow-md hover:shadow-lg transition-all">
+                                <span id="submit-btn-text">Send Direct Message to Raj</span>
+                                <i id="submit-send-icon" class="fa-solid fa-paper-plane text-sm"></i>
+                                <i id="submit-spinner-icon" class="fa-solid fa-circle-notch fa-spin hidden text-sm"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================= -->
+    <!-- 7. FOOTER & PRIVATE OWNER ADMIN INBOX TRIGGER                           -->
+    <!-- ======================================================================= -->
+    <footer class="bg-white dark:bg-navy-900 border-t border-slate-200/80 dark:border-slate-800/80 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <p class="text-sm font-bold text-navy-900 dark:text-white">Raj Subedi</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    &copy; <span id="current-year">2026</span> Raj Subedi. Kamalpokhari, Kathmandu, Nepal.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button id="open-admin-btn" type="button" aria-label="Open Private Owner Admin Inbox"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-colors">
+                    <i class="fa-solid fa-lock text-emerald-600 dark:text-emerald-400"></i>
+                    <span>Admin Inbox</span>
+                    <span id="footer-unread-pill" class="hidden px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-600 text-white">0</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================================= -->
+    <!-- 8. PASSCODE-PROTECTED PRIVATE ADMIN INBOX MODAL                         -->
+    <!-- ======================================================================= -->
+    <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="w-full max-w-3xl bg-white dark:bg-navy-900 rounded-2xl border-2 border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-slate-50 dark:bg-navy-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-inbox text-base"></i>
+                    </span>
+                    <div>
+                        <h3 id="admin-modal-title" class="font-heading text-base font-bold text-navy-900 dark:text-white flex items-center gap-2 flex-wrap">
+                            <span>Private Message Inbox</span>
+                            <span id="admin-unread-badge" class="hidden px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-600 text-white">0 unread</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Owner-only dashboard for Raj Subedi</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="admin-lock-btn" type="button"
+                        class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Lock</span>
+                    </button>
+                    <button id="close-admin-btn" type="button" aria-label="Close Admin Inbox"
+                        class="p-2 rounded-lg text-slate-500 hover:text-navy-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 1: Passcode Gate View -->
+            <div id="admin-login-view" class="p-8 sm:p-10 flex flex-col items-center justify-center text-center">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-key text-2xl"></i>
+                </div>
+                <h4 class="font-heading text-lg font-bold text-navy-900 dark:text-white mb-1">Owner Authentication</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-400 max-w-sm mb-6">
+                    Enter your private owner passcode to unlock and read messages submitted through your portfolio.
+                </p>
+
+                <form id="admin-login-form" class="w-full max-w-xs space-y-3.5">
+                    <div class="relative">
+                        <input type="password" id="admin-passcode-input" required autocomplete="current-password"
+                            placeholder="Enter passcode"
+                            class="form-input-field text-center tracking-widest pr-11">
+                        <button type="button" id="toggle-passcode-visibility" aria-label="Show or Hide Passcode"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-emerald-600 dark:text-slate-400 p-1">
+                            <i id="passcode-eye-icon" class="fa-solid fa-eye text-sm"></i>
+                        </button>
+                    </div>
+                    <p id="admin-login-error" class="hidden text-xs font-semibold text-red-600 dark:text-red-400"></p>
+                    <button type="submit"
+                        class="w-full py-3 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                        Unlock Private Inbox
+                    </button>
+                </form>
+            </div>
+
+            <!-- STEP 2: Unlocked Messages Dashboard View -->
+            <div id="admin-inbox-view" class="hidden flex-1 flex flex-col overflow-hidden">
+                <!-- Filter Tabs & Search Bar -->
+                <div class="px-6 py-3.5 bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <button type="button" data-filter="all"
+                            class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition-colors">
+                            All (<span id="count-all">0</span>)
+                        </button>
+                        <button type="button" data-filter="unread"
+                            class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                            Unread (<span id="count-unread">0</span>)
+                        </button>
+                    </div>
+
+                    <div class="relative w-full sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
+                        <input type="search" id="admin-search-input" placeholder="Search sender, email, subject..."
+                            class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-xs text-navy-900 dark:text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <!-- Messages List Container -->
+                <div id="admin-messages-list" class="flex-1 overflow-y-auto p-6 space-y-4">
+                    <!-- Rendered dynamically via Firestore listener after unlock -->
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-950 px-4 py-3 space-y-2 text-sm font-medium">
-      <a href="#home" class="block py-1.5 text-slate-700 dark:text-slate-200">Home</a>
-      <a href="#about" class="block py-1.5 text-slate-700 dark:text-slate-200">About</a>
-      <a href="#experience" class="block py-1.5 text-slate-700 dark:text-slate-200">Experience</a>
-      <a href="#skills" class="block py-1.5 text-slate-700 dark:text-slate-200">Skills</a>
-      <a href="#contact" class="block py-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">Contact</a>
-    </div>
-  </header>
+    <!-- ======================================================================= -->
+    <!-- 9. UI INTERACTIONS & FIREBASE FIRESTORE MODULE                          -->
+    <!-- ======================================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            doc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-  <main>
-    <!-- Hero Section -->
-    <section id="home" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-6 reveal">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            CA Finalist &amp; BBS Student &bull; Kamalpokhari, Kathmandu
-          </div>
+        // =====================================================================
+        // OWNER PASSCODE CONFIGURATION (Change anytime to protect your inbox)
+        // =====================================================================
+        const OWNER_PASSCODE = "raj2026";
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
-            Hi, I&rsquo;m <span class="text-emerald-600 dark:text-emerald-400">Raj Subedi</span>
-          </h1>
+        // Initialize Firebase Services
+        const appId = typeof __app_id !== "undefined" ? __app_id : "raj-subedi-portfolio";
+        const firebaseConfig = typeof __firebase_config !== "undefined"
+            ? JSON.parse(__firebase_config)
+            : { apiKey: "", authDomain: "", projectId: "" };
 
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-            A dedicated Chartered Accountancy (CA) Finalist and Bachelor&rsquo;s in Business Studies (BBS) scholar with hands-on experience in
-            <strong class="text-slate-900 dark:text-white">accounting, statutory &amp; internal auditing, taxation, and financial reporting</strong>
-            across the NGO/INGO and microfinance sectors.
-          </p>
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
 
-          <div class="flex flex-wrap gap-3 pt-1">
-            <a href="#contact" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-sm transition">
-              Get in Touch
-            </a>
-            <a href="#experience" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-500 text-slate-800 dark:text-slate-100 font-semibold text-sm transition">
-              Explore Experience
-            </a>
-          </div>
+        let currentUser = null;
+        let isInboxUnlocked = false;
+        let unsubscribeMessages = null;
+        let allMessages = [];
+        let activeFilter = "all";
+        let searchQuery = "";
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Qualification</div>
-              <div class="text-sm font-bold text-slate-900 dark:text-white mt-1">CA Finalist &amp; BBS</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Sector Focus</div>
-              <div class="text-sm font-bold text-slate-900 dark:text-white mt-1">NGO/INGO &amp; Microfinance</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Base Location</div>
-              <div class="text-sm font-bold text-slate-900 dark:text-white mt-1">Kamalpokhari, Kathmandu</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 reveal">
-          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-lg">
-            <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
-              <img id="portraitImg" src="https://wallpaper.dog/large/20477324.png" alt="Raj Subedi Portrait"
-                class="w-full h-full object-cover" />
-              <div id="portraitFallback" class="hidden flex-col items-center justify-center text-center p-6">
-                <div class="w-20 h-20 rounded-2xl bg-emerald-600 text-white text-3xl font-extrabold flex items-center justify-center mb-3">RS</div>
-                <div class="font-bold text-slate-900 dark:text-white">Raj Subedi</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Audit &amp; Finance Professional</div>
-              </div>
-            </div>
-            <div class="mt-4 flex items-center justify-between px-1">
-              <div>
-                <div class="text-sm font-bold text-slate-900 dark:text-white">Ethical Finance &amp; Audit Professional</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400">Precision &bull; Integrity &bull; Compliance</div>
-              </div>
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">NEPAL</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-slate-200/80 dark:border-slate-800/80">
-      <div class="reveal max-w-3xl">
-        <div class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">About Me</div>
-        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Background &amp; Professional Goals</h2>
-        <div class="mt-5 space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed">
-          <p>
-            Hello, my name is Raj Subedi. I am currently pursuing my Chartered Accountancy (CA) qualification as a CA Finalist student, along with my Bachelor&rsquo;s degree in Business Studies (BBS).
-          </p>
-          <p>
-            I have practical experience in accounting and auditing, particularly in the NGO/INGO and microfinance sectors. I am interested in finance, taxation, auditing, and financial reporting.
-          </p>
-          <p>
-            I consider myself a curious and hardworking person who enjoys learning new things, exploring technology, and improving my professional skills. My goal is to become a competent and ethical finance professional and continuously grow both personally and professionally.
-          </p>
-          <p class="text-sm text-slate-500 dark:text-slate-400">
-            Personal roots: Based in Kamalpokhari, Kathmandu, Nepal; raised in a close-knit family of four (me, father, mother, and younger brother) with a Management foundation.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-slate-200/80 dark:border-slate-800/80">
-      <div class="reveal mb-8">
-        <div class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Experience &amp; Focus</div>
-        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Where I Deliver Value</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400">01 / Auditing &amp; Assurance</div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-2">Internal &amp; Compliance Reviews</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-            Branch-level verification, control testing, documentation reviews, and actionable audit observations.
-          </p>
-        </div>
-        <div class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400">02 / Financial Reporting</div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-2">Statements &amp; Reconciliations</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-            Ledger reconciliations, schedule preparation, and structured financial reporting aligned with standards.
-          </p>
-        </div>
-        <div class="reveal p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400">03 / Taxation &amp; Advisory</div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-2">Tax Readiness &amp; Governance</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-            Withholding checks, statutory filing support, and practical process improvements for NGOs and MFIs.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-slate-200/80 dark:border-slate-800/80">
-      <div class="reveal mb-8">
-        <div class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Core Competencies</div>
-        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Technical &amp; Analytical Toolkit</h2>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="reveal p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <div class="font-bold text-slate-900 dark:text-white">Accounting Standards</div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Financial statement disclosures, schedules, and cut-off checks.</p>
-        </div>
-        <div class="reveal p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <div class="font-bold text-slate-900 dark:text-white">Spreadsheet Modeling</div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Data cleaning, reconciliations, lookups, and audit workpapers.</p>
-        </div>
-        <div class="reveal p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <div class="font-bold text-slate-900 dark:text-white">Taxation &amp; Compliance</div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Regulatory checklists, documentation accuracy, and risk flags.</p>
-        </div>
-        <div class="reveal p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <div class="font-bold text-slate-900 dark:text-white">Sector Operations</div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">NGO/INGO grant tracking and microfinance branch controls.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- High-Contrast Contact Section -->
-    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200/80 dark:border-slate-800/80">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <div class="lg:col-span-5 space-y-5 reveal">
-          <div class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Direct Contact</div>
-          <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">Send a Private Message</h2>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Have an audit inquiry, consulting assignment, or collaboration opportunity? Submit your message here&mdash;it is saved directly to your private on-site inbox so only you can read it.
-          </p>
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 text-sm">
-            <div class="font-bold text-slate-900 dark:text-white">Location</div>
-            <div class="text-slate-600 dark:text-slate-300">Kamalpokhari, Kathmandu, Nepal</div>
-            <div class="font-bold text-slate-900 dark:text-white pt-2">Inbox Access</div>
-            <div class="text-slate-500 dark:text-slate-400">Protected by your owner passcode in the footer Admin Inbox.</div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 reveal">
-          <form id="contactForm" novalidate
-            class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border-[1.5px] border-slate-300 dark:border-slate-600 shadow-lg space-y-5">
-            <div id="formBanner" class="hidden p-4 rounded-xl text-sm font-medium border"></div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label for="nameInput" class="block text-sm font-bold text-slate-900 dark:text-white mb-1.5">
-                  Full Name <span class="text-red-500">*</span>
-                </label>
-                <input id="nameInput" name="name" type="text" required placeholder="Your full name"
-                  class="w-full px-4 py-3 rounded-xl border-[1.5px] border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition" />
-                <p data-error-for="nameInput" class="hidden text-xs text-red-600 dark:text-red-400 mt-1 font-medium"></p>
-              </div>
-
-              <div>
-                <label for="emailInput" class="block text-sm font-bold text-slate-900 dark:text-white mb-1.5">
-                  Email Address <span class="text-red-500">*</span>
-                </label>
-                <input id="emailInput" name="email" type="email" required placeholder="you@example.com"
-                  class="w-full px-4 py-3 rounded-xl border-[1.5px] border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition" />
-                <p data-error-for="emailInput" class="hidden text-xs text-red-600 dark:text-red-400 mt-1 font-medium"></p>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label for="phoneInput" class="block text-sm font-bold text-slate-900 dark:text-white mb-1.5">
-                  Phone / WhatsApp <span class="text-slate-400 font-normal">(Optional)</span>
-                </label>
-                <input id="phoneInput" name="phone" type="tel" placeholder="+977 98XXXXXXXX"
-                  class="w-full px-4 py-3 rounded-xl border-[1.5px] border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition" />
-              </div>
-
-              <div>
-                <label for="subjectInput" class="block text-sm font-bold text-slate-900 dark:text-white mb-1.5">
-                  Subject
-                </label>
-                <select id="subjectInput" name="subject"
-                  class="w-full px-4 py-3 rounded-xl border-[1.5px] border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition">
-                  <option value="Audit & Assurance Inquiry">Audit &amp; Assurance Inquiry</option>
-                  <option value="Accounting & Reporting">Accounting &amp; Reporting</option>
-                  <option value="Taxation & Compliance">Taxation &amp; Compliance</option>
-                  <option value="General / Collaboration">General / Collaboration</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label for="messageInput" class="block text-sm font-bold text-slate-900 dark:text-white">
-                  Message <span class="text-red-500">*</span>
-                </label>
-                <span id="charCount" class="text-xs font-medium text-slate-500 dark:text-slate-400">0 / 1000</span>
-              </div>
-              <textarea id="messageInput" name="message" rows="5" maxlength="1000" required placeholder="Write your message here..."
-                class="w-full px-4 py-3 rounded-xl border-[1.5px] border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"></textarea>
-              <p data-error-for="messageInput" class="hidden text-xs text-red-600 dark:text-red-400 mt-1 font-medium"></p>
-            </div>
-
-            <button id="submitBtn" type="submit"
-              class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
-              <span id="submitLabel">Send Message</span>
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer with Private Admin Inbox Trigger -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-950 py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
-      <div>&copy; <span id="yearSpan"></span> Raj Subedi. All rights reserved.</div>
-      <div class="flex items-center gap-4">
-        <span id="storageBadge" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          Inbox Storage: Browser Local
-        </span>
-        <button id="openInboxBtn" type="button"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-emerald-500 font-semibold text-xs transition">
-          <span>&#128274; Admin Inbox</span>
-          <span id="unreadBadge" class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">0</span>
-        </button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Private Passcode-Protected Admin Inbox Modal -->
-  <div id="inboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm p-4 flex items-center justify-center">
-    <div class="w-full max-w-3xl max-h-[88vh] flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Private Admin Inbox</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Only visible after passcode verification.</p>
-        </div>
-        <button id="closeInboxBtn" type="button" class="w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold">&times;</button>
-      </div>
-
-      <!-- Passcode Gate -->
-      <div id="inboxLockView" class="p-6 sm:p-8 space-y-4">
-        <p class="text-sm text-slate-600 dark:text-slate-300">Enter your owner passcode to unlock visitor messages.</p>
-        <form id="unlockForm" class="flex flex-col sm:flex-row gap-3">
-          <input id="passcodeInput" type="password" placeholder="Enter passcode" required
-            class="flex-1 px-4 py-3 rounded-xl border-[1.5px] border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
-          <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">Unlock</button>
-        </form>
-        <p id="passcodeError" class="hidden text-xs text-red-600 dark:text-red-400 font-semibold">Incorrect passcode.</p>
-      </div>
-
-      <!-- Unlocked Inbox View -->
-      <div id="inboxContentView" class="hidden flex-1 flex flex-col min-h-0">
-        <div class="px-6 py-3 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-3 justify-between">
-          <div class="flex items-center gap-2">
-            <button data-filter="all" type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">All</button>
-            <button data-filter="unread" type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Unread</button>
-          </div>
-          <input id="inboxSearch" type="search" placeholder="Search sender, subject, text..."
-            class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white w-full sm:w-64" />
-        </div>
-
-        <div id="messagesList" class="p-6 overflow-y-auto space-y-4 flex-1"></div>
-
-        <div class="px-6 py-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-          <button id="lockInboxBtn" type="button" class="text-slate-500 hover:text-slate-900 dark:hover:text-white font-semibold">Lock Inbox</button>
-          <button id="clearAllBtn" type="button" class="text-red-600 hover:underline font-semibold">Delete All Messages</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      // Change this passcode whenever you want
-      const OWNER_PASSCODE = "raj2026";
-      const STORAGE_KEY = "raj_portfolio_messages_v1";
-      const THEME_KEY = "raj_portfolio_theme_v1";
-
-      // Year
-      document.getElementById("yearSpan").textContent = String(new Date().getFullYear());
-
-      // Theme toggle (safe, no external auth)
-      const htmlEl = document.documentElement;
-      const themeToggle = document.getElementById("themeToggle");
-      const themeIcon = document.getElementById("themeIcon");
-
-      function applyTheme(theme) {
-        if (theme === "dark") {
-          htmlEl.classList.add("dark");
-          themeIcon.innerHTML = "&#9728;";
-        } else {
-          htmlEl.classList.remove("dark");
-          themeIcon.innerHTML = "&#9790;";
+        // Authenticate anonymously / via custom token before Firestore access
+        async function ensureAuthenticated() {
+            if (currentUser) return currentUser;
+            if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                currentUser = cred.user;
+            } else {
+                const cred = await signInAnonymously(auth);
+                currentUser = cred.user;
+            }
+            return currentUser;
         }
-        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
-      }
 
-      let savedTheme = "light";
-      try {
-        savedTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      } catch (_) {}
-      applyTheme(savedTheme);
+        // Strict public artifact collection path: /artifacts/{appId}/public/data/raj_portfolio_messages
+        function getMessagesCollectionRef() {
+            return collection(db, "artifacts", appId, "public", "data", "raj_portfolio_messages");
+        }
 
-      themeToggle.addEventListener("click", () => {
-        applyTheme(htmlEl.classList.contains("dark") ? "light" : "dark");
-      });
+        function escapeHTML(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
 
-      // Mobile menu
-      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-      const mobileMenu = document.getElementById("mobileMenu");
-      mobileMenuBtn.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
-      });
-      mobileMenu.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", () => mobileMenu.classList.add("hidden"));
-      });
-
-      // Portrait fallback
-      const portraitImg = document.getElementById("portraitImg");
-      const portraitFallback = document.getElementById("portraitFallback");
-      portraitImg.addEventListener("error", () => {
-        portraitImg.classList.add("hidden");
-        portraitFallback.classList.remove("hidden");
-        portraitFallback.classList.add("flex");
-      });
-
-      // Scroll reveal (never permanently hides sections)
-      document.documentElement.classList.add("reveal-ready");
-      const revealEls = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-              }
+        function formatTimestamp(ts) {
+            if (!ts) return "Just now";
+            const date = new Date(ts);
+            if (Number.isNaN(date.getTime())) return "Just now";
+            return date.toLocaleString(undefined, {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
             });
-          },
-          { threshold: 0.08 }
-        );
-        revealEls.forEach((el) => observer.observe(el));
-        // Safety fallback so fast jumps/anchors always show content
-        setTimeout(() => revealEls.forEach((el) => el.classList.add("is-visible")), 1200);
-      } else {
-        revealEls.forEach((el) => el.classList.add("is-visible"));
-      }
-
-      // Message storage helpers (localStorage fallback so it works offline & on any host without Firebase/Auth errors)
-      function loadMessages() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (_) {
-          return [];
-        }
-      }
-
-      function saveMessages(list) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-        } catch (_) {}
-      }
-
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
-      const unreadBadge = document.getElementById("unreadBadge");
-      function updateUnreadBadge() {
-        const unread = loadMessages().filter((m) => !m.read).length;
-        unreadBadge.textContent = String(unread);
-      }
-      updateUnreadBadge();
-
-      // Contact form validation & submission
-      const form = document.getElementById("contactForm");
-      const nameInput = document.getElementById("nameInput");
-      const emailInput = document.getElementById("emailInput");
-      const phoneInput = document.getElementById("phoneInput");
-      const subjectInput = document.getElementById("subjectInput");
-      const messageInput = document.getElementById("messageInput");
-      const charCount = document.getElementById("charCount");
-      const formBanner = document.getElementById("formBanner");
-      const submitBtn = document.getElementById("submitBtn");
-      const submitLabel = document.getElementById("submitLabel");
-
-      function setFieldError(id, msg) {
-        const errEl = document.querySelector(`[data-error-for="${id}"]`);
-        if (!errEl) return;
-        if (msg) {
-          errEl.textContent = msg;
-          errEl.classList.remove("hidden");
-        } else {
-          errEl.textContent = "";
-          errEl.classList.add("hidden");
-        }
-      }
-
-      [nameInput, emailInput, messageInput].forEach((el) => {
-        el.addEventListener("input", () => setFieldError(el.id, ""));
-      });
-
-      messageInput.addEventListener("input", () => {
-        charCount.textContent = `${messageInput.value.length} / 1000`;
-      });
-
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        let valid = true;
-
-        const name = nameInput.value.trim();
-        const email = emailInput.value.trim();
-        const phone = phoneInput.value.trim();
-        const subject = subjectInput.value;
-        const message = messageInput.value.trim();
-
-        if (name.length < 2) {
-          setFieldError("nameInput", "Please enter your full name.");
-          valid = false;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          setFieldError("emailInput", "Please enter a valid email address.");
-          valid = false;
-        }
-        if (message.length < 5) {
-          setFieldError("messageInput", "Please write a message (at least 5 characters).");
-          valid = false;
         }
 
-        if (!valid) {
-          formBanner.className = "p-4 rounded-xl text-sm font-medium border bg-red-50 dark:bg-red-950/50 border-red-300 dark:border-red-800 text-red-700 dark:text-red-300";
-          formBanner.textContent = "Please fix the highlighted fields above.";
-          formBanner.classList.remove("hidden");
-          return;
-        }
+        document.addEventListener("DOMContentLoaded", () => {
+            // -----------------------------------------------------------------
+            // A. THEME TOGGLE, MOBILE MENU & SCROLL-REVEAL ANIMATIONS
+            // -----------------------------------------------------------------
+            const yearEl = document.getElementById("current-year");
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-        submitBtn.disabled = true;
-        submitLabel.textContent = "Saving...";
+            const themeToggleBtn = document.getElementById("theme-toggle");
+            themeToggleBtn.addEventListener("click", () => {
+                const isDark = document.documentElement.classList.toggle("dark");
+                try {
+                    localStorage.setItem("raj_portfolio_theme", isDark ? "dark" : "light");
+                } catch (e) {
+                    // Ignore storage error in restricted frames
+                }
+            });
 
-        const messages = loadMessages();
-        messages.unshift({
-          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          name,
-          email,
-          phone,
-          subject,
-          message,
-          read: false,
-          createdAt: new Date().toISOString()
-        });
-        saveMessages(messages);
-        updateUnreadBadge();
+            const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            const mobileMenuIcon = document.getElementById("mobile-menu-icon");
 
-        form.reset();
-        charCount.textContent = "0 / 1000";
-        submitBtn.disabled = false;
-        submitLabel.textContent = "Send Message";
+            mobileMenuBtn.addEventListener("click", () => {
+                const isHidden = mobileMenu.classList.toggle("hidden");
+                mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+                mobileMenuIcon.className = isHidden ? "fa-solid fa-bars text-base" : "fa-solid fa-xmark text-base";
+            });
 
-        formBanner.className = "p-4 rounded-xl text-sm font-medium border bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200";
-        formBanner.textContent = "Message received and saved to your private Admin Inbox.";
-        formBanner.classList.remove("hidden");
+            document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+                link.addEventListener("click", () => {
+                    mobileMenu.classList.add("hidden");
+                    mobileMenuBtn.setAttribute("aria-expanded", "false");
+                    mobileMenuIcon.className = "fa-solid fa-bars text-base";
+                });
+            });
 
-        if (!inboxContentView.classList.contains("hidden")) {
-          renderMessages();
-        }
-      });
+            // IntersectionObserver for smooth .reveal elements
+            const revealObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("visible");
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+            document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-      // Admin Inbox modal logic
-      const inboxModal = document.getElementById("inboxModal");
-      const openInboxBtn = document.getElementById("openInboxBtn");
-      const closeInboxBtn = document.getElementById("closeInboxBtn");
-      const inboxLockView = document.getElementById("inboxLockView");
-      const inboxContentView = document.getElementById("inboxContentView");
-      const unlockForm = document.getElementById("unlockForm");
-      const passcodeInput = document.getElementById("passcodeInput");
-      const passcodeError = document.getElementById("passcodeError");
-      const lockInboxBtn = document.getElementById("lockInboxBtn");
-      const clearAllBtn = document.getElementById("clearAllBtn");
-      const inboxSearch = document.getElementById("inboxSearch");
-      const messagesList = document.getElementById("messagesList");
-      const filterBtns = document.querySelectorAll(".filter-btn");
+            // Establish background Firebase authentication silently
+            ensureAuthenticated().catch((err) => {
+                console.error("Background auth initialization error:", err);
+            });
 
-      let activeFilter = "all";
-      let isUnlocked = false;
+            // -----------------------------------------------------------------
+            // B. HIGH-CONTRAST CONTACT FORM VALIDATION & FIRESTORE SUBMISSION
+            // -----------------------------------------------------------------
+            const contactForm = document.getElementById("contact-form");
+            const nameInput = document.getElementById("name");
+            const emailInput = document.getElementById("email");
+            const phoneInput = document.getElementById("phone");
+            const subjectInput = document.getElementById("subject");
+            const messageInput = document.getElementById("message");
+            const charCounter = document.getElementById("char-counter");
 
-      function openInbox() {
-        inboxModal.classList.remove("hidden");
-        passcodeError.classList.add("hidden");
-        if (isUnlocked) {
-          inboxLockView.classList.add("hidden");
-          inboxContentView.classList.remove("hidden");
-          renderMessages();
-        } else {
-          inboxLockView.classList.remove("hidden");
-          inboxContentView.classList.add("hidden");
-          setTimeout(() => passcodeInput.focus(), 50);
-        }
-      }
+            const errorName = document.getElementById("error-name");
+            const errorEmail = document.getElementById("error-email");
+            const errorSubject = document.getElementById("error-subject");
+            const errorMessage = document.getElementById("error-message");
 
-      openInboxBtn.addEventListener("click", openInbox);
-      closeInboxBtn.addEventListener("click", () => inboxModal.classList.add("hidden"));
-      inboxModal.addEventListener("click", (e) => {
-        if (e.target === inboxModal) inboxModal.classList.add("hidden");
-      });
+            const statusBanner = document.getElementById("formStatusBanner");
+            const statusIcon = document.getElementById("formStatusIcon");
+            const statusText = document.getElementById("formStatusText");
 
-      unlockForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (passcodeInput.value === OWNER_PASSCODE) {
-          isUnlocked = true;
-          passcodeInput.value = "";
-          passcodeError.classList.add("hidden");
-          inboxLockView.classList.add("hidden");
-          inboxContentView.classList.remove("hidden");
-          renderMessages();
-        } else {
-          passcodeError.classList.remove("hidden");
-        }
-      });
+            const submitBtn = document.getElementById("submit-btn");
+            const submitBtnText = document.getElementById("submit-btn-text");
+            const submitSendIcon = document.getElementById("submit-send-icon");
+            const submitSpinnerIcon = document.getElementById("submit-spinner-icon");
 
-      lockInboxBtn.addEventListener("click", () => {
-        isUnlocked = false;
-        inboxContentView.classList.add("hidden");
-        inboxLockView.classList.remove("hidden");
-      });
+            // Live character counter
+            messageInput.addEventListener("input", () => {
+                const len = messageInput.value.length;
+                charCounter.textContent = `${len} / 1000`;
+                charCounter.classList.toggle("text-amber-600", len > 900);
+            });
 
-      filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeFilter = btn.dataset.filter;
-          filterBtns.forEach((b) => {
-            b.className = b.dataset.filter === activeFilter
-              ? "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white"
-              : "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200";
-          });
-          renderMessages();
-        });
-      });
+            // Field error helpers
+            function setFieldError(inputEl, errorEl, msg) {
+                if (msg) {
+                    inputEl.classList.add("input-error");
+                    errorEl.textContent = msg;
+                    errorEl.classList.remove("hidden");
+                } else {
+                    inputEl.classList.remove("input-error");
+                    errorEl.textContent = "";
+                    errorEl.classList.add("hidden");
+                }
+            }
 
-      inboxSearch.addEventListener("input", renderMessages);
+            // Clear field error automatically on user input
+            nameInput.addEventListener("input", () => setFieldError(nameInput, errorName, ""));
+            emailInput.addEventListener("input", () => setFieldError(emailInput, errorEmail, ""));
+            subjectInput.addEventListener("change", () => setFieldError(subjectInput, errorSubject, ""));
+            messageInput.addEventListener("input", () => setFieldError(messageInput, errorMessage, ""));
 
-      clearAllBtn.addEventListener("click", () => {
-        if (!confirm("Delete all stored messages from this browser?")) return;
-        saveMessages([]);
-        updateUnreadBadge();
-        renderMessages();
-      });
+            function showBanner(message, isSuccess) {
+                statusText.textContent = message;
+                statusBanner.className = isSuccess
+                    ? "rounded-xl p-4 text-sm font-medium flex items-start gap-3 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border-2 border-emerald-300 dark:border-emerald-700"
+                    : "rounded-xl p-4 text-sm font-medium flex items-start gap-3 bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 border-2 border-red-300 dark:border-red-800";
+                statusIcon.className = isSuccess
+                    ? "fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 text-lg mt-0.5 shrink-0"
+                    : "fa-solid fa-circle-exclamation text-red-600 dark:text-red-400 text-lg mt-0.5 shrink-0";
+                statusBanner.classList.remove("hidden");
+            }
 
-      function renderMessages() {
-        const query = inboxSearch.value.trim().toLowerCase();
-        const messages = loadMessages().filter((m) => {
-          if (activeFilter === "unread" && m.read) return false;
-          if (!query) return true;
-          return (
-            (m.name || "").toLowerCase().includes(query) ||
-            (m.email || "").toLowerCase().includes(query) ||
-            (m.subject || "").toLowerCase().includes(query) ||
-            (m.message || "").toLowerCase().includes(query)
-          );
-        });
+            function setSubmittingState(isSubmitting) {
+                submitBtn.disabled = isSubmitting;
+                submitBtnText.textContent = isSubmitting ? "Sending Message..." : "Send Direct Message to Raj";
+                submitSendIcon.classList.toggle("hidden", isSubmitting);
+                submitSpinnerIcon.classList.toggle("hidden", !isSubmitting);
+            }
 
-        if (messages.length === 0) {
-          messagesList.innerHTML = `<div class="text-center py-12 text-sm text-slate-500 dark:text-slate-400">No messages match this view.</div>`;
-          return;
-        }
+            contactForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                statusBanner.classList.add("hidden");
 
-        messagesList.innerHTML = messages
-          .map((m) => {
-            const dateStr = m.createdAt ? new Date(m.createdAt).toLocaleString() : "";
-            return `
-              <article class="p-4 rounded-2xl border ${m.read ? "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900" : "border-emerald-400/60 bg-emerald-50/40 dark:bg-emerald-950/20"} space-y-2.5">
-                <div class="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <div class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
-                      <span>${escapeHtml(m.name)}</span>
-                      ${!m.read ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-600 text-white uppercase">Unread</span>' : ""}
+                const name = nameInput.value.trim();
+                const email = emailInput.value.trim();
+                const phone = phoneInput.value.trim();
+                const subject = subjectInput.value.trim();
+                const message = messageInput.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                let hasErrors = false;
+
+                if (!name) {
+                    setFieldError(nameInput, errorName, "Please enter your full name.");
+                    hasErrors = true;
+                }
+                if (!email || !emailRegex.test(email)) {
+                    setFieldError(emailInput, errorEmail, "Please enter a valid email address.");
+                    hasErrors = true;
+                }
+                if (!subject) {
+                    setFieldError(subjectInput, errorSubject, "Please select a subject.");
+                    hasErrors = true;
+                }
+                if (!message) {
+                    setFieldError(messageInput, errorMessage, "Please write your message before sending.");
+                    hasErrors = true;
+                }
+
+                if (hasErrors) {
+                    showBanner("Please fix the highlighted fields above and try again.", false);
+                    return;
+                }
+
+                setSubmittingState(true);
+
+                try {
+                    const user = await ensureAuthenticated();
+                    if (!user) throw new Error("Unable to establish secure session.");
+
+                    await addDoc(getMessagesCollectionRef(), {
+                        name,
+                        email,
+                        phone,
+                        subject,
+                        message,
+                        read: false,
+                        createdAt: Date.now()
+                    });
+
+                    showBanner(
+                        `Thank you, ${name}! Your message has been delivered directly to Raj Subedi's private inbox.`,
+                        true
+                    );
+                    contactForm.reset();
+                    charCounter.textContent = "0 / 1000";
+                } catch (error) {
+                    console.error("Message submission error:", error);
+                    showBanner(
+                        "Unable to send your message right now. Please check your internet connection and try again.",
+                        false
+                    );
+                } finally {
+                    setSubmittingState(false);
+                }
+            });
+
+            // -----------------------------------------------------------------
+            // C. PASSCODE-PROTECTED PRIVATE OWNER ADMIN INBOX
+            // -----------------------------------------------------------------
+            const adminModal = document.getElementById("admin-modal");
+            const openAdminBtn = document.getElementById("open-admin-btn");
+            const closeAdminBtn = document.getElementById("close-admin-btn");
+            const adminLockBtn = document.getElementById("admin-lock-btn");
+            const adminLoginView = document.getElementById("admin-login-view");
+            const adminInboxView = document.getElementById("admin-inbox-view");
+            const adminLoginForm = document.getElementById("admin-login-form");
+            const adminPasscodeInput = document.getElementById("admin-passcode-input");
+            const togglePasscodeBtn = document.getElementById("toggle-passcode-visibility");
+            const passcodeEyeIcon = document.getElementById("passcode-eye-icon");
+            const adminLoginError = document.getElementById("admin-login-error");
+            const adminMessagesList = document.getElementById("admin-messages-list");
+            const adminUnreadBadge = document.getElementById("admin-unread-badge");
+            const footerUnreadPill = document.getElementById("footer-unread-pill");
+            const countAllEl = document.getElementById("count-all");
+            const countUnreadEl = document.getElementById("count-unread");
+            const adminSearchInput = document.getElementById("admin-search-input");
+            const filterButtons = document.querySelectorAll(".admin-filter-btn");
+
+            togglePasscodeBtn.addEventListener("click", () => {
+                const isPassword = adminPasscodeInput.type === "password";
+                adminPasscodeInput.type = isPassword ? "text" : "password";
+                passcodeEyeIcon.className = isPassword ? "fa-solid fa-eye-slash text-sm" : "fa-solid fa-eye text-sm";
+            });
+
+            function openAdminModal() {
+                adminModal.classList.remove("hidden");
+                if (!isInboxUnlocked) {
+                    adminPasscodeInput.focus();
+                }
+            }
+
+            function closeAdminModal() {
+                adminModal.classList.add("hidden");
+            }
+
+            function lockInbox() {
+                isInboxUnlocked = false;
+                if (unsubscribeMessages) {
+                    unsubscribeMessages();
+                    unsubscribeMessages = null;
+                }
+                allMessages = [];
+                adminMessagesList.innerHTML = "";
+                adminInboxView.classList.add("hidden");
+                adminLockBtn.classList.add("hidden");
+                adminUnreadBadge.classList.add("hidden");
+                footerUnreadPill.classList.add("hidden");
+                adminLoginView.classList.remove("hidden");
+                adminPasscodeInput.value = "";
+                adminPasscodeInput.type = "password";
+                passcodeEyeIcon.className = "fa-solid fa-eye text-sm";
+                adminLoginError.classList.add("hidden");
+            }
+
+            async function unlockInbox() {
+                const user = await ensureAuthenticated();
+                if (!user) {
+                    adminLoginError.textContent = "Authentication failed. Please refresh and try again.";
+                    adminLoginError.classList.remove("hidden");
+                    return;
+                }
+
+                isInboxUnlocked = true;
+                adminLoginView.classList.add("hidden");
+                adminInboxView.classList.remove("hidden");
+                adminLockBtn.classList.remove("hidden");
+                subscribeToMessages();
+            }
+
+            function subscribeToMessages() {
+                if (unsubscribeMessages) unsubscribeMessages();
+
+                adminMessagesList.innerHTML = `
+                    <div class="text-center py-12 text-sm text-slate-500 dark:text-slate-400">
+                        <i class="fa-solid fa-circle-notch fa-spin text-emerald-600 mr-2"></i>
+                        Loading your private messages...
                     </div>
-                    <div class="text-xs text-slate-500 dark:text-slate-400">
-                      ${escapeHtml(m.email)}${m.phone ? ` &bull; ${escapeHtml(m.phone)}` : ""}
-                    </div>
-                  </div>
-                  <div class="text-[11px] text-slate-400">${escapeHtml(dateStr)}</div>
-                </div>
-                <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">${escapeHtml(m.subject || "Inquiry")}</div>
-                <p class="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(m.message)}</p>
-                <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                  <button data-action="toggle" data-id="${escapeHtml(m.id)}" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold hover:border-emerald-500">
-                    ${m.read ? "Mark Unread" : "Mark Read"}
-                  </button>
-                  <a href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent("Re: " + (m.subject || "Portfolio Inquiry"))}"
-                    class="px-3 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-semibold">
-                    Reply via Email
-                  </a>
-                  <button data-action="delete" data-id="${escapeHtml(m.id)}" class="px-3 py-1 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 font-semibold">
-                    Delete
-                  </button>
-                </div>
-              </article>
-            `;
-          })
-          .join("");
-      }
+                `;
 
-      messagesList.addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-        const id = btn.dataset.id;
-        const action = btn.dataset.action;
-        const list = loadMessages();
+                unsubscribeMessages = onSnapshot(
+                    getMessagesCollectionRef(),
+                    (snapshot) => {
+                        const items = [];
+                        snapshot.forEach((docSnap) => {
+                            items.push({ id: docSnap.id, ...docSnap.data() });
+                        });
+                        // Sort newest first in memory
+                        items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        allMessages = items;
+                        renderMessages();
+                    },
+                    (error) => {
+                        console.error("Firestore inbox listener error:", error);
+                        adminMessagesList.innerHTML = `
+                            <div class="rounded-xl p-4 bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 text-sm">
+                                Unable to load messages right now. Please verify your connection.
+                            </div>
+                        `;
+                    }
+                );
+            }
 
-        if (action === "toggle") {
-          const item = list.find((m) => m.id === id);
-          if (item) item.read = !item.read;
-          saveMessages(list);
-        } else if (action === "delete") {
-          saveMessages(list.filter((m) => m.id !== id));
-        }
-        updateUnreadBadge();
-        renderMessages();
-      });
-    })();
-  </script>
+            function renderMessages() {
+                const unreadCount = allMessages.filter((m) => !m.read).length;
+                countAllEl.textContent = String(allMessages.length);
+                countUnreadEl.textContent = String(unreadCount);
+
+                if (unreadCount > 0) {
+                    adminUnreadBadge.textContent = `${unreadCount} unread`;
+                    adminUnreadBadge.classList.remove("hidden");
+                    footerUnreadPill.textContent = String(unreadCount);
+                    footerUnreadPill.classList.remove("hidden");
+                } else {
+                    adminUnreadBadge.classList.add("hidden");
+                    footerUnreadPill.classList.add("hidden");
+                }
+
+                const filtered = allMessages.filter((msg) => {
+                    if (activeFilter === "unread" && msg.read) return false;
+                    if (searchQuery) {
+                        const haystack = `${msg.name} ${msg.email} ${msg.phone || ""} ${msg.subject} ${msg.message}`.toLowerCase();
+                        if (!haystack.includes(searchQuery)) return false;
+                    }
+                    return true;
+                });
+
+                if (filtered.length === 0) {
+                    adminMessagesList.innerHTML = `
+                        <div class="text-center py-12 px-4">
+                            <i class="fa-regular fa-envelope-open text-3xl text-slate-400 mb-3 block"></i>
+                            <p class="text-sm font-bold text-navy-900 dark:text-white mb-1">No messages found</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">
+                                ${allMessages.length === 0 ? "When visitors submit your contact form, their messages will appear right here." : "Try clearing your search or switching filter tabs."}
+                            </p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                adminMessagesList.innerHTML = filtered
+                    .map((msg) => {
+                        const isUnread = !msg.read;
+                        const safeName = escapeHTML(msg.name);
+                        const safeEmail = escapeHTML(msg.email);
+                        const safePhone = msg.phone ? escapeHTML(msg.phone) : "";
+                        const safeSubject = escapeHTML(msg.subject || "General Message");
+                        const safeBody = escapeHTML(msg.message).replace(/\n/g, "<br>");
+                        const mailtoHref = `mailto:${encodeURIComponent(msg.email)}?subject=${encodeURIComponent("Re: " + (msg.subject || "Portfolio Inquiry"))}`;
+
+                        return `
+                            <article class="rounded-xl p-5 border-2 transition-all ${
+                                isUnread
+                                    ? "bg-emerald-50/50 dark:bg-emerald-950/25 border-emerald-400/80 dark:border-emerald-700"
+                                    : "bg-slate-50/70 dark:bg-navy-950/70 border-slate-200 dark:border-slate-800"
+                            }">
+                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+                                    <div>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <h5 class="text-sm font-bold text-navy-900 dark:text-white">${safeName}</h5>
+                                            ${
+                                                isUnread
+                                                    ? '<span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-600 text-white">New</span>'
+                                                    : '<span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Read</span>'
+                                            }
+                                        </div>
+                                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+                                            <a href="${mailtoHref}" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline">
+                                                <i class="fa-regular fa-envelope mr-1"></i>${safeEmail}
+                                            </a>
+                                            ${
+                                                safePhone
+                                                    ? `<span class="text-xs text-slate-600 dark:text-slate-400"><i class="fa-solid fa-phone mr-1 text-[10px]"></i>${safePhone}</span>`
+                                                    : ""
+                                            }
+                                        </div>
+                                    </div>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 shrink-0">${formatTimestamp(msg.createdAt)}</span>
+                                </div>
+
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                                    Subject: <span class="text-navy-900 dark:text-slate-200 normal-case font-semibold">${safeSubject}</span>
+                                </p>
+
+                                <div class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-white dark:bg-navy-900 rounded-lg p-3.5 border border-slate-200 dark:border-slate-800 mb-3.5">
+                                    ${safeBody}
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-end gap-2">
+                                    <a href="${mailtoHref}"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors">
+                                        <i class="fa-solid fa-reply"></i>
+                                        <span>Reply via Email</span>
+                                    </a>
+                                    <button type="button" data-action="toggle-read" data-id="${msg.id}" data-read="${msg.read ? "true" : "false"}"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                                        ${isUnread ? "Mark as Read" : "Mark as Unread"}
+                                    </button>
+                                    <button type="button" data-action="delete" data-id="${msg.id}"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/60 transition-colors">
+                                        Delete
+                                    </button>
+                                </div>
+                            </article>
+                        `;
+                    })
+                    .join("");
+            }
+
+            openAdminBtn.addEventListener("click", openAdminModal);
+            closeAdminBtn.addEventListener("click", closeAdminModal);
+            adminLockBtn.addEventListener("click", lockInbox);
+
+            adminModal.addEventListener("click", (e) => {
+                if (e.target === adminModal) closeAdminModal();
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && !adminModal.classList.contains("hidden")) {
+                    closeAdminModal();
+                }
+            });
+
+            adminLoginForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                adminLoginError.classList.add("hidden");
+
+                const entered = adminPasscodeInput.value.trim();
+                if (entered !== OWNER_PASSCODE) {
+                    adminLoginError.textContent = "Incorrect owner passcode. Access denied.";
+                    adminLoginError.classList.remove("hidden");
+                    adminPasscodeInput.select();
+                    return;
+                }
+
+                await unlockInbox();
+            });
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    activeFilter = btn.dataset.filter;
+                    filterButtons.forEach((b) => {
+                        const isSelected = b.dataset.filter === activeFilter;
+                        b.className = isSelected
+                            ? "admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition-colors"
+                            : "admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors";
+                    });
+                    renderMessages();
+                });
+            });
+
+            adminSearchInput.addEventListener("input", (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                renderMessages();
+            });
+
+            // Delegated actions for Mark Read/Unread & Two-Step Delete
+            adminMessagesList.addEventListener("click", async (e) => {
+                const actionBtn = e.target.closest("button[data-action]");
+                if (!actionBtn || !isInboxUnlocked || !currentUser) return;
+
+                const action = actionBtn.dataset.action;
+                const docId = actionBtn.dataset.id;
+                const messageDocRef = doc(db, "artifacts", appId, "public", "data", "raj_portfolio_messages", docId);
+
+                try {
+                    if (action === "toggle-read") {
+                        const currentlyRead = actionBtn.dataset.read === "true";
+                        await updateDoc(messageDocRef, { read: !currentlyRead });
+                    } else if (action === "delete") {
+                        if (actionBtn.dataset.confirmed !== "true") {
+                            actionBtn.dataset.confirmed = "true";
+                            actionBtn.textContent = "Confirm Delete?";
+                            setTimeout(() => {
+                                if (actionBtn.isConnected) {
+                                    actionBtn.dataset.confirmed = "false";
+                                    actionBtn.textContent = "Delete";
+                                }
+                            }, 3000);
+                            return;
+                        }
+                        await deleteDoc(messageDocRef);
+                    }
+                } catch (err) {
+                    console.error("Message update/delete error:", err);
+                }
+            });
+        });
+    </script>
 </body>
+
 </html>
